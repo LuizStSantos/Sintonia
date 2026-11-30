@@ -94,6 +94,10 @@ pub struct App {
 
     rolagem_em: f32,
     rodando: bool,
+    /// Sentido da rolagem: +1 o texto sobe (avança), -1 desce (volta).
+    sentido: f32,
+    /// Esta pressão do mouse virou arrasto (então soltar não conta como clique).
+    arrastou: bool,
     medidas: Medidas,
     /// Resumo da formatação usada no último desenho; quando muda (fonte,
     /// tamanho, margem...), a rolagem é reposicionada no mesmo trecho do texto.
@@ -216,6 +220,8 @@ impl App {
             selecionado: Some(0),
             rolagem_em: 0.0,
             rodando: false,
+            sentido: 1.0,
+            arrastou: false,
             medidas: Medidas::default(),
             assinatura_layout: String::new(),
             tamanho_apresentador: Vec2::new(1280.0, 720.0),
@@ -397,6 +403,7 @@ impl eframe::App for App {
         self.turbo_pedido = 0.0;
         if ui.input(|i| !i.pointer.any_down() && !i.pointer.any_released()) {
             self.turbo_usado = false;
+            self.arrastou = false;
         }
         self.processar_respostas();
         match self.tela {

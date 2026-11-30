@@ -138,7 +138,7 @@ impl App {
             Some(cor_btn),
             Some(Color32::WHITE),
         )
-        .on_hover_text("Espaço ou clique no texto (End para)")
+        .on_hover_text("Espaço (para parar: clique no texto ou End)")
         .clicked()
         {
             self.alternar_rolagem();

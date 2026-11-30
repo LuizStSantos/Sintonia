@@ -80,9 +80,10 @@ Prints da versão atual, numa tela de 1366 × 768.
 
 | Tecla / mouse | O que faz |
 |---|---|
-| Espaço · clique no texto | rolar / parar |
-| End · clique na rodinha | para a rolagem |
-| ↑ / ↓ (segurar) · arrastar o texto | rola o texto na mão |
+| Espaço | rolar / parar |
+| Clique no texto · End · clique na rodinha | para a rolagem |
+| Segurar o botão esquerdo e levar o mouse **levemente** para cima / para baixo | o texto começa a rolar subindo / descendo, na velocidade escolhida — e **continua** ao soltar |
+| ↑ / ↓ (segurar) | move o texto |
 | → / ← · rodinha do mouse | velocidade +5 % / −5 % (com Shift, 1 %; vai de 0 a 100 %) |
 | Segurar avançar / voltar · segurar o botão direito no texto · Shift + ↓ / ↑ | passa rápido (para a frente / para trás) |
 | Home | volta ao começo e zera o cronômetro |

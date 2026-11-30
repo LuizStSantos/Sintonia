@@ -297,12 +297,7 @@ impl App {
                         1.0,
                         espelho,
                     );
-                    self.mouse_no_texto(
-                        ui,
-                        &resp,
-                        self.cfg.font_size.max(4.0),
-                        self.cfg.espelhar_vertical,
-                    );
+                    self.mouse_no_texto(ui, &resp, self.cfg.espelhar_vertical);
                     if self.cfg.mostrar_relogio_apresentador {
                         self.relogio_apresentador(ui, rect, espelho);
                     }

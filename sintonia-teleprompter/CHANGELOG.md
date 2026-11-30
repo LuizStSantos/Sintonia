@@ -3,6 +3,12 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/); versões
 seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## 0.5.4 — 2026-11-30
+- Mouse igual ao Apotec: segurar o botão esquerdo e levar o mouse levemente para
+  cima faz o texto rolar subindo, na velocidade escolhida (para baixo, rola
+  descendo, de volta); ao soltar, continua rolando. Um clique só **para** a
+  rolagem (antes alternava rolar/parar). Voltando, para sozinho no começo.
+
 ## 0.5.3 — 2026-11-30
 - Login: ao digitar o usuário, o cursor não pula mais para a senha (o foco
   automático agora é decidido uma vez só, ao abrir a tela).

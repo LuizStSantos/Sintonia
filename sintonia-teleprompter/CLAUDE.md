@@ -34,7 +34,9 @@ Detalhes e fluxo: `docs/ARQUITETURA.md`. Como contribuir: `CONTRIBUTING.md`.
    memória durante a sessão. Em `config.json` só servidor e usuário.
 6. **Compatibilidade com o Apotec** (teleprompter antigo da equipe): TXT com `//`
    separando laudas, `<<` `>>` para destaque e os mesmos atalhos (↑/↓ movem, →/←
-   velocidade, End para, Home início + zera cronômetro, rodinha = velocidade).
+   velocidade, End para, Home início + zera cronômetro, rodinha = velocidade; no
+   texto: clique para; segurar + mover levemente ↑/↓ começa a rolar subindo/
+   descendo na velocidade escolhida e continua ao soltar).
 7. **Cores só pela `Paleta`** (`visual/tema.rs`), temas escuro e claro. Tudo na
    tela do apresentador respeita o espelhamento (`Espelho`).
 8. Fonte nova só pode ser usada no quadro seguinte ao `set_fonts` (`visual/fontes.rs`).

@@ -131,8 +131,8 @@ impl App {
                     ("F11 / Esc", "tela cheia do apresentador"),
                     ("F6", "inicia / pausa o cronômetro da entrevista"),
                     ("F7", "tela só cronômetro (liga / desliga)"),
-                    ("Arrastar o texto", "rola o texto"),
-                    ("Clique no texto", "rolar / parar"),
+                    ("Segurar e mover o mouse ↑ / ↓", "rola subindo / descendo (continua ao soltar)"),
+                    ("Clique no texto", "para a rolagem"),
                     ("Rodinha do mouse", "velocidade ±5 % (Shift: 1 %)"),
                     ("Clique na rodinha", "para a rolagem"),
                 ] {

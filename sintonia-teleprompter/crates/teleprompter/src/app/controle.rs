@@ -37,10 +37,20 @@ impl App {
     /// Liga/desliga a rolagem. Como no teleprompter antigo (Apotec), o
     /// cronômetro dispara sozinho quando o texto começa a rolar.
     pub(super) fn alternar_rolagem(&mut self) {
-        self.rodando = !self.rodando;
-        if self.rodando && self.cfg.crono_automatico {
+        if self.rodando {
+            self.rodando = false;
+        } else {
+            self.comecar_rolagem(1.0);
+        }
+    }
+
+    /// Começa a rolar no sentido pedido (+1 sobe/avança, -1 desce/volta).
+    pub(super) fn comecar_rolagem(&mut self, sentido: f32) {
+        self.sentido = sentido;
+        if !self.rodando && self.cfg.crono_automatico {
             self.crono.iniciar();
         }
+        self.rodando = true;
     }
 
     /// Volta ao começo do texto e zera o cronômetro (tecla Home, igual ao Apotec).
@@ -85,29 +95,37 @@ impl App {
         resp.clicked() && !self.turbo_usado
     }
 
-    /// Mouse sobre o texto (prévia ou apresentador), no jeito do Apotec:
-    /// arrastar rola o texto na hora, um clique roda/para, a rodinha muda a
-    /// velocidade e o clique na rodinha para.
-    /// `invertido`: a tela está espelhada na vertical (o arrasto acompanha a imagem).
-    pub(super) fn mouse_no_texto(
-        &mut self,
-        ui: &Ui,
-        resp: &egui::Response,
-        px: f32,
-        invertido: bool,
-    ) {
-        // Arrasto imediato: não espera o mouse andar alguns pixels para "virar arrasto".
-        if resp.is_pointer_button_down_on() && ui.input(|i| i.pointer.primary_down()) {
-            let dy = ui.input(|i| i.pointer.delta().y);
-            if dy != 0.0 {
-                let sinal = if invertido { -1.0 } else { 1.0 };
-                self.rolagem_em -= sinal * dy / px;
-                ui.ctx().request_repaint();
+    /// Mouse sobre o texto (prévia ou apresentador), igual ao Apotec:
+    /// - segurar o botão esquerdo e levar o mouse **levemente para cima** faz o
+    ///   texto **rolar subindo**, na velocidade escolhida; **para baixo**, rolar
+    ///   descendo (de volta). Ao soltar, **continua rolando** nesse sentido;
+    /// - **um clique** (sem mover) **para** a rolagem;
+    /// - a rodinha muda a velocidade; clique na rodinha também para.
+    ///
+    /// `invertido`: a tela está espelhada na vertical (o sentido acompanha a imagem).
+    pub(super) fn mouse_no_texto(&mut self, ui: &Ui, resp: &egui::Response, invertido: bool) {
+        if resp.is_pointer_button_down_on()
+            && let Some((origem, atual)) = ui.input(|i| {
+                (i.pointer.primary_down())
+                    .then(|| i.pointer.press_origin().zip(i.pointer.latest_pos()))
+                    .flatten()
+            })
+        {
+            let desvio = atual.y - origem.y;
+            // Zona morta de 3 px: tremida da mão não conta.
+            if desvio.abs() > 3.0 {
+                let mut sentido = if desvio < 0.0 { 1.0 } else { -1.0 };
+                if invertido {
+                    sentido = -sentido;
+                }
+                self.comecar_rolagem(sentido);
+                self.arrastou = true;
+                ui.ctx().set_cursor_icon(egui::CursorIcon::ResizeVertical);
             }
         }
-        // Clique simples (sem arrastar): roda / para.
-        if resp.clicked() {
-            self.alternar_rolagem();
+        // Um clique só (sem arrastar): para a rolagem.
+        if resp.clicked() && !self.arrastou {
+            self.rodando = false;
         }
         if resp.hovered() {
             // Cada "clique" da rodinha: para cima acelera, para baixo freia.
@@ -243,10 +261,16 @@ impl App {
             ctx.request_repaint();
         }
         if self.rodando {
-            self.rolagem_em += self.em_por_segundo() * dt;
+            self.rolagem_em += self.sentido * self.em_por_segundo() * dt;
             if self.medidas.total_em > 0.0 && self.rolagem_em >= self.medidas.total_em {
                 self.rolagem_em = self.medidas.total_em;
                 self.rodando = false;
+            }
+            if self.sentido < 0.0 && self.rolagem_em <= 0.0 {
+                // Voltando, chegou ao começo: para.
+                self.rolagem_em = 0.0;
+                self.rodando = false;
+                self.sentido = 1.0;
             }
             ctx.request_repaint();
         }

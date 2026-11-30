@@ -91,8 +91,7 @@ impl App {
         // As medidas da tela do apresentador (escala 1) valem igual — tudo é proporcional.
         self.medidas = medidas;
 
-        let px = (self.cfg.font_size * escala).max(4.0);
-        self.mouse_no_texto(ui, &resp, px, espelho_previa.vertical);
+        self.mouse_no_texto(ui, &resp, espelho_previa.vertical);
         if self.so_cronometro {
             self.desenhar_so_cronometro(ui, rect, espelho_previa);
         }
