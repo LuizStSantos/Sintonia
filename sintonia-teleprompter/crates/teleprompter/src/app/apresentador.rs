@@ -35,6 +35,37 @@ impl App {
             .collect();
     }
 
+    /// Ao abrir o programa: centraliza a janela do operador no monitor (antes o
+    /// sistema a colocava no canto). Em telas pequenas (ex.: 1366 × 768), onde
+    /// ela mal cabe, abre maximizada — respeitando a barra de tarefas.
+    pub(super) fn posicionar_janela(&mut self, frame: &eframe::Frame) {
+        if self.janela_posicionada {
+            return;
+        }
+        self.janela_posicionada = true;
+        let Some(janela) = frame.winit_window() else {
+            return;
+        };
+        let Some(monitor) = janela
+            .current_monitor()
+            .or_else(|| janela.primary_monitor())
+        else {
+            return;
+        };
+        let (m_pos, m_tam) = (monitor.position(), monitor.size());
+        let escala = monitor.scale_factor();
+        let tela_pequena =
+            (m_tam.width as f64 / escala) < 1500.0 || (m_tam.height as f64 / escala) < 900.0;
+        if tela_pequena {
+            janela.set_maximized(true);
+            return;
+        }
+        let j = janela.outer_size();
+        let x = m_pos.x + (m_tam.width as i32 - j.width as i32).max(0) / 2;
+        let y = m_pos.y + (m_tam.height as i32 - j.height as i32).max(0) / 2;
+        janela.set_outer_position(winit::dpi::PhysicalPosition::new(x, y));
+    }
+
     /// Tamanho que a tela do apresentador tem (aberta) ou vai ter (fechada):
     /// a prévia usa a mesma proporção, inclusive monitor em pé (retrato).
     pub(super) fn tamanho_alvo_apresentador(&self) -> Vec2 {

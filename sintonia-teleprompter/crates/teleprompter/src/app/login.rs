@@ -214,12 +214,19 @@ impl App {
 
                                 // Usuário
                                 ui.label(rotulo("Usuário"));
-                                ui.add(
+                                let campo_usuario = ui.add(
                                     egui::TextEdit::singleline(&mut self.cfg.username)
                                         .hint_text("seu usuário do Sintonia")
                                         .desired_width(f32::INFINITY)
                                         .margin(egui::vec2(8.0, 6.0)),
                                 );
+                                // Ao abrir (ou após um erro): sem usuário, o cursor vai para o
+                                // usuário. Decidido uma vez só — senão, ao digitar a 1ª letra,
+                                // o campo deixava de estar vazio e o cursor pulava para a senha.
+                                if self.login.focar_senha && self.cfg.username.trim().is_empty() {
+                                    campo_usuario.request_focus();
+                                    self.login.focar_senha = false;
+                                }
                                 ui.add_space(6.0);
 
                                 // Senha + mostrar/ocultar

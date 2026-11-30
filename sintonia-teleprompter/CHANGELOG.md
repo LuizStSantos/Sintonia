@@ -3,6 +3,12 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/); versões
 seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## 0.5.3 — 2026-11-30
+- Login: ao digitar o usuário, o cursor não pula mais para a senha (o foco
+  automático agora é decidido uma vez só, ao abrir a tela).
+- A janela do operador abre centralizada no monitor; em telas pequenas
+  (ex.: 1366 × 768) abre maximizada, respeitando a barra de tarefas.
+
 ## 0.5.2 — 2026-11-27
 - Corrige letras embaçadas nos menus e botões (desde a 0.5.0): a interface volta
   a ficar alinhada ao pixel; só o texto que rola no teleprompter anda em frações
