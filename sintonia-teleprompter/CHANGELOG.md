@@ -3,6 +3,11 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/); versões
 seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## 0.5.6 — 2026-11-30
+- Velocidade com **um medidor só**: uma barra que se enche, com o valor dentro
+  (antes eram uma barra com bolinha e uma caixa com o número, que pareciam dois
+  medidores). Clicar ou arrastar na barra muda a velocidade.
+
 ## 0.5.5 — 2026-11-30
 - Teclado igual ao mouse: **↑** começa a rolar subindo e **↓** descendo, na
   velocidade escolhida, e continuam rolando; **← / →** mudam a velocidade;

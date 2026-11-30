@@ -150,6 +150,54 @@ impl App {
         }
     }
 
+    /// Medidor de velocidade: uma barra só, que se enche conforme a velocidade,
+    /// com o valor escrito dentro. Clicar ou arrastar nela muda a velocidade.
+    /// (Antes era um controle deslizante + uma caixa com o número — pareciam
+    /// dois medidores.)
+    fn medidor_velocidade(&mut self, ui: &mut Ui, tamanho: Vec2) -> egui::Response {
+        let p = self.p();
+        let (rect, resp) = ui.allocate_exact_size(tamanho, Sense::click_and_drag());
+        if let Some(pos) = resp.interact_pointer_pos()
+            && (resp.clicked() || resp.dragged())
+        {
+            let f = ((pos.x - rect.left()) / rect.width()).clamp(0.0, 1.0);
+            self.cfg.velocidade_pct = (f * 100.0).round();
+        }
+        let raio = 6.0;
+        let painter = ui.painter();
+        painter.rect(
+            rect,
+            raio,
+            p.panel_2,
+            egui::Stroke::new(
+                1.0,
+                if resp.hovered() {
+                    p.texto_mais_fraco
+                } else {
+                    p.borda
+                },
+            ),
+            egui::StrokeKind::Inside,
+        );
+        let mut cheio = rect.shrink(2.0);
+        cheio.max.x =
+            cheio.left() + cheio.width() * (self.cfg.velocidade_pct / 100.0).clamp(0.0, 1.0);
+        if cheio.width() > 0.5 {
+            painter.rect_filled(cheio, raio - 2.0, p.vermelho.gamma_multiply(0.85));
+        }
+        painter.text(
+            rect.center(),
+            Align2::CENTER_CENTER,
+            format!("{:.0} %", self.cfg.velocidade_pct),
+            FontId::monospace(14.0),
+            p.texto,
+        );
+        if resp.hovered() || resp.dragged() {
+            ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+        }
+        resp
+    }
+
     pub(super) fn painel_transporte(&mut self, ui: &mut Ui) {
         let p = self.p();
         let denso = Self::tela_baixa(ui);
@@ -195,13 +243,7 @@ impl App {
             ui.horizontal(|ui| {
                 self.botoes_rolagem(ui, 28.0);
                 ui.separator();
-                ui.spacing_mut().slider_width = 110.0;
-                ui.add(
-                    egui::Slider::new(&mut self.cfg.velocidade_pct, 0.0..=100.0)
-                        .step_by(1.0)
-                        .fixed_decimals(0)
-                        .suffix(" %"),
-                );
+                self.medidor_velocidade(ui, Vec2::new(120.0, 24.0));
                 ui.separator();
                 let decorrido = self.crono.decorrido().as_secs() as i64;
                 ui.label(rotulo("Programa"));
@@ -238,13 +280,7 @@ impl App {
             Self::cartao(ui, p, "Rolagem", denso, |ui| self.botoes_rolagem(ui, h));
 
             Self::cartao(ui, p, "Velocidade", denso, |ui| {
-                ui.spacing_mut().slider_width = if denso { 120.0 } else { 150.0 };
-                ui.add(
-                    egui::Slider::new(&mut self.cfg.velocidade_pct, 0.0..=100.0)
-                        .step_by(1.0)
-                        .fixed_decimals(0)
-                        .suffix(" %"),
-                )
+                self.medidor_velocidade(ui, Vec2::new(if denso { 150.0 } else { 190.0 }, h - 6.0))
                 .on_hover_text(
                     "→ / ← ou rodinha do mouse: 5 % por vez (com Shift, 1 %).\nPara passar rápido, segure o botão de avançar (ou voltar),\no botão direito do mouse sobre o texto, ou Shift + ↓ / ↑.",
                 );
