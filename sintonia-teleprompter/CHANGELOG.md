@@ -3,6 +3,12 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/); versões
 seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## 0.5.5 — 2026-11-30
+- Teclado igual ao mouse: **↑** começa a rolar subindo e **↓** descendo, na
+  velocidade escolhida, e continuam rolando; **← / →** mudam a velocidade;
+  **Espaço** para (com o texto parado, volta a rolar). Shift + ↑ / ↓ seguradas
+  passam rápido (↑ para a frente, ↓ para trás).
+
 ## 0.5.4 — 2026-11-30
 - Mouse igual ao Apotec: segurar o botão esquerdo e levar o mouse levemente para
   cima faz o texto rolar subindo, na velocidade escolhida (para baixo, rola

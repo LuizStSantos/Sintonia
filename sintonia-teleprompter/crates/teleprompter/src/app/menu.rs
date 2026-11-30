@@ -117,13 +117,13 @@ impl App {
             ui.menu_button("Ajuda", |ui| {
                 ui.label(RichText::new("Atalhos").strong());
                 for (k, d) in [
-                    ("Espaço", "rolar / pausar"),
+                    ("Espaço", "para (parado: volta a rolar)"),
                     ("Segurar avançar / voltar", "passa rápido para a frente / para trás"),
                     ("F11 (operador)", "tela cheia desta janela"),
                     ("Botão direito (segurar)", "passa rápido sobre o texto"),
-                    ("Shift + ↓ / ↑", "passa rápido com o teclado"),
+                    ("Shift + ↑ / ↓ (segurar)", "passa rápido para a frente / para trás"),
                     ("End", "para a rolagem"),
-                    ("↑ / ↓ (segurar)", "move o texto para cima / baixo"),
+                    ("↑ / ↓", "rola subindo / descendo (continua rolando)"),
                     ("→ / ←", "velocidade +5 % / −5 % (Shift: 1 %)"),
                     ("Home", "volta ao começo e zera o cronômetro"),
                     ("Page Up / Page Down", "lauda (bloco) anterior / próxima"),

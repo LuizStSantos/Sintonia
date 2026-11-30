@@ -33,7 +33,8 @@ Detalhes e fluxo: `docs/ARQUITETURA.md`. Como contribuir: `CONTRIBUTING.md`.
 5. **Senha nunca em arquivo ou log.** Só no cofre do sistema (se "lembrar") e na
    memória durante a sessão. Em `config.json` só servidor e usuário.
 6. **Compatibilidade com o Apotec** (teleprompter antigo da equipe): TXT com `//`
-   separando laudas, `<<` `>>` para destaque e os mesmos atalhos (↑/↓ movem, →/←
+   separando laudas, `<<` `>>` para destaque e os mesmos atalhos (↑/↓ começam a
+   rolar subindo/descendo e continuam, Espaço para, →/←
    velocidade, End para, Home início + zera cronômetro, rodinha = velocidade; no
    texto: clique para; segurar + mover levemente ↑/↓ começa a rolar subindo/
    descendo na velocidade escolhida e continua ao soltar).

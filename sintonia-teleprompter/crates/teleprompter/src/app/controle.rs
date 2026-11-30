@@ -186,8 +186,8 @@ impl App {
         let (espaco, cima, baixo, dir, esq, fim, pgup, pgdn, home, f5) = ctx.input(|i| {
             (
                 i.key_pressed(Key::Space),
-                i.key_down(Key::ArrowUp),
-                i.key_down(Key::ArrowDown),
+                i.key_pressed(Key::ArrowUp),
+                i.key_pressed(Key::ArrowDown),
                 i.key_pressed(Key::ArrowRight),
                 i.key_pressed(Key::ArrowLeft),
                 i.key_pressed(Key::End),
@@ -197,28 +197,36 @@ impl App {
                 i.key_pressed(Key::F5),
             )
         });
+        // Espaço: para (se já estiver parado, volta a rolar subindo).
         if espaco {
             self.alternar_rolagem();
         }
-        // Setas ↑/↓ seguradas movem o texto (≈ 3 linhas por segundo);
-        // com Shift, passam rápido.
-        let dt = ctx.input(|i| i.stable_dt).min(0.1);
-        let shift = ctx.input(|i| i.modifiers.shift);
-        if cima {
-            if shift {
-                self.turbo_pedido = -1.0;
-            } else {
-                self.rolagem_em -= 4.0 * dt;
-            }
-            ctx.request_repaint();
-        }
-        if baixo {
-            if shift {
+        // Setas ↑ / ↓, igual ao mouse: começam a rolar subindo (avança) ou
+        // descendo (volta), na velocidade escolhida, e continuam rolando.
+        // Com Shift seguradas: passam rápido enquanto seguradas.
+        let (shift, cima_segurada, baixo_segurada) = ctx.input(|i| {
+            (
+                i.modifiers.shift,
+                i.key_down(Key::ArrowUp),
+                i.key_down(Key::ArrowDown),
+            )
+        });
+        if shift {
+            if cima_segurada {
                 self.turbo_pedido = 1.0;
-            } else {
-                self.rolagem_em += 4.0 * dt;
+                ctx.request_repaint();
             }
-            ctx.request_repaint();
+            if baixo_segurada {
+                self.turbo_pedido = -1.0;
+                ctx.request_repaint();
+            }
+        } else {
+            if cima {
+                self.comecar_rolagem(1.0);
+            }
+            if baixo {
+                self.comecar_rolagem(-1.0);
+            }
         }
         let passo = Self::passo_velocidade(ctx);
         if dir {

@@ -80,12 +80,11 @@ Prints da versão atual, numa tela de 1366 × 768.
 
 | Tecla / mouse | O que faz |
 |---|---|
-| Espaço | rolar / parar |
-| Clique no texto · End · clique na rodinha | para a rolagem |
-| Segurar o botão esquerdo e levar o mouse **levemente** para cima / para baixo | o texto começa a rolar subindo / descendo, na velocidade escolhida — e **continua** ao soltar |
-| ↑ / ↓ (segurar) | move o texto |
+| ↑ · segurar o botão esquerdo e levar o mouse **levemente** para cima | o texto começa a rolar **subindo**, na velocidade escolhida — e continua |
+| ↓ · segurar o botão esquerdo e levar o mouse **levemente** para baixo | o texto começa a rolar **descendo** (de volta) — e continua |
+| Espaço · clique no texto · End · clique na rodinha | **para** a rolagem (Espaço, com o texto parado, volta a rolar) |
 | → / ← · rodinha do mouse | velocidade +5 % / −5 % (com Shift, 1 %; vai de 0 a 100 %) |
-| Segurar avançar / voltar · segurar o botão direito no texto · Shift + ↓ / ↑ | passa rápido (para a frente / para trás) |
+| Segurar avançar / voltar · segurar o botão direito no texto · Shift + ↑ / ↓ (segurar) | passa rápido (para a frente / para trás) |
 | Home | volta ao começo e zera o cronômetro |
 | Page Up / Page Down | lauda (bloco) anterior / próxima |
 | F5 | inicia / pausa o cronômetro |
