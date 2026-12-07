@@ -126,6 +126,24 @@ docker compose up -d
 
 ## 2. Atualizar depois de uma mudança de código
 
+### Com a imagem pronta do GitHub Packages (mais rápido)
+Cada versão lançada publica a imagem `ghcr.io/luizstsantos/sintonia`
+(tags `latest`, `X.Y.Z` e `X.Y`; a tag `main` acompanha o desenvolvimento).
+O `docker-compose.yml` já aponta para `ghcr.io/luizstsantos/sintonia:latest`,
+então, na pasta `controle-tv-db`:
+```bash
+docker compose pull
+docker compose up -d
+```
+Não precisa baixar o `.zip` nem compilar no servidor. Os dados continuam no
+mesmo volume. Para fixar uma versão, troque `latest` por ela no
+`docker-compose.yml` (ex.: `ghcr.io/luizstsantos/sintonia:1.47.0`).
+
+> Se o `docker compose pull` responder `denied`/`unauthorized`, o pacote ainda
+> está privado: no GitHub, em **Packages → sintonia → Package settings →
+> Change visibility**, deixe **Public** (ou faça `docker login ghcr.io` com um
+> token que tenha `read:packages`).
+
 ### Se o código já está atualizado na pasta do servidor
 ```bash
 cd controle-tv-db
@@ -180,6 +198,9 @@ docker volume inspect controle-tv-db_controle-tv-data
 ```
 
 ### Sem docker-compose (Docker puro)
+Com a imagem pronta: `docker pull ghcr.io/luizstsantos/sintonia:latest` e use
+`ghcr.io/luizstsantos/sintonia:latest` no lugar de `controle-tv` abaixo. Ou
+compile a partir do código:
 ```bash
 docker build -t controle-tv .
 docker run -d \

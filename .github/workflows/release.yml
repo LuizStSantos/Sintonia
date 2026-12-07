@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   validar:
@@ -47,3 +48,11 @@ jobs:
             echo "$TAG já publicada"; exit 0
           fi
           gh release create "$TAG" --target "$GITHUB_SHA" --title "Sintonia $VERSION" --notes-file notas.md
+
+      # Tag criada com GITHUB_TOKEN não dispara outros workflows sozinha:
+      # pede aqui a imagem Docker dessa versão (X.Y.Z, X.Y e latest).
+      - name: Publicar a imagem Docker
+        if: env.SKIP != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run docker.yml --ref main -f versao="$VERSION"

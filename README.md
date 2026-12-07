@@ -63,6 +63,13 @@ docker compose up -d --build
 
 Acesse `http://SEU_SERVIDOR:3001`.
 
+A imagem pronta é publicada no GitHub Packages a cada versão
+(`ghcr.io/luizstsantos/sintonia:latest`). Para atualizar sem baixar o código:
+
+```
+docker compose pull && docker compose up -d
+```
+
 O banco SQLite fica num **volume Docker nomeado** (`controle-tv-data`), então
 os dados sobrevivem a reinícios e atualizações do container. Guia completo de
 instalação do zero, atualização e backup em [docs/DEPLOY.md](./docs/DEPLOY.md).
