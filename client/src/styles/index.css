@@ -3444,3 +3444,18 @@ button, input, select, textarea{ font-family:inherit; }
   .pi-cabecalho{ grid-template-columns:1fr; }
   .modo-veiculacao{ grid-template-columns:1fr; }
 }
+
+/* Espelho impresso: sigla na cor do programa no topo da folha. A regra geral
+   de impressão tira cores e fundos (* { background:transparent }); aqui a cor
+   volta de propósito, e print-color-adjust faz o navegador imprimir o fundo. */
+.espelho-print-topo{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px; }
+.espelho-print-programa{ display:inline-flex; align-items:center; gap:8px; }
+@media print{
+  .espelho-print .espelho-print-sigla{
+    background:var(--prog) !important; color:var(--prog-texto) !important;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    font-family:'IBM Plex Mono', monospace !important; font-weight:700; letter-spacing:.05em;
+    font-size:12px !important; padding:3px 10px; border-radius:6px;
+  }
+  .espelho-print .espelho-print-prog-nome{ font-size:11.5px !important; font-weight:600; }
+}

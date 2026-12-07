@@ -146,9 +146,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "37d0ddbd0aba84323d3000834b8f954f797cc16c2a4f8ced8e957186d57c183c",
+      "sha256": "f03ba7ba409414244d188d29cf90f08affce8edc02f618eb62d9db4a0b8c32a0",
       "language": "Markdown",
-      "bytes": 2518,
+      "bytes": 2787,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -2295,9 +2295,9 @@
       ]
     },
     "client/src/features/espelho/EspelhoTab.jsx": {
-      "sha256": "c519ae22ad8c720ea384afa5f2f1aeec5d2e954050e6e7892da0bdf743d4518d",
+      "sha256": "8c03634f0ad87fca14f48ec0397d3e4c867ff5c6a38f037cca7c5be680a10728",
       "language": "JavaScript",
-      "bytes": 47659,
+      "bytes": 48304,
       "symbols": [
         {
           "name": "EspelhoTab",
@@ -3613,9 +3613,9 @@
       "symbols": []
     },
     "client/src/styles/index.css": {
-      "sha256": "1ea58dfac7074a24d4595e4af93ab05d35e0b24a5fd8610e2edb031223781837",
+      "sha256": "be85a4908d3fa0348131962336959fd3f59c9b724e48b8ae7ad629096ee68202",
       "language": "CSS",
-      "bytes": 163143,
+      "bytes": 164029,
       "symbols": []
     },
     "client/vite.config.js": {
@@ -3655,15 +3655,15 @@
       "symbols": []
     },
     "docs/FUNCIONALIDADES.md": {
-      "sha256": "ac2b64c65a61cacbfe063450a3350a0d4ef2093735866d88ea07dc74f1983ee3",
+      "sha256": "15c0de1f0296fa764a7fb32782e0128c6386f9f7b66c08a3ba4681f13c716bae",
       "language": "Markdown",
-      "bytes": 74448,
+      "bytes": 74520,
       "symbols": []
     },
     "qa/screenshots/gerar.mjs": {
-      "sha256": "a7148cb7c9b128c440eb15d91b67a61ba1a35ad86509ca3f8eeb140b33d96835",
+      "sha256": "65bad311c68b523a81a0cf00b3ba022f1100128d21146455383fd14c43717f61",
       "language": "Other",
-      "bytes": 13592,
+      "bytes": 14224,
       "symbols": []
     },
     "server/auth.js": {

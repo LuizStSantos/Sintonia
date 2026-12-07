@@ -217,7 +217,8 @@ para um dia específico, na ordem em que os itens vão ao ar.
   várias páginas impressas (não repete em cada página).
 
 **Exportação**
-- **Imprimir**: usa a função de imprimir do navegador (Ctrl+P / "Salvar
+- **Imprimir**: no topo da folha sai a sigla na cor do programa e o nome
+  do programa. Usa a função de imprimir do navegador (Ctrl+P / "Salvar
   como PDF"), com um layout específico de impressão (só aparece a tabela
   formatada, sem os botões e formulários da tela). O cabeçalho (título do
   programa + data) aparece só uma vez, no topo da primeira página — mesmo em

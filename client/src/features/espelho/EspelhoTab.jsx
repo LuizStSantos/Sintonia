@@ -907,7 +907,18 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
       />
 
       <div className="print-only espelho-print">
-        <div className="report-print-brand">Sintonia</div>
+        <div className="espelho-print-topo">
+          <span className="report-print-brand">Sintonia</span>
+          {form.programaSigla && (() => {
+            const corProg = corSolidaDoPrograma(form.programaSigla, corDoEspelho(programasItems, form));
+            return (
+              <span className="espelho-print-programa">
+                <span className="espelho-print-sigla" style={{ "--prog": corProg, "--prog-texto": textoSobreCor(corProg) }}>{form.programaSigla}</span>
+                {form.programaNome && form.programaNome !== form.programaSigla && <span className="espelho-print-prog-nome">{form.programaNome}</span>}
+              </span>
+            );
+          })()}
+        </div>
         <table className="espelho-print-table">
           <colgroup>
             <col style={{ width: "140px" }} />

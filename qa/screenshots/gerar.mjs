@@ -147,7 +147,7 @@ async function semear() {
 
 // ---------- fotos ----------
 const telas = [];
-const tela = (nome, fn) => telas.push({ nome, fn });
+const tela = (nome, fn, depois) => telas.push({ nome, fn, depois });
 
 async function abrirAba(page, rotulo) {
   await page.locator(".nav-item", { hasText: rotulo }).first().click();
@@ -211,6 +211,19 @@ tela("espelho-editor", async (page) => {
   await page.waitForSelector("text=Imprimir");
 });
 
+// A folha impressa do espelho (botão "Imprimir"), simulando a impressão.
+tela("espelho-impressao", async (page) => {
+  await abrirAba(page, "Espelho");
+  await page.locator(".espelho-linha", { hasText: "CAMPO EM FOCO" }).click();
+  await page.waitForSelector("text=Imprimir");
+  await page.emulateMedia({ media: "print" });
+  await page.setViewportSize({ width: 794, height: 1123 }); // A4 a 96 dpi
+  await page.waitForTimeout(300);
+}, async (page) => {
+  await page.emulateMedia({ media: "screen" });
+  await page.setViewportSize({ width: LARGURA, height: ALTURA });
+});
+
 async function main() {
   await esperarServidor();
   console.log("servidor de demonstração no ar:", base);
@@ -249,6 +262,7 @@ async function main() {
     await page.waitForTimeout(400);
     const arquivo = path.join(saida, `${t.nome}.png`);
     await page.screenshot({ path: arquivo });
+    if (t.depois) await t.depois(page);
     console.log("ok", path.relative(raiz, arquivo));
   }
   await navegador.close();
