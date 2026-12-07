@@ -14,6 +14,9 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - **Espelho impresso**: a sigla na cor do programa (e o nome do programa) no
   topo da folha, ao lado de "Sintonia". Sai colorida mesmo sem marcar "gráficos
   de fundo" na impressão.
+- **OPEC — Nova inserção pergunta o tipo**: ao clicar em "Nova inserção",
+  escolha **Por P.I.** (grade do pedido de inserção) ou **Avulsa** (um VT só).
+  O botão separado "Lançar P.I." da barra saiu.
 - `qa/screenshots/gerar.mjs` aceita `--tema claro` e `--saida <pasta>`, e gera
   também a folha impressa do espelho (`docs/images/espelho-impressao.png`).
 

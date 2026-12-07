@@ -107,8 +107,13 @@ da veiculação e vencimento (ou "não vence", para VTs sem prazo fixo).
 - A coluna **"Quando vai ao ar"** mostra os dias da semana ou as datas
   (com um ícone de calendário).
 
-**Lançar P.I.** (pedido de inserção)
-- Botão na barra da OPEC que copia a grade da P.I. do cliente: cliente, nº
+**Nova inserção: por P.I. ou avulsa**
+- Ao clicar em **Nova inserção**, o sistema pergunta como ela chegou:
+  **Por P.I.** (abre a grade do pedido de inserção) ou **Avulsa** (abre o
+  formulário de um VT só, com dias da semana ou datas específicas).
+
+**Por P.I.** (pedido de inserção)
+- Copia a grade da P.I. do cliente: cliente, nº
   da P.I., campanha, mês, as peças (A, B, C… com título e duração) e uma
   grade com os programas nas linhas e os dias do mês nas colunas (domingos em
   vermelho, letra do dia da semana como no papel).

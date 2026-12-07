@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { RelatorioBotao } from "../relatorios/RelatorioBotao.jsx";
-import { Tv2, Trash2, Pencil, Clock3, Eye, CalendarX, Repeat, FileSpreadsheet, CalendarDays } from "lucide-react";
+import { Tv2, Trash2, Pencil, Clock3, Eye, CalendarX, Repeat, FileSpreadsheet, CalendarDays, FilePlus2, X } from "lucide-react";
 import { uid } from "../../lib/validators.js";
 import { formatDateBR, todayISO, isOverdue, WEEKDAYS, WEEKDAY_KEYS_BY_INDEX, diaSemanaExtenso, formatWeekdays } from "../../lib/dates.js";
 import { clientDisplayName } from "../../lib/financeiro.js";
@@ -55,6 +55,8 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [viewTarget, setViewTarget] = useState(null);
   const [piAberto, setPiAberto] = useState(false);
+  // "Nova inserção" pergunta antes: por P.I. (grade do pedido) ou avulsa.
+  const [escolhaNova, setEscolhaNova] = useState(false);
 
   const { pedirFechar, aviso: avisoNaoSalvo } = useAvisoNaoSalvo({ aberto: drawerOpen, valores: form, fechar: () => setDrawerOpen(false) });
 
@@ -133,16 +135,7 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
       <Toolbar
         search={search} setSearch={setSearch}
         placeholder="Buscar por nome do VT, programa ou cliente..."
-        extraActions={
-          <>
-            {canEdit && (
-              <button type="button" className="btn-ghost" onClick={() => setPiAberto(true)} title="Copiar a grade de uma P.I. (pedido de inserção): cada peça nas datas exatas">
-                <FileSpreadsheet size={16} /> Lançar P.I.
-              </button>
-            )}
-            <RelatorioBotao tipo="break" items={items} />
-          </>
-        }
+        extraActions={<RelatorioBotao tipo="break" items={items} />}
         extraFilter={
           <>
             <Select className="select-filter" value={weekdayFilter} onChange={(e) => setWeekdayFilter(e.target.value)}>
@@ -166,7 +159,7 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
             </label>
           </>
         }
-        onNew={canEdit ? openNew : undefined} newLabel="Nova inserção"
+        onNew={canEdit ? () => setEscolhaNova(true) : undefined} newLabel="Nova inserção"
       />
 
       {diaRef && (
@@ -322,6 +315,30 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
         </div>
       </Drawer>
       {avisoNaoSalvo}
+
+      {escolhaNova && (
+        <div className="confirm-overlay" onClick={() => setEscolhaNova(false)}>
+          <div className="confirm-panel opec-escolha" role="dialog" aria-label="Nova inserção" onClick={(e) => e.stopPropagation()}>
+            <div className="opec-escolha-topo">
+              <h3>Nova inserção</h3>
+              <button className="icon-btn" onClick={() => setEscolhaNova(false)} aria-label="Fechar"><X size={18} /></button>
+            </div>
+            <p>Como essa inserção chegou?</p>
+            <div className="opec-escolha-opcoes">
+              <button type="button" onClick={() => { setEscolhaNova(false); setPiAberto(true); }}>
+                <FileSpreadsheet size={26} />
+                <strong>Por P.I.</strong>
+                <small>Copie a grade do pedido de inserção: peças A, B, C nos dias exatos de cada programa, de uma vez.</small>
+              </button>
+              <button type="button" onClick={() => { setEscolhaNova(false); openNew(); }}>
+                <FilePlus2 size={26} />
+                <strong>Avulsa</strong>
+                <small>Um VT só, em dias da semana fixos ou em datas que você escolhe no calendário.</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <LancarPIModal
         open={piAberto}

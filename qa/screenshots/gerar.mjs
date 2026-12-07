@@ -167,7 +167,8 @@ tela("opec", async (page) => {
 });
 tela("opec-lancar-pi", async (page) => {
   await abrirAba(page, "OPEC");
-  await page.getByRole("button", { name: /Lançar P\.I\./ }).click();
+  await page.getByRole("button", { name: "Nova inserção" }).click();
+  await page.getByRole("button", { name: /Por P\.I\./ }).click();
   const modal = page.locator(".pi-modal");
   await modal.getByLabel("Cliente", { exact: true }).fill("Prefeitura Exemplo");
   await modal.getByPlaceholder("Ex: 202639012").fill("2026-0412");
@@ -191,6 +192,11 @@ tela("opec-lancar-pi", async (page) => {
   await marcar("CAFO", "C", [9, 11, 24, 25, 28, 31]);
   await marcar("DORU", "A", [6, 13]);
   await modal.locator(".pi-corpo").evaluate((el) => el.scrollTo(0, 230));
+});
+tela("opec-nova", async (page) => {
+  await abrirAba(page, "OPEC");
+  await page.getByRole("button", { name: "Nova inserção" }).click();
+  await page.waitForSelector(".opec-escolha");
 });
 tela("opec-datas", async (page) => {
   await abrirAba(page, "OPEC");

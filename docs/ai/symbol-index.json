@@ -146,9 +146,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "f03ba7ba409414244d188d29cf90f08affce8edc02f618eb62d9db4a0b8c32a0",
+      "sha256": "349eb06648156f90c384757e1fd654a6716b363ada9a01080446a613875c8ad4",
       "language": "Markdown",
-      "bytes": 2787,
+      "bytes": 2999,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -164,9 +164,9 @@
       "symbols": []
     },
     "README.md": {
-      "sha256": "f90393d4ce2721cd7aea15b4520bcf181b2e3d172bbc7cf2059a52c38cec792f",
+      "sha256": "3668a668431955ab0f3c825b37b2111fd26e22e162c7fe1719a252c82b400873",
       "language": "Markdown",
-      "bytes": 6362,
+      "bytes": 6424,
       "symbols": []
     },
     "client/index.html": {
@@ -2816,9 +2816,9 @@
       ]
     },
     "client/src/features/opec/OpecTab.jsx": {
-      "sha256": "2362104de29af3261003f0195b1d0ae6a60f3ff1abeb7bb62fc182edfcdab276",
+      "sha256": "f7ef76dc41ead95f3b5acaa34e378beb65f966c4ba814308a0516cabe3605b14",
       "language": "JavaScript",
-      "bytes": 19784,
+      "bytes": 20877,
       "symbols": [
         {
           "name": "OpecTab",
@@ -2826,19 +2826,19 @@
         },
         {
           "name": "openNew",
-          "line": 61
+          "line": 63
         },
         {
           "name": "openEdit",
-          "line": 66
+          "line": 68
         },
         {
           "name": "save",
-          "line": 71
+          "line": 73
         },
         {
           "name": "isExpired",
-          "line": 102
+          "line": 104
         }
       ]
     },
@@ -3613,9 +3613,9 @@
       "symbols": []
     },
     "client/src/styles/index.css": {
-      "sha256": "be85a4908d3fa0348131962336959fd3f59c9b724e48b8ae7ad629096ee68202",
+      "sha256": "da3813a63a4fff5a727fd1c85b2e4c9c588c4457421e26864f6618f046fd4777",
       "language": "CSS",
-      "bytes": 164029,
+      "bytes": 165176,
       "symbols": []
     },
     "client/vite.config.js": {
@@ -3655,15 +3655,15 @@
       "symbols": []
     },
     "docs/FUNCIONALIDADES.md": {
-      "sha256": "15c0de1f0296fa764a7fb32782e0128c6386f9f7b66c08a3ba4681f13c716bae",
+      "sha256": "f0d8053178de4da5e720705ff847d4a87fdbfedd84182cf15cf9347ccd424cc3",
       "language": "Markdown",
-      "bytes": 74520,
+      "bytes": 74748,
       "symbols": []
     },
     "qa/screenshots/gerar.mjs": {
-      "sha256": "65bad311c68b523a81a0cf00b3ba022f1100128d21146455383fd14c43717f61",
+      "sha256": "4f7205f27a92df1ff805df844358ba56be495940872b2abf7bc09b0a749f2738",
       "language": "Other",
-      "bytes": 14224,
+      "bytes": 14481,
       "symbols": []
     },
     "server/auth.js": {
