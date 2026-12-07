@@ -629,7 +629,11 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
             disabled={!canEdit}
           >
             <option value="">Selecione um programa...</option>
-            {(programasItems || []).map((p) => <option key={p.id} value={p.id}>{p.nome}{p.sigla ? ` (${p.sigla})` : ""}</option>)}
+            {(programasItems || []).map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.nome}{p.sigla ? <>{" "}<SiglaBadge sigla={p.sigla} cor={p.cor} className="espelho-opcao-sigla" /></> : ""}
+              </option>
+            ))}
           </Select>
         </Field>
         <Field label="Data de veiculação">
@@ -659,7 +663,12 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
           <button type="button" className="icon-btn" onClick={() => setAvisoAlteracao("")} aria-label="Dispensar aviso">×</button>
         </div>
       )}
-      {form.data && <p className="field-hint espelho-dia-semana">{diaSemanaExtenso(form.data)}{form.horarioPrograma ? ` · ${form.horarioPrograma}` : ""}</p>}
+      {(form.data || form.programaSigla) && (
+        <p className="field-hint espelho-dia-semana">
+          {form.programaSigla && <SiglaBadge sigla={form.programaSigla} cor={corDoEspelho(programasItems, form)} className="espelho-editor-sigla" title={form.programaNome} />}
+          {[form.programaNome && form.programaNome !== form.programaSigla ? form.programaNome : "", form.data ? diaSemanaExtenso(form.data) : "", form.horarioPrograma].filter(Boolean).join(" · ")}
+        </p>
+      )}
 
       {canEdit && (
         <div className="espelho-adders">

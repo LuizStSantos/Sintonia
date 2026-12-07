@@ -6,6 +6,11 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado
+- **Espelho — sigla colorida no editor**: ao abrir/editar um espelho, o selo da
+  sigla com a cor do programa aparece logo abaixo do programa (junto do nome,
+  dia da semana e horário) e também na lista de escolha do programa.
+
 ## [1.47.0] — 2026-12-07
 
 Cliente 1.47.0 · servidor 1.27.0
