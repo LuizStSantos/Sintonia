@@ -6,20 +6,6 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
-### Adicionado
-- **Espelho — cabeçalho do programa no editor**: ao abrir/editar um espelho,
-  aparece uma faixa com a cor do programa, a sigla em destaque (cor sólida, texto
-  branco ou escuro conforme a cor), o nome do programa e a data e o horário. A
-  lista de escolha do programa também mostra o selo colorido da sigla.
-- **Espelho impresso**: a sigla na cor do programa (e o nome do programa) no
-  topo da folha, ao lado de "Sintonia". Sai colorida mesmo sem marcar "gráficos
-  de fundo" na impressão.
-- **OPEC — Nova inserção pergunta o tipo**: ao clicar em "Nova inserção",
-  escolha **Por P.I.** (grade do pedido de inserção) ou **Avulsa** (um VT só).
-  O botão separado "Lançar P.I." da barra saiu.
-- `qa/screenshots/gerar.mjs` aceita `--tema claro` e `--saida <pasta>`, e gera
-  também a folha impressa do espelho (`docs/images/espelho-impressao.png`).
-
 ## [1.47.0] — 2026-12-07
 
 Cliente 1.47.0 · servidor 1.27.0
@@ -28,13 +14,25 @@ Cliente 1.47.0 · servidor 1.27.0
 - **OPEC — datas específicas**: cada inserção pode ir ao ar em dias da
   semana (como antes) **ou** em datas exatas escolhidas num calendário. Resolve
   o material que vai numa sexta e não na outra.
-- **OPEC — Lançar P.I.**: copia a grade do pedido de inserção (peças A, B, C…
-  × programas × dias do mês, com totais por dia/programa como no papel) e cria
-  uma inserção por peça × programa com as datas exatas, etiquetada com o nº da P.I.
+- **OPEC — Nova inserção por P.I. ou avulsa**: ao clicar em "Nova inserção",
+  escolha **Por P.I.** — copia a grade do pedido de inserção (peças A, B, C… ×
+  programas × dias do mês, com totais por dia/programa como no papel) e cria uma
+  inserção por peça × programa com as datas exatas, etiquetada com o nº da P.I. —
+  ou **Avulsa** (um VT só).
 - **Programas — cor da sigla**: automática, uma das cores prontas ou qualquer
   outra; usada no selo do Espelho, da OPEC e dos Programas.
+- **Espelho — cabeçalho do programa no editor**: ao abrir/editar um espelho,
+  aparece uma faixa com a cor do programa, a sigla em destaque (cor sólida, texto
+  branco ou escuro conforme a cor), o nome do programa e a data e o horário. A
+  lista de escolha do programa também mostra o selo colorido da sigla.
+- **Espelho impresso**: a sigla na cor do programa (e o nome do programa) no
+  topo da folha, ao lado de "Sintonia". Sai colorida mesmo sem marcar "gráficos
+  de fundo" na impressão.
+- `qa/screenshots/gerar.mjs` aceita `--tema claro` e `--saida <pasta>`, e gera
+  também a folha impressa do espelho (`docs/images/espelho-impressao.png`).
 - **API**: `GET /api/espelho` devolve `programaCor` (cor atual do programa) para
-  o Sintonia Teleprompter desenhar o selo com a mesma cor.
+  o Sintonia Teleprompter desenhar o selo com a mesma cor (no teleprompter:
+  LuizStSantos/Sintonia-Teleprompter#5).
 - **Imagens do sistema no README**, geradas por `qa/screenshots/gerar.mjs` com
   servidor descartável e dados fictícios.
 - **Organização do projeto**: `CLAUDE.md`, agentes em `.claude/agents/`
