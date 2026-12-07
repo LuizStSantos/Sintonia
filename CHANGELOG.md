@@ -6,6 +6,12 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado
+- Imagem Docker pronta no GitHub Packages (`ghcr.io/luizstsantos/sintonia`):
+  publicada a cada versão (`latest`, `X.Y.Z`, `X.Y`) e a cada mudança na
+  `main` (tag `main`). Atualizar o servidor agora é `docker compose pull &&
+  docker compose up -d`; `docker compose up -d --build` continua funcionando.
+
 ## [1.47.0] — 2026-12-07
 
 Cliente 1.47.0 · servidor 1.27.0
