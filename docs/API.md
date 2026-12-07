@@ -121,7 +121,7 @@ do programa (`"#RRGGBB"`, do campo `cor` do cadastro em `programas`) ou `""`
 - `opec.modoVeiculacao` — `"semana"` (padrão, usa `diasSemana`/`inicio`/
   `vencimento`) ou `"datas"` (usa `datas`: lista de `AAAA-MM-DD`; `inicio` e
   `vencimento` = primeira e última data). Também `pi`, `campanha` e `peca`
-  quando a inserção veio do "Lançar P.I.". A regra de "vai ao ar no dia" é
+  quando a inserção foi criada "Por P.I." (Nova inserção). A regra de "vai ao ar no dia" é
   `noArNoDia` em `client/src/lib/opec.js`.
 - `espelho.programaCor` — cor gravada junto com o espelho (fallback se o
   programa for apagado).
