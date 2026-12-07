@@ -7,9 +7,11 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Adicionado
-- **Espelho — sigla colorida no editor**: ao abrir/editar um espelho, o selo da
-  sigla com a cor do programa aparece logo abaixo do programa (junto do nome,
-  dia da semana e horário) e também na lista de escolha do programa.
+- **Espelho — cabeçalho do programa no editor**: ao abrir/editar um espelho,
+  aparece uma faixa com a cor do programa, a sigla em destaque (cor sólida, texto
+  branco ou escuro conforme a cor), o nome do programa e a data e o horário. A
+  lista de escolha do programa também mostra o selo colorido da sigla.
+- `qa/screenshots/gerar.mjs` aceita `--tema claro` e `--saida <pasta>`.
 
 ## [1.47.0] — 2026-12-07
 

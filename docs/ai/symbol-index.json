@@ -146,9 +146,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "958151df092437d4d6c0067dde6d793e8d63615edad3865194c692ff4f650064",
+      "sha256": "37d0ddbd0aba84323d3000834b8f954f797cc16c2a4f8ced8e957186d57c183c",
       "language": "Markdown",
-      "bytes": 2115,
+      "bytes": 2518,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -2295,9 +2295,9 @@
       ]
     },
     "client/src/features/espelho/EspelhoTab.jsx": {
-      "sha256": "82a89e39a5189af74a4a88ad8a3bae2c415bad031a179a3b05dc4b5b6755ddb0",
+      "sha256": "c519ae22ad8c720ea384afa5f2f1aeec5d2e954050e6e7892da0bdf743d4518d",
       "language": "JavaScript",
-      "bytes": 46421,
+      "bytes": 47659,
       "symbols": [
         {
           "name": "EspelhoTab",
@@ -3006,9 +3006,9 @@
       ]
     },
     "client/src/lib/espelho.js": {
-      "sha256": "b52d6c1079ec83afaff7db07315b1d3fe47ff69430cd42cb7933496eb78b4ed5",
+      "sha256": "062456d55154d07534410f0b6bc244a457419628c2011690db144c29d2917481",
       "language": "JavaScript",
-      "bytes": 1534,
+      "bytes": 2392,
       "symbols": [
         {
           "name": "numeroBlocoNoIndice",
@@ -3021,6 +3021,18 @@
         {
           "name": "tomDoPrograma",
           "line": 29
+        },
+        {
+          "name": "corSolidaDoPrograma",
+          "line": 38
+        },
+        {
+          "name": "textoSobreCor",
+          "line": 42
+        },
+        {
+          "name": "lin",
+          "line": 44
         }
       ]
     },
@@ -3601,9 +3613,9 @@
       "symbols": []
     },
     "client/src/styles/index.css": {
-      "sha256": "268f083482560cac50c24528a9086de3d2a373e63b1812a00eceb770e792894d",
+      "sha256": "1ea58dfac7074a24d4595e4af93ab05d35e0b24a5fd8610e2edb031223781837",
       "language": "CSS",
-      "bytes": 161436,
+      "bytes": 163143,
       "symbols": []
     },
     "client/vite.config.js": {
@@ -3649,9 +3661,9 @@
       "symbols": []
     },
     "qa/screenshots/gerar.mjs": {
-      "sha256": "d8e1d93ba0f67ab9de6e76cebe59f2a1a3b3901fd3a5c255e44c8b349ba63d07",
+      "sha256": "a7148cb7c9b128c440eb15d91b67a61ba1a35ad86509ca3f8eeb140b33d96835",
       "language": "Other",
-      "bytes": 12957,
+      "bytes": 13592,
       "symbols": []
     },
     "server/auth.js": {

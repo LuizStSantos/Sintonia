@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Trash2, Search, AlertTriangle, Eye, Printer, ScrollText, ArrowUp, ArrowDown, FileText, GripVertical, Check, Clock3, Repeat2 } from "lucide-react";
+import { Plus, Trash2, Search, AlertTriangle, Eye, Printer, ScrollText, ArrowUp, ArrowDown, FileText, GripVertical, Check, Clock3, Repeat2, CalendarDays } from "lucide-react";
 import { uid } from "../../lib/validators.js";
 import { formatDateBR, todayISO, diaSemanaExtenso } from "../../lib/dates.js";
 import { noArNoDia } from "../../lib/opec.js";
@@ -7,7 +7,7 @@ import { formatDuracaoAspas, parseDuracaoParaSegundos, formatSegundosParaDuracao
 import { caixaAlta, primeirosDoisNomes } from "../../lib/text.js";
 import { getHorarios, formatHorarios, corDoEspelho, corValida } from "../../lib/programas.js";
 import { SiglaBadge } from "../../components/common/SiglaBadge.jsx";
-import { numeroBlocoNoIndice, diasParaExpirar } from "../../lib/espelho.js";
+import { numeroBlocoNoIndice, diasParaExpirar, corSolidaDoPrograma, textoSobreCor } from "../../lib/espelho.js";
 import { useEspelhoRetencao } from "./useEspelhoRetencao.js";
 import { useEspelhoVistos } from "./useEspelhoVistos.js";
 import { apiListEspelhoModelos, apiCreateEspelhoModelo, apiUpdateEspelhoModelo, apiDeleteEspelhoModelo } from "../../api/espelhoModelos.js";
@@ -663,11 +663,30 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
           <button type="button" className="icon-btn" onClick={() => setAvisoAlteracao("")} aria-label="Dispensar aviso">×</button>
         </div>
       )}
-      {(form.data || form.programaSigla) && (
-        <p className="field-hint espelho-dia-semana">
-          {form.programaSigla && <SiglaBadge sigla={form.programaSigla} cor={corDoEspelho(programasItems, form)} className="espelho-editor-sigla" title={form.programaNome} />}
-          {[form.programaNome && form.programaNome !== form.programaSigla ? form.programaNome : "", form.data ? diaSemanaExtenso(form.data) : "", form.horarioPrograma].filter(Boolean).join(" · ")}
-        </p>
+      {form.programaSigla ? (() => {
+        const corProg = corSolidaDoPrograma(form.programaSigla, corDoEspelho(programasItems, form));
+        return (
+        <div className="espelho-cabecalho-prog" style={{ "--prog": corProg, "--prog-texto": textoSobreCor(corProg) }}>
+          <span className="espelho-cabecalho-sigla">{form.programaSigla}</span>
+          <div className="espelho-cabecalho-nome">
+            <strong>{form.programaNome || form.programaSigla}</strong>
+            <span>Espelho do programa</span>
+          </div>
+          <div className="espelho-cabecalho-chips">
+            {form.data && (
+              <span className="espelho-cabecalho-chip">
+                <CalendarDays size={14} />
+                {diaSemanaExtenso(form.data).charAt(0) + diaSemanaExtenso(form.data).slice(1).toLowerCase()}, {formatDateBR(form.data)}
+              </span>
+            )}
+            {form.horarioPrograma && (
+              <span className="espelho-cabecalho-chip"><Clock3 size={14} />{form.horarioPrograma}</span>
+            )}
+          </div>
+        </div>
+        );
+      })() : (
+        form.data && <p className="field-hint espelho-dia-semana">{diaSemanaExtenso(form.data)}</p>
       )}
 
       {canEdit && (

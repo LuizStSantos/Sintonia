@@ -25,7 +25,12 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const saida = path.join(raiz, "docs", "images");
+const args0 = process.argv.slice(2);
+const opcao0 = (nome) => { const i = args0.indexOf(`--${nome}`); return i >= 0 ? args0[i + 1] : ""; };
+// --tema claro: tira as fotos no tema claro; --saida <pasta>: grava em outra
+// pasta (ex.: para conferir sem trocar as imagens do README).
+const temaClaro = opcao0("tema") === "claro";
+const saida = opcao0("saida") ? path.resolve(opcao0("saida")) : path.join(raiz, "docs", "images");
 const args = process.argv.slice(2);
 const opcao = (nome, padrao) => { const i = args.indexOf(`--${nome}`); return i >= 0 ? args[i + 1] : padrao; };
 const so = opcao("so", "").split(",").filter(Boolean);
@@ -213,7 +218,7 @@ async function main() {
   console.log("dados de exemplo cadastrados");
   fs.mkdirSync(saida, { recursive: true });
   const navegador = await chromium.launch(opcao("chromium") ? { executablePath: opcao("chromium") } : {});
-  const contexto = await navegador.newContext({ viewport: { width: LARGURA, height: ALTURA }, deviceScaleFactor: 1, locale: "pt-BR", timezoneId: "America/Sao_Paulo", colorScheme: "dark" });
+  const contexto = await navegador.newContext({ viewport: { width: LARGURA, height: ALTURA }, deviceScaleFactor: 1, locale: "pt-BR", timezoneId: "America/Sao_Paulo", colorScheme: temaClaro ? "light" : "dark" });
   const page = await contexto.newPage();
   page.setDefaultTimeout(10000);
   const erros = [];
@@ -226,7 +231,12 @@ async function main() {
     await page.locator("input[type=password]").fill("admin123");
     await page.getByRole("button", { name: "Entrar" }).click();
     await page.waitForSelector(".nav-item");
-    await page.evaluate(() => localStorage.setItem("sintonia:notif-dismissed", "1"));
+    await page.evaluate((claro) => {
+      localStorage.setItem("sintonia:notif-dismissed", "1");
+      if (claro) localStorage.setItem("sintonia:theme", "claro");
+      else localStorage.removeItem("sintonia:theme");
+    }, temaClaro);
+    if (temaClaro) { await page.reload(); await page.waitForSelector(".nav-item"); }
   };
 
   for (const t of telas) {

@@ -32,4 +32,18 @@ const tomDoPrograma = (sigla) => {
   return TONS_PROGRAMA[h % TONS_PROGRAMA.length];
 };
 
-export { tomDoPrograma, ESPELHO_LABELS_PRESET, numeroBlocoNoIndice, diasParaExpirar };
+// Cor (hex) de cada tom automático — a mesma do texto do .badge-<tom> no tema
+// escuro. Usada onde precisa de uma cor sólida (ex.: faixa do cabeçalho).
+const HEX_DO_TOM = { blue: "#5FA8E8", green: "#5FD394", amber: "#E8A93A", purple: "#B79BF0", teal: "#4FD1C5" };
+const corSolidaDoPrograma = (sigla, cor) => cor || HEX_DO_TOM[tomDoPrograma(sigla)];
+
+// Texto legível em cima de uma cor sólida: escuro em cores claras (âmbar,
+// lima...), branco nas escuras. Luminância relativa (WCAG).
+const textoSobreCor = (hex) => {
+  const n = parseInt(String(hex).slice(1), 16);
+  const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  return L > 0.3 ? "#14161A" : "#FFFFFF";
+};
+
+export { tomDoPrograma, corSolidaDoPrograma, textoSobreCor, ESPELHO_LABELS_PRESET, numeroBlocoNoIndice, diasParaExpirar };
