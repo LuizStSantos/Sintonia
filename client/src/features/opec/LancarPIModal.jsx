@@ -15,9 +15,11 @@ import { ClientePicker } from "../../components/pickers/ClientePicker.jsx";
 const CORES_PECA = ["#4C8BE8", "#E8A93A", "#4CAF6D", "#9B7BEA", "#E05A9C", "#2CB8AC", "#EE7A2F", "#8A919C"];
 const LETRAS = "ABCDEFGH";
 
+// Mês padrão da P.I.: o atual; a partir do dia 21, o próximo (P.I. costuma
+// chegar no fim do mês anterior).
 const proximoMes = () => {
   const d = new Date(todayISO() + "T00:00:00");
-  d.setMonth(d.getMonth() + 1, 1);
+  d.setMonth(d.getMonth() + (d.getDate() > 20 ? 1 : 0), 1);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 };
 

@@ -1238,7 +1238,7 @@ tbody tr:hover{ background:var(--panel-2); }
 .drawer-body{ padding:18px 20px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px; }
 .field{ display:flex; flex-direction:column; gap:6px; }
 .field-label{ font-size:12.5px; color:var(--text-dim); }
-.field input, .field select, .field textarea{
+.field input, .field select, .field textarea, .pi-modal input, .pi-modal select{
   background:var(--panel-2);
   border:1px solid var(--border);
   border-radius:7px;
@@ -1249,8 +1249,8 @@ tbody tr:hover{ background:var(--panel-2); }
   transition:border-color .12s ease, box-shadow .12s ease;
 }
 .field textarea{ resize:vertical; min-height:70px; line-height:1.4; }
-.field input:hover, .field select:hover, .field textarea:hover{ border-color:var(--text-dimmer); }
-.field input:focus, .field select:focus, .field textarea:focus{
+.field input:hover, .field select:hover, .field textarea:hover, .pi-modal input:hover, .pi-modal select:hover{ border-color:var(--text-dimmer); }
+.field input:focus, .field select:focus, .field textarea:focus, .pi-modal input:focus, .pi-modal select:focus{
   outline:none;
   border-color:var(--blue);
   box-shadow:0 0 0 3px rgba(76,139,232,0.15);
@@ -3395,6 +3395,7 @@ button, input, select, textarea{ font-family:inherit; }
 .pi-grade th, .pi-grade td{ border:1px solid var(--border); padding:0; text-align:center; min-width:30px; height:32px; }
 .pi-grade thead th{ background:var(--panel-2); font-weight:600; padding:3px 0; }
 .pi-grade thead th.domingo{ color:var(--red); }
+.pi-grade .pi-prog select{ width:100%; padding:5px 8px; font-size:12.5px; }
 .pi-grade .pi-prog{ text-align:left; padding:0 10px; min-width:190px; white-space:nowrap; position:sticky; left:0; background:var(--panel); z-index:1; }
 .pi-grade .pi-prog .badge{ margin-right:6px; }
 .pi-grade .pi-prog-remover{ float:right; margin-top:5px; }

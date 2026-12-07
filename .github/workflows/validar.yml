@@ -1,0 +1,41 @@
+name: Validar
+
+# Build do front, sintaxe do servidor e scripts da IA — em todo PR e push.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Dependências
+        run: |
+          npm ci --prefix client
+          npm ci --prefix server
+      - name: Build do front-end
+        run: npm run build --prefix client
+      - name: Sintaxe do servidor
+        run: for f in server/*.js; do node --check "$f"; done
+      - name: Servidor sobe e responde
+        run: |
+          DB_PATH="$RUNNER_TEMP/ci.db" PORT=3999 node server/index.js &
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3999/api/auth/me || true)
+            [ "$code" = "401" ] && exit 0
+            sleep 1
+          done
+          echo "::error::o servidor não respondeu"; exit 1
+      - name: Scripts da IA
+        run: |
+          python3 .claude/scripts/atualizar_mapa.py --find opec > /dev/null
+          python3 .claude/scripts/contrato_teleprompter.py --files README.md

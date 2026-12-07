@@ -76,6 +76,13 @@ Esse cadastro alimenta os seletores de "programa" em Entrevistados, OPEC e
 Espelho — por isso vale manter consistente (a sigla usada aqui é o que
 aparece nas outras telas).
 
+**Cor da sigla**: cada programa pode ter a sua cor ("Automática", uma das
+cores prontas ou "Outra" para escolher qualquer uma). É a cor do selo da
+sigla na lista de espelhos, na OPEC, nos Programas e também no **Sintonia
+Teleprompter** (o teleprompter recebe a cor pela API). Mudar a cor muda
+também os espelhos já salvos. Sem cor escolhida, fica a cor automática de
+sempre (calculada pela sigla), então nada muda para quem não mexer.
+
 ## OPEC
 Cadastro dos comerciais/inserções publicitárias que entram nos blocos dos
 programas: nome do VT, programa, cliente, dias da semana em que vai ao ar,
@@ -90,6 +97,29 @@ da veiculação e vencimento (ou "não vence", para VTs sem prazo fixo).
 - Tem um atalho para buscar um cliente já cadastrado (aba Clientes) e
   preencher o nome automaticamente.
 
+**Quando vai ao ar: dias da semana ou datas específicas**
+- **Dias da semana** (o jeito de sempre): o VT vai toda semana nos dias
+  marcados, do início ao vencimento.
+- **Datas específicas**: um calendário onde se marca dia a dia em que o VT
+  vai (com atalhos "marcar todas as sextas do mês" para depois tirar as
+  exceções). Serve para quando um material vai numa sexta e não na outra.
+  O início e o vencimento passam a ser a primeira e a última data.
+- A coluna **"Quando vai ao ar"** mostra os dias da semana ou as datas
+  (com um ícone de calendário).
+
+**Lançar P.I.** (pedido de inserção)
+- Botão na barra da OPEC que copia a grade da P.I. do cliente: cliente, nº
+  da P.I., campanha, mês, as peças (A, B, C… com título e duração) e uma
+  grade com os programas nas linhas e os dias do mês nas colunas (domingos em
+  vermelho, letra do dia da semana como no papel).
+- Escolha a peça e clique nos dias para marcar; clicar de novo apaga. Os
+  totais por dia, por programa e o total geral aparecem como na P.I. — dá
+  para conferir com o "Total de inserções" do papel antes de lançar.
+- Ao lançar, cada **peça × programa** vira uma inserção na OPEC com as datas
+  exatas (ex.: "Natal" no programa A nos dias 04, 05, 07, 17, 22 e 23). A
+  inserção mostra a etiqueta "P.I. nº · peça".
+- O cálculo do tempo de break do Espelho, o painel de Início e os
+  Relatórios usam essas datas — o material só conta no dia em que vai.
 ## Espelho
 A aba mais elaborada do sistema: monta o roteiro completo de um programa
 para um dia específico, na ordem em que os itens vão ao ar.
@@ -187,7 +217,7 @@ para um dia específico, na ordem em que os itens vão ao ar.
   várias páginas impressas (não repete em cada página).
 
 **Exportação**
-- **Baixar PDF**: usa a função de imprimir do navegador (Ctrl+P / "Salvar
+- **Imprimir**: usa a função de imprimir do navegador (Ctrl+P / "Salvar
   como PDF"), com um layout específico de impressão (só aparece a tabela
   formatada, sem os botões e formulários da tela). O cabeçalho (título do
   programa + data) aparece só uma vez, no topo da primeira página — mesmo em
@@ -195,7 +225,7 @@ para um dia específico, na ordem em que os itens vão ao ar.
   topo de cada página seguinte (e o "TEMPO TOTAL" do rodapé, pelo mesmo
   motivo, não repete em cada página — só sai uma vez, no final de
   verdade).
-- **Baixar TXT (teleprompter)**: gera um arquivo de texto no formato que o
+- **Baixar TXT**: gera um arquivo de texto no formato que o
   teleprompter da bancada espera. Importante: esse arquivo **nunca contém a
   barra "/"** (o teleprompter trava com ela) — datas saem como `DD-MM` em vez
   de `DD/MM`, e qualquer "/" dentro de um texto digitado é trocada por "-"
@@ -364,7 +394,7 @@ rolagem lateral da página, nada cortado, botões fáceis de tocar):
   pagar/receber, Relatórios, Histórico, Usuários etc.). No computador nada muda.
 - **Botões maiores**: dias da semana, prioridades, permissões, calendário e
   "mostrar senha" têm pelo menos ~38px de altura.
-- **Espelho**: a barra do editor (Baixar PDF / TXT / Salvar) quebra em linhas
+- **Espelho**: a barra do editor (Imprimir / Baixar TXT / Salvar) quebra em linhas
   em vez de vazar da tela.
 - **Backup**: o campo "Choose File" em inglês foi trocado por um botão
   "Escolher arquivo de backup".
@@ -1062,7 +1092,7 @@ A caixa "Nova rede" em Configurações > Geral agora tem o mesmo visual dos outr
   nenhum botão.
 
 ### Espelho: tempo total ao vivo
-Enquanto monta o espelho, o **tempo total** aparece o tempo todo no topo (ao lado de "Baixar PDF")
+Enquanto monta o espelho, o **tempo total** aparece o tempo todo no topo (ao lado de "Imprimir")
 e também na linha "Roteiro", junto com a divisão em conteúdo e break (passagens de bloco).
 Atualiza sozinho a cada item adicionado, removido ou com a duração alterada. É o mesmo valor
 que sai no rodapé do PDF ("TEMPO TOTAL"); antes só dava para ver baixando o PDF.
