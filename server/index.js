@@ -97,6 +97,7 @@ import {
   limparSmtp,
 } from "./backup.js";
 import { textoProximo } from "./backupEmail.js";
+import { comCorDoPrograma } from "./programaCor.js";
 import { getVistos, marcarVisto, marcarTodosVistos, apagarVistosDoUsuario, aplicarAlteracao } from "./espelhoVistos.js";
 import {
   INICIO_DIR, INICIO_TIPOS_ARQUIVO, INICIO_IMAGEM_MAX_MB, INICIO_VIDEO_MAX_MB,
@@ -1124,7 +1125,9 @@ app.get(
     if (req.params.collection === "entrevistados") pruneEntrevistadosELog();
     if (req.params.collection === "contasReceber") pruneContasReceberELog();
     if (req.params.collection === "contasPagar") pruneContasPagarELog();
-    res.json(listItems(req.params.collection));
+    const itens = listItems(req.params.collection);
+    // Espelho: cada um leva a cor atual do programa (ver server/programaCor.js).
+    res.json(req.params.collection === "espelho" ? comCorDoPrograma(itens) : itens);
   }
 );
 

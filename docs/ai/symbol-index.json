@@ -1,0 +1,4605 @@
+{
+  "schema": 2,
+  "files": {
+    ".claude/agents/sintonia-documentacao.md": {
+      "sha256": "7bf3368257c2633529d5f78f4b2dcb9148001eadaaeeb547ee2107e087737e40",
+      "language": "Markdown",
+      "bytes": 796,
+      "symbols": []
+    },
+    ".claude/agents/sintonia-guardiao-teleprompter.md": {
+      "sha256": "d10e764593669ed4af7c64c92e30bcda5125c6fda4dbb004574cca8a660c4f6b",
+      "language": "Markdown",
+      "bytes": 1758,
+      "symbols": []
+    },
+    ".claude/agents/sintonia-orquestrador.md": {
+      "sha256": "0be5e5ad922bc57336ef431f1e96be631234dbd3a9b91bda324115f7ec6167a3",
+      "language": "Markdown",
+      "bytes": 1458,
+      "symbols": []
+    },
+    ".claude/agents/sintonia-qa-telas.md": {
+      "sha256": "5ff868c7753ffafb6c7ba3e4a840048b610d5313ceefc626d005a383e48a1476",
+      "language": "Markdown",
+      "bytes": 889,
+      "symbols": []
+    },
+    ".claude/agents/sintonia-release.md": {
+      "sha256": "5f3918a6bb7931fc2bb37bdfea5db2455c50edf0b99891ff104d1cb59bf0e5ba",
+      "language": "Markdown",
+      "bytes": 1090,
+      "symbols": []
+    },
+    ".claude/agents/sintonia-revisor-backend.md": {
+      "sha256": "6efec964970535f11c3dfd7f63f4feb64cc2f5ebc8fdefc57c230892e665e901",
+      "language": "Markdown",
+      "bytes": 1256,
+      "symbols": []
+    },
+    ".claude/agents/sintonia-revisor-frontend.md": {
+      "sha256": "2524acc326bdac26addf045d462126fc9b9fb04d81727db81b9e70def71dccbf",
+      "language": "Markdown",
+      "bytes": 1261,
+      "symbols": []
+    },
+    ".claude/agents/sintonia-revisor-seguranca.md": {
+      "sha256": "094f4d53ff9303176f96a8843adae9ec7719bc21948f8620b9f1543d4ede5506",
+      "language": "Markdown",
+      "bytes": 1106,
+      "symbols": []
+    },
+    ".claude/scripts/atualizar_mapa.py": {
+      "sha256": "572847dbba792db12d3ce5cbdff43a817b43ae32b73aad993df3b078f96b4743",
+      "language": "Python",
+      "bytes": 9453,
+      "symbols": [
+        {
+          "name": "eligible",
+          "line": 81
+        },
+        {
+          "name": "candidate_files",
+          "line": 99
+        },
+        {
+          "name": "read_index",
+          "line": 111
+        },
+        {
+          "name": "parse_symbols",
+          "line": 121
+        },
+        {
+          "name": "write_if_different",
+          "line": 135
+        },
+        {
+          "name": "refresh",
+          "line": 142
+        },
+        {
+          "name": "find",
+          "line": 195
+        }
+      ]
+    },
+    ".claude/scripts/contrato_teleprompter.py": {
+      "sha256": "6dace9f2fa1d8c7e1c70a6c720eaf17cd1d1a3aabaf3a5d2e288df9be05d6e9b",
+      "language": "Python",
+      "bytes": 4926,
+      "symbols": [
+        {
+          "name": "alterados",
+          "line": 44
+        },
+        {
+          "name": "git",
+          "line": 45
+        },
+        {
+          "name": "css_mexeu",
+          "line": 55
+        },
+        {
+          "name": "impacto",
+          "line": 62
+        },
+        {
+          "name": "relatorio",
+          "line": 69
+        },
+        {
+          "name": "main",
+          "line": 79
+        }
+      ]
+    },
+    ".claude/settings.json": {
+      "sha256": "b283fe64bfdef5a1d9f412d655a6ef8f1482c97e8da932d5cf6c529052a63782",
+      "language": "JSON",
+      "bytes": 296,
+      "symbols": []
+    },
+    ".dockerignore": {
+      "sha256": "1b0b99c13e4ad5ee5a4c404f1316bc7d556542d7a2e4a8b5a7bfc23efbd7c2ce",
+      "language": "Other",
+      "bytes": 117,
+      "symbols": []
+    },
+    ".github/workflows/release.yml": {
+      "sha256": "117eea73ec75b38f8178162d2e2d45774e5574791d66b935769c6b05c3e68ab2",
+      "language": "YAML",
+      "bytes": 1530,
+      "symbols": []
+    },
+    ".github/workflows/validar.yml": {
+      "sha256": "89a984cdf04d8118ddad5bef5ef1f8287d2aa93b98d5f49ba85e78746b0890c5",
+      "language": "YAML",
+      "bytes": 1232,
+      "symbols": []
+    },
+    ".gitignore": {
+      "sha256": "53e9751c9f67b42a4bc1187e27d7753c711a295c87b200c8a1ca5d2223e6c6ec",
+      "language": "Other",
+      "bytes": 61,
+      "symbols": []
+    },
+    "CHANGELOG.md": {
+      "sha256": "349eb06648156f90c384757e1fd654a6716b363ada9a01080446a613875c8ad4",
+      "language": "Markdown",
+      "bytes": 2999,
+      "symbols": []
+    },
+    "CLAUDE.md": {
+      "sha256": "4ac5dee35763eba6ba3b474f57a12c6517a57e87682c979998179931b792f62e",
+      "language": "Markdown",
+      "bytes": 2949,
+      "symbols": []
+    },
+    "Dockerfile": {
+      "sha256": "72fb05f2017fa25cd1de8e8f84b030b3ce4d00f35ac2b335ed2072e3d7420aa2",
+      "language": "Build",
+      "bytes": 773,
+      "symbols": []
+    },
+    "README.md": {
+      "sha256": "3668a668431955ab0f3c825b37b2111fd26e22e162c7fe1719a252c82b400873",
+      "language": "Markdown",
+      "bytes": 6424,
+      "symbols": []
+    },
+    "client/index.html": {
+      "sha256": "f76b6e571c8fd6378202980da7b8bda6bd57895d0f6796eb5acac3e8808f60c0",
+      "language": "HTML",
+      "bytes": 385,
+      "symbols": []
+    },
+    "client/package-lock.json": {
+      "sha256": "2b60d5d2063791e3f4d9b126e53525ca217fe4ea1cd431e8d40a02555a9a728a",
+      "language": "JSON",
+      "bytes": 60792,
+      "symbols": []
+    },
+    "client/package.json": {
+      "sha256": "44ec56a993a7925f81b22dae2e69d9100f658115d12141151acc5e2a3986a6ea",
+      "language": "JSON",
+      "bytes": 508,
+      "symbols": []
+    },
+    "client/src/App.jsx": {
+      "sha256": "cda07a8e7ea5995b997822a4b3242884c3e65082bb0e53ee34ef7d1ad424f658",
+      "language": "JavaScript",
+      "bytes": 25438,
+      "symbols": [
+        {
+          "name": "App",
+          "line": 46
+        },
+        {
+          "name": "ativarNotificacoes",
+          "line": 69
+        },
+        {
+          "name": "dispensarNotifPrompt",
+          "line": 73
+        },
+        {
+          "name": "connect",
+          "line": 147
+        },
+        {
+          "name": "handleLogin",
+          "line": 280
+        },
+        {
+          "name": "handleLogout",
+          "line": 285
+        },
+        {
+          "name": "canEditTab",
+          "line": 322
+        }
+      ]
+    },
+    "client/src/api/auth.js": {
+      "sha256": "5111d646005df227c7dc3b2a4ed667e2fa57388df0977af28619d3009510c647",
+      "language": "JavaScript",
+      "bytes": 952,
+      "symbols": [
+        {
+          "name": "authLogin",
+          "line": 3
+        },
+        {
+          "name": "authLogout",
+          "line": 18
+        },
+        {
+          "name": "authMe",
+          "line": 22
+        }
+      ]
+    },
+    "client/src/api/backup.js": {
+      "sha256": "ad3bd2e5d65e0a6faa0b240c9eb4abed9d736ebff74360596d010439cadd95f9",
+      "language": "JavaScript",
+      "bytes": 1659,
+      "symbols": [
+        {
+          "name": "apiGetBackupConfig",
+          "line": 3
+        },
+        {
+          "name": "apiGetBackupResumo",
+          "line": 9
+        },
+        {
+          "name": "apiSetBackupConfig",
+          "line": 15
+        },
+        {
+          "name": "apiSendTestBackup",
+          "line": 25
+        },
+        {
+          "name": "apiRestoreBackup",
+          "line": 35
+        }
+      ]
+    },
+    "client/src/api/chat.js": {
+      "sha256": "37fa14540bc3d3bd8d3282f87a4ece075c812ce00a3e3aebd42c18f0f9fdef53",
+      "language": "JavaScript",
+      "bytes": 6594,
+      "symbols": [
+        {
+          "name": "apiError",
+          "line": 3
+        },
+        {
+          "name": "apiListUsuariosChat",
+          "line": 9
+        },
+        {
+          "name": "apiListOnline",
+          "line": 15
+        },
+        {
+          "name": "apiNaoLidas",
+          "line": 21
+        },
+        {
+          "name": "apiListConversas",
+          "line": 27
+        },
+        {
+          "name": "apiCriarConversaPrivada",
+          "line": 33
+        },
+        {
+          "name": "apiCriarGrupo",
+          "line": 43
+        },
+        {
+          "name": "apiRenomearGrupo",
+          "line": 53
+        },
+        {
+          "name": "apiApagarGrupo",
+          "line": 63
+        },
+        {
+          "name": "apiAdicionarParticipantes",
+          "line": 68
+        },
+        {
+          "name": "apiRemoverParticipante",
+          "line": 78
+        },
+        {
+          "name": "apiDefinirFotoGrupo",
+          "line": 86
+        },
+        {
+          "name": "apiRemoverFotoGrupo",
+          "line": 94
+        },
+        {
+          "name": "apiListMensagens",
+          "line": 100
+        },
+        {
+          "name": "apiEnviarMensagem",
+          "line": 112
+        },
+        {
+          "name": "apiLimitesChat",
+          "line": 135
+        },
+        {
+          "name": "apiApagarMensagem",
+          "line": 141
+        },
+        {
+          "name": "apiReagirMensagem",
+          "line": 149
+        },
+        {
+          "name": "apiMarcarComoLida",
+          "line": 159
+        },
+        {
+          "name": "anexoUrl",
+          "line": 164
+        }
+      ]
+    },
+    "client/src/api/client.js": {
+      "sha256": "1cd4b387121b93dba11ebbcc1cc2bb4e181616dfc0aa19f59a642bb39a7ef881",
+      "language": "JavaScript",
+      "bytes": 4145,
+      "symbols": [
+        {
+          "name": "handleUnauthorized",
+          "line": 7
+        },
+        {
+          "name": "setUnauthorizedHandler",
+          "line": 8
+        },
+        {
+          "name": "safeJson",
+          "line": 12
+        },
+        {
+          "name": "apiError",
+          "line": 24
+        },
+        {
+          "name": "apiFetch",
+          "line": 30
+        },
+        {
+          "name": "apiList",
+          "line": 38
+        },
+        {
+          "name": "apiCreate",
+          "line": 44
+        },
+        {
+          "name": "apiUpdate",
+          "line": 54
+        },
+        {
+          "name": "apiDelete",
+          "line": 64
+        },
+        {
+          "name": "loadAllData",
+          "line": 71
+        },
+        {
+          "name": "avatarUrl",
+          "line": 97
+        }
+      ]
+    },
+    "client/src/api/configuracoes.js": {
+      "sha256": "0bf7447a41761231fe315b3a9377fcd59340cb87f33ca86a053464174c13f3f5",
+      "language": "JavaScript",
+      "bytes": 2725,
+      "symbols": [
+        {
+          "name": "req",
+          "line": 3
+        },
+        {
+          "name": "json",
+          "line": 8
+        },
+        {
+          "name": "apiGetSmtp",
+          "line": 10
+        },
+        {
+          "name": "apiSetSmtp",
+          "line": 11
+        },
+        {
+          "name": "apiClearSmtp",
+          "line": 12
+        },
+        {
+          "name": "apiGetChatArmazenamento",
+          "line": 13
+        },
+        {
+          "name": "apiSetChatLimites",
+          "line": 14
+        },
+        {
+          "name": "apiResetChatLimites",
+          "line": 15
+        },
+        {
+          "name": "apiGetEspelhoConfig",
+          "line": 16
+        },
+        {
+          "name": "apiSimularEspelhoConfig",
+          "line": 17
+        },
+        {
+          "name": "apiSetEspelhoConfig",
+          "line": 18
+        },
+        {
+          "name": "apiResetEspelhoConfig",
+          "line": 19
+        },
+        {
+          "name": "apiGetFuso",
+          "line": 20
+        },
+        {
+          "name": "apiSetFuso",
+          "line": 21
+        },
+        {
+          "name": "apiResetFuso",
+          "line": 22
+        },
+        {
+          "name": "apiGetRedes",
+          "line": 23
+        },
+        {
+          "name": "apiSetRedes",
+          "line": 24
+        },
+        {
+          "name": "apiResetRedes",
+          "line": 25
+        },
+        {
+          "name": "apiGetInicioEspaco",
+          "line": 26
+        },
+        {
+          "name": "apiSetInicioEspaco",
+          "line": 27
+        },
+        {
+          "name": "apiResetInicioEspaco",
+          "line": 28
+        }
+      ]
+    },
+    "client/src/api/espelhoModelos.js": {
+      "sha256": "f8bd4ed9c41e8f6645e8945ffe2114d0e8e217ba14c4a641d9a159b0ce94b7e8",
+      "language": "JavaScript",
+      "bytes": 1345,
+      "symbols": [
+        {
+          "name": "apiListEspelhoModelos",
+          "line": 3
+        },
+        {
+          "name": "apiCreateEspelhoModelo",
+          "line": 9
+        },
+        {
+          "name": "apiUpdateEspelhoModelo",
+          "line": 19
+        },
+        {
+          "name": "apiDeleteEspelhoModelo",
+          "line": 29
+        }
+      ]
+    },
+    "client/src/api/espelhoVistos.js": {
+      "sha256": "5d683ad976c23e397b2ef8e06990114d156b7a694d52a238c50395243bcaec1e",
+      "language": "JavaScript",
+      "bytes": 657,
+      "symbols": [
+        {
+          "name": "req",
+          "line": 3
+        },
+        {
+          "name": "apiGetEspelhoVistos",
+          "line": 8
+        },
+        {
+          "name": "apiMarcarEspelhoVisto",
+          "line": 9
+        },
+        {
+          "name": "apiMarcarTodosEspelhosVistos",
+          "line": 10
+        }
+      ]
+    },
+    "client/src/api/historico.js": {
+      "sha256": "7d8ff7f83c1728f9cea473ae8aba9e67ac37eb1c69d4278df6c03c146268bc8d",
+      "language": "JavaScript",
+      "bytes": 725,
+      "symbols": [
+        {
+          "name": "apiListHistorico",
+          "line": 5
+        }
+      ]
+    },
+    "client/src/api/inicio.js": {
+      "sha256": "0f632ed79044f3a45a1bb9917f6d9b4f8f413944d0d039517fccfddeadb81d5e",
+      "language": "JavaScript",
+      "bytes": 1045,
+      "symbols": [
+        {
+          "name": "req",
+          "line": 3
+        },
+        {
+          "name": "apiGetInicioLayout",
+          "line": 8
+        },
+        {
+          "name": "apiSetInicioLayout",
+          "line": 9
+        },
+        {
+          "name": "apiResetInicioLayout",
+          "line": 10
+        },
+        {
+          "name": "apiEnviarArquivoInicio",
+          "line": 11
+        },
+        {
+          "name": "apiGetInicioEspaco",
+          "line": 16
+        }
+      ]
+    },
+    "client/src/api/todos.js": {
+      "sha256": "b6556c8fa8492771a21430dcd9e04f655aaec9470ca01ebf7900716852c4fc1a",
+      "language": "JavaScript",
+      "bytes": 1232,
+      "symbols": [
+        {
+          "name": "apiListTodos",
+          "line": 3
+        },
+        {
+          "name": "apiCreateTodo",
+          "line": 9
+        },
+        {
+          "name": "apiUpdateTodo",
+          "line": 19
+        },
+        {
+          "name": "apiDeleteTodo",
+          "line": 29
+        }
+      ]
+    },
+    "client/src/api/users.js": {
+      "sha256": "968cf93609976eecf1691d7ca9a48397988994f3244b90372c47e726731af847",
+      "language": "JavaScript",
+      "bytes": 2324,
+      "symbols": [
+        {
+          "name": "apiListUsers",
+          "line": 3
+        },
+        {
+          "name": "apiListAssignableUsers",
+          "line": 11
+        },
+        {
+          "name": "apiCreateUser",
+          "line": 17
+        },
+        {
+          "name": "apiUpdateUser",
+          "line": 27
+        },
+        {
+          "name": "apiDeleteUser",
+          "line": 37
+        },
+        {
+          "name": "apiUploadFotoUsuario",
+          "line": 44
+        },
+        {
+          "name": "apiRemoverFotoUsuario",
+          "line": 52
+        }
+      ]
+    },
+    "client/src/components/auth/LoginScreen.jsx": {
+      "sha256": "f213aec875956a073f5cd9b03fe96a13373f64838ce43824bf748a7d752f1231",
+      "language": "JavaScript",
+      "bytes": 2978,
+      "symbols": [
+        {
+          "name": "LoginScreen",
+          "line": 9
+        },
+        {
+          "name": "submit",
+          "line": 28
+        },
+        {
+          "name": "onKeyDown",
+          "line": 43
+        }
+      ]
+    },
+    "client/src/components/common/AppCredit.jsx": {
+      "sha256": "85dab3fdc661f3b978a732eb73352f014df7644b2e9c316fd15b63ca01ed9284",
+      "language": "JavaScript",
+      "bytes": 676,
+      "symbols": [
+        {
+          "name": "AppCredit",
+          "line": 9
+        }
+      ]
+    },
+    "client/src/components/common/AutoGrowTextarea.jsx": {
+      "sha256": "39486eae9455b6afe71add4e0c622991b0125342e011486214236c711fbedab1",
+      "language": "JavaScript",
+      "bytes": 1082,
+      "symbols": [
+        {
+          "name": "AutoGrowTextarea",
+          "line": 3
+        }
+      ]
+    },
+    "client/src/components/common/Avatar.jsx": {
+      "sha256": "e2587ba4a5e47cf9e2a2200beb1d2f820bc747ace6ad61fdf64c8ac161403df8",
+      "language": "JavaScript",
+      "bytes": 971,
+      "symbols": [
+        {
+          "name": "Avatar",
+          "line": 9
+        }
+      ]
+    },
+    "client/src/components/common/Badge.jsx": {
+      "sha256": "e31b0d31d72b7506721ede623b75173b33af303cce66b8ce424072d08a47c86f",
+      "language": "JavaScript",
+      "bytes": 364,
+      "symbols": [
+        {
+          "name": "Badge",
+          "line": 5
+        }
+      ]
+    },
+    "client/src/components/common/BrandIcon.jsx": {
+      "sha256": "72797becb84a963fed52d4cddd4266d09a7e4c502ed1f8606519661198e57001",
+      "language": "JavaScript",
+      "bytes": 1000,
+      "symbols": [
+        {
+          "name": "BrandIcon",
+          "line": 5
+        }
+      ]
+    },
+    "client/src/components/common/CancelPickerDialog.jsx": {
+      "sha256": "5b5e0abd5699c41c1350fcdbf7f4e0d4740df73e0f92b191e6f31ecfc25d8e81",
+      "language": "JavaScript",
+      "bytes": 4732,
+      "symbols": [
+        {
+          "name": "CancelPickerDialog",
+          "line": 6
+        },
+        {
+          "name": "plural",
+          "line": 24
+        }
+      ]
+    },
+    "client/src/components/common/ConfirmDialog.jsx": {
+      "sha256": "023acf0747b0dc591a2a7ea6b48bc4209806497387ca2ffc590a8e04b0330535",
+      "language": "JavaScript",
+      "bytes": 1886,
+      "symbols": [
+        {
+          "name": "ConfirmDialog",
+          "line": 1
+        }
+      ]
+    },
+    "client/src/components/common/CopyButton.jsx": {
+      "sha256": "6e2a179490f2994ef091423a5dfa6c8f6d03c9f31bbc90f22a28231f779828d6",
+      "language": "JavaScript",
+      "bytes": 932,
+      "symbols": [
+        {
+          "name": "CopyButton",
+          "line": 4
+        },
+        {
+          "name": "handleCopy",
+          "line": 6
+        }
+      ]
+    },
+    "client/src/components/common/DatasPicker.jsx": {
+      "sha256": "a7ab1df96643e890835c6896077cd59ee21e911bd448f8820aa4c60d14de48a8",
+      "language": "JavaScript",
+      "bytes": 3486,
+      "symbols": [
+        {
+          "name": "mesDe",
+          "line": 6
+        },
+        {
+          "name": "somarMes",
+          "line": 7
+        },
+        {
+          "name": "DatasPicker",
+          "line": 17
+        },
+        {
+          "name": "alternar",
+          "line": 25
+        },
+        {
+          "name": "marcarSemana",
+          "line": 31
+        },
+        {
+          "name": "limparMes",
+          "line": 38
+        }
+      ]
+    },
+    "client/src/components/common/DateInput.jsx": {
+      "sha256": "27a224e96d2e8c2a28744f11bf4c60f35101c1bac5d3525d1470910932e50c25",
+      "language": "JavaScript",
+      "bytes": 10210,
+      "symbols": [
+        {
+          "name": "cap",
+          "line": 16
+        },
+        {
+          "name": "pad",
+          "line": 17
+        },
+        {
+          "name": "toIso",
+          "line": 18
+        },
+        {
+          "name": "parseIso",
+          "line": 20
+        },
+        {
+          "name": "isoParaBr",
+          "line": 27
+        },
+        {
+          "name": "brParaIso",
+          "line": 31
+        },
+        {
+          "name": "mascara",
+          "line": 37
+        },
+        {
+          "name": "hojeIso",
+          "line": 43
+        },
+        {
+          "name": "DateInput",
+          "line": 49
+        },
+        {
+          "name": "emitir",
+          "line": 65
+        },
+        {
+          "name": "dentroDoLimite",
+          "line": 66
+        },
+        {
+          "name": "abrir",
+          "line": 68
+        },
+        {
+          "name": "fechar",
+          "line": 75
+        },
+        {
+          "name": "posicionar",
+          "line": 79
+        },
+        {
+          "name": "aoClicar",
+          "line": 91
+        },
+        {
+          "name": "aoTeclar",
+          "line": 95
+        },
+        {
+          "name": "aoDigitar",
+          "line": 108
+        },
+        {
+          "name": "aoSair",
+          "line": 115
+        },
+        {
+          "name": "escolher",
+          "line": 120
+        },
+        {
+          "name": "irMes",
+          "line": 132
+        },
+        {
+          "name": "aoTeclarGrade",
+          "line": 137
+        }
+      ]
+    },
+    "client/src/components/common/Drawer.jsx": {
+      "sha256": "2bf02724f57cb3ed02c17b0552fd2c2d27841deab9eb4e72a41fcc4271d53bc9",
+      "language": "JavaScript",
+      "bytes": 556,
+      "symbols": [
+        {
+          "name": "Drawer",
+          "line": 3
+        }
+      ]
+    },
+    "client/src/components/common/EmptyRow.jsx": {
+      "sha256": "dcc276854e8f11600fc017dd79ea344fc70344e69b3dd5693169065a9d07d364",
+      "language": "JavaScript",
+      "bytes": 146,
+      "symbols": [
+        {
+          "name": "EmptyRow",
+          "line": 1
+        }
+      ]
+    },
+    "client/src/components/common/Field.jsx": {
+      "sha256": "c54b3892bec55d683040477bddfc38e4348ef61b1481a17f4318ea74ae1fe87a",
+      "language": "JavaScript",
+      "bytes": 480,
+      "symbols": [
+        {
+          "name": "Field",
+          "line": 1
+        }
+      ]
+    },
+    "client/src/components/common/FieldSection.jsx": {
+      "sha256": "584dc2121d15d4b209c7b782077bf0310aff149b9d4d51238d97ecc46879215b",
+      "language": "JavaScript",
+      "bytes": 106,
+      "symbols": [
+        {
+          "name": "FieldSection",
+          "line": 1
+        }
+      ]
+    },
+    "client/src/components/common/FlagPicker.jsx": {
+      "sha256": "cd37966409461c781c5ab1236a526add4f41799d37196bac1b41ce70ce174d19",
+      "language": "JavaScript",
+      "bytes": 781,
+      "symbols": [
+        {
+          "name": "FlagPicker",
+          "line": 3
+        },
+        {
+          "name": "toggle",
+          "line": 4
+        }
+      ]
+    },
+    "client/src/components/common/GlobalTooltip.jsx": {
+      "sha256": "23c180e517bfb1a6647694c0aa3fbe739687bfb60abb4c98b33a394ad154ad90",
+      "language": "JavaScript",
+      "bytes": 4956,
+      "symbols": [
+        {
+          "name": "GlobalTooltip",
+          "line": 15
+        },
+        {
+          "name": "achar",
+          "line": 23
+        },
+        {
+          "name": "esconder",
+          "line": 34
+        },
+        {
+          "name": "mostrar",
+          "line": 40
+        },
+        {
+          "name": "aoEntrar",
+          "line": 50
+        },
+        {
+          "name": "aoSair",
+          "line": 51
+        },
+        {
+          "name": "aoFocar",
+          "line": 55
+        }
+      ]
+    },
+    "client/src/components/common/IconeRede.jsx": {
+      "sha256": "4bc7215add203c9b227f1b89b5c4ffa52631b9838879522f5c9c56ff1a30fb98",
+      "language": "JavaScript",
+      "bytes": 2026,
+      "symbols": [
+        {
+          "name": "norm",
+          "line": 5
+        },
+        {
+          "name": "Tiktok",
+          "line": 8
+        },
+        {
+          "name": "Whatsapp",
+          "line": 11
+        },
+        {
+          "name": "IconeRede",
+          "line": 15
+        }
+      ]
+    },
+    "client/src/components/common/InfoDialog.jsx": {
+      "sha256": "be8e064ffc0b815200add2d69c01ed34ec790254f613f1339403be20ce63cbde",
+      "language": "JavaScript",
+      "bytes": 673,
+      "symbols": [
+        {
+          "name": "InfoDialog",
+          "line": 1
+        }
+      ]
+    },
+    "client/src/components/common/LiveClock.jsx": {
+      "sha256": "711728bd27996b268ad4bcea7441f33133a8061cc2fa89f5b8c80111dd727725",
+      "language": "JavaScript",
+      "bytes": 757,
+      "symbols": [
+        {
+          "name": "LiveClock",
+          "line": 4
+        }
+      ]
+    },
+    "client/src/components/common/MaskedInputs.jsx": {
+      "sha256": "4dac5aa0a5606855b625f64b3e6488127d9ae30fe749cfb2474f58173ae6a100",
+      "language": "JavaScript",
+      "bytes": 1835,
+      "symbols": [
+        {
+          "name": "DurationInput",
+          "line": 9
+        },
+        {
+          "name": "IntegerInput",
+          "line": 29
+        },
+        {
+          "name": "MoneyInput",
+          "line": 43
+        }
+      ]
+    },
+    "client/src/components/common/MobileTables.jsx": {
+      "sha256": "bf233119b32027ff66e9a470268ac8d03a318f9d0d1b6e415b1f96efcadc8995",
+      "language": "JavaScript",
+      "bytes": 1568,
+      "symbols": [
+        {
+          "name": "rotular",
+          "line": 9
+        },
+        {
+          "name": "MobileTables",
+          "line": 25
+        },
+        {
+          "name": "rodar",
+          "line": 28
+        },
+        {
+          "name": "agendar",
+          "line": 32
+        }
+      ]
+    },
+    "client/src/components/common/PasswordInput.jsx": {
+      "sha256": "986c19817178607700f1e2d8ce03e332210b53ea8fb56dee7b7b4c90b806bc5e",
+      "language": "JavaScript",
+      "bytes": 813,
+      "symbols": [
+        {
+          "name": "PasswordInput",
+          "line": 4
+        }
+      ]
+    },
+    "client/src/components/common/PriorityPicker.jsx": {
+      "sha256": "f006723a98ae8736aff33d79addb52385a585dbeefb21dd845cbac893732fa05",
+      "language": "JavaScript",
+      "bytes": 533,
+      "symbols": [
+        {
+          "name": "PriorityPicker",
+          "line": 3
+        }
+      ]
+    },
+    "client/src/components/common/Select.jsx": {
+      "sha256": "cc74fb04263be036a44a0d211ece82f2a1a3833f09284e277174932a49754429",
+      "language": "JavaScript",
+      "bytes": 7660,
+      "symbols": [
+        {
+          "name": "textoDe",
+          "line": 13
+        },
+        {
+          "name": "coletarOpcoes",
+          "line": 22
+        },
+        {
+          "name": "Select",
+          "line": 39
+        },
+        {
+          "name": "abrir",
+          "line": 52
+        },
+        {
+          "name": "fechar",
+          "line": 57
+        },
+        {
+          "name": "escolher",
+          "line": 58
+        },
+        {
+          "name": "posicionar",
+          "line": 66
+        },
+        {
+          "name": "aoClicar",
+          "line": 90
+        },
+        {
+          "name": "mover",
+          "line": 94
+        },
+        {
+          "name": "aoTeclar",
+          "line": 102
+        },
+        {
+          "name": "aoMudarTela",
+          "line": 120
+        }
+      ]
+    },
+    "client/src/components/common/SiglaBadge.jsx": {
+      "sha256": "3c04873db4b3714da4a9df3f7edd8da9142356e193c96743f702746da727ba13",
+      "language": "JavaScript",
+      "bytes": 721,
+      "symbols": [
+        {
+          "name": "SiglaBadge",
+          "line": 7
+        }
+      ]
+    },
+    "client/src/components/common/SortTh.jsx": {
+      "sha256": "3f6eade6835f5191b904175ff737ca43f870d90ddbcd9f388ee6b9cdac4ea21c",
+      "language": "JavaScript",
+      "bytes": 1000,
+      "symbols": [
+        {
+          "name": "SortTh",
+          "line": 6
+        }
+      ]
+    },
+    "client/src/components/common/StatCard.jsx": {
+      "sha256": "28206bd5d0587b3c9d97dc8245da55bb3b07ed6288fd35e658774f16b6bbca2c",
+      "language": "JavaScript",
+      "bytes": 601,
+      "symbols": [
+        {
+          "name": "StatCard",
+          "line": 3
+        }
+      ]
+    },
+    "client/src/components/common/ThemeToggle.jsx": {
+      "sha256": "47b0a8ca7964283ddddaed5150bd40516f91143fb1cf79eaa7f4028e1a3a633a",
+      "language": "JavaScript",
+      "bytes": 949,
+      "symbols": [
+        {
+          "name": "ThemeToggle",
+          "line": 8
+        },
+        {
+          "name": "onClick",
+          "line": 12
+        }
+      ]
+    },
+    "client/src/components/common/ToggleField.jsx": {
+      "sha256": "2bd54fa8335bcd1947259f3db56a229107fd95c38a248fa4229262bf6c28bfd0",
+      "language": "JavaScript",
+      "bytes": 741,
+      "symbols": [
+        {
+          "name": "ToggleField",
+          "line": 1
+        }
+      ]
+    },
+    "client/src/components/common/Toolbar.jsx": {
+      "sha256": "2dcc53e93a4227477b6fb5eaaf54965d8fa591449791bc707c133e5874b4ea7c",
+      "language": "JavaScript",
+      "bytes": 1289,
+      "symbols": [
+        {
+          "name": "Toolbar",
+          "line": 4
+        }
+      ]
+    },
+    "client/src/components/common/ValidatedInput.jsx": {
+      "sha256": "84ec12249f14247a3e7ab01e861f22ba67f688a8d6ccf55e1c70d163a4708ecf",
+      "language": "JavaScript",
+      "bytes": 1023,
+      "symbols": [
+        {
+          "name": "ValidatedInput",
+          "line": 4
+        },
+        {
+          "name": "handleChange",
+          "line": 11
+        }
+      ]
+    },
+    "client/src/components/common/ViewDialog.jsx": {
+      "sha256": "0b7c598d38cee7098190dde4a1b965cb61d9bcc2652f966bd06d01a524194fe8",
+      "language": "JavaScript",
+      "bytes": 1338,
+      "symbols": [
+        {
+          "name": "ViewDialog",
+          "line": 4
+        }
+      ]
+    },
+    "client/src/components/common/WeekdayPicker.jsx": {
+      "sha256": "fd8c810cd3be50b960befa4d75f20e8762c5c04ff39b4ff2a1ad0cc6952987b4",
+      "language": "JavaScript",
+      "bytes": 580,
+      "symbols": [
+        {
+          "name": "WeekdayPicker",
+          "line": 3
+        },
+        {
+          "name": "toggle",
+          "line": 4
+        }
+      ]
+    },
+    "client/src/components/common/index.js": {
+      "sha256": "5ddb90662831dba7424f520ddb22a6ff9e49aa0b9743dfae4ab3683186694356",
+      "language": "JavaScript",
+      "bytes": 1261,
+      "symbols": []
+    },
+    "client/src/components/common/useAvisoNaoSalvo.jsx": {
+      "sha256": "3920ca2e7d764eec66b39502391ea3f15547511b6671cfd2265ddce78eb59401",
+      "language": "JavaScript",
+      "bytes": 2326,
+      "symbols": [
+        {
+          "name": "useAvisoNaoSalvo",
+          "line": 17
+        },
+        {
+          "name": "aoSair",
+          "line": 33
+        },
+        {
+          "name": "pedirFechar",
+          "line": 38
+        }
+      ]
+    },
+    "client/src/components/pickers/AgenciaPicker.jsx": {
+      "sha256": "a7dbb2a1884536ba695443c616c4c045c316e3dc53dad4fe596b69a1411be39c",
+      "language": "JavaScript",
+      "bytes": 2652,
+      "symbols": [
+        {
+          "name": "AgenciaPicker",
+          "line": 5
+        },
+        {
+          "name": "resolveAgenciaNome",
+          "line": 65
+        }
+      ]
+    },
+    "client/src/components/pickers/ClientePicker.jsx": {
+      "sha256": "c65de6f4d9e5b8fffc2ae51d8342fd91d38326bcd569be8054899da60e9f1b53",
+      "language": "JavaScript",
+      "bytes": 1869,
+      "symbols": [
+        {
+          "name": "ClientePicker",
+          "line": 5
+        },
+        {
+          "name": "handleSelect",
+          "line": 18
+        }
+      ]
+    },
+    "client/src/components/pickers/ColaboradorPicker.jsx": {
+      "sha256": "8444d9159b35e62826a7cda0e57555cf9db946e60d373e538fcd3e6f071dc664",
+      "language": "JavaScript",
+      "bytes": 2486,
+      "symbols": [
+        {
+          "name": "ColaboradorPicker",
+          "line": 4
+        },
+        {
+          "name": "resolveColaboradorNome",
+          "line": 62
+        }
+      ]
+    },
+    "client/src/components/pickers/CorProgramaPicker.jsx": {
+      "sha256": "3c6cea60c73cf7b17154c74f3160e4f7b354f92d72312fe66c2439e7a0bcf61f",
+      "language": "JavaScript",
+      "bytes": 1635,
+      "symbols": [
+        {
+          "name": "CorProgramaPicker",
+          "line": 6
+        }
+      ]
+    },
+    "client/src/components/pickers/ExtrasEntrevistadoPicker.jsx": {
+      "sha256": "ba0804fa70ad5b51ea9e55e79fdaaa4dfabbf0a045c8fb5c75910c15337af5c6",
+      "language": "JavaScript",
+      "bytes": 1461,
+      "symbols": [
+        {
+          "name": "ExtrasEntrevistadoPicker",
+          "line": 4
+        },
+        {
+          "name": "add",
+          "line": 7
+        },
+        {
+          "name": "remove",
+          "line": 13
+        }
+      ]
+    },
+    "client/src/components/pickers/HorariosPicker.jsx": {
+      "sha256": "1a09dd95a19dddaf9ce8f1a3a25ad63c666f31616063ef3793189be26802fa30",
+      "language": "JavaScript",
+      "bytes": 1089,
+      "symbols": [
+        {
+          "name": "HorariosPicker",
+          "line": 4
+        },
+        {
+          "name": "add",
+          "line": 6
+        },
+        {
+          "name": "remove",
+          "line": 13
+        }
+      ]
+    },
+    "client/src/components/pickers/PublicacoesRedes.jsx": {
+      "sha256": "1ae0a35a5f4af832ac5effd89503388381ab317a34e0f19a4ae70cefe113dfb2",
+      "language": "JavaScript",
+      "bytes": 2149,
+      "symbols": [
+        {
+          "name": "PublicacoesRedes",
+          "line": 10
+        },
+        {
+          "name": "ChipsRedes",
+          "line": 43
+        }
+      ]
+    },
+    "client/src/components/pickers/VeiculacaoPicker.jsx": {
+      "sha256": "c3758e091d4c285d4dd84f28599ce3ae1b6431b90c82ccb87d699fef8a396573",
+      "language": "JavaScript",
+      "bytes": 2456,
+      "symbols": [
+        {
+          "name": "VeiculacaoPicker",
+          "line": 8
+        },
+        {
+          "name": "add",
+          "line": 14
+        },
+        {
+          "name": "remove",
+          "line": 28
+        }
+      ]
+    },
+    "client/src/components/pickers/index.js": {
+      "sha256": "2b0c1d0ca96884d5d6ec5d76fc05459f9083c25ad9d89f100549de0de8daa419",
+      "language": "JavaScript",
+      "bytes": 400,
+      "symbols": []
+    },
+    "client/src/config/tabs.js": {
+      "sha256": "e712358848734402e1339d95daa28bb5c4f73831b41be96592d9eaf6e82f8fd5",
+      "language": "JavaScript",
+      "bytes": 853,
+      "symbols": []
+    },
+    "client/src/features/atalhos/AtalhosTab.jsx": {
+      "sha256": "8340a92683febe1a8ce9837aca670fed2ae164bca0eaf8c07c284975be196401",
+      "language": "JavaScript",
+      "bytes": 10931,
+      "symbols": [
+        {
+          "name": "normalizeUrl",
+          "line": 14
+        },
+        {
+          "name": "tipoDoItem",
+          "line": 23
+        },
+        {
+          "name": "AtalhosTab",
+          "line": 29
+        },
+        {
+          "name": "alternarAberto",
+          "line": 38
+        },
+        {
+          "name": "openNew",
+          "line": 42
+        },
+        {
+          "name": "openEdit",
+          "line": 47
+        },
+        {
+          "name": "save",
+          "line": 52
+        },
+        {
+          "name": "copiarTexto",
+          "line": 70
+        }
+      ]
+    },
+    "client/src/features/chat/AudioPlayer.jsx": {
+      "sha256": "95d4ba96293105751e92bbdb1bbef28e4f99b16cba4313b779ff73ab7d33d1df",
+      "language": "JavaScript",
+      "bytes": 3569,
+      "symbols": [
+        {
+          "name": "AudioPlayer",
+          "line": 9
+        },
+        {
+          "name": "alternar",
+          "line": 17
+        },
+        {
+          "name": "aoCarregar",
+          "line": 31
+        },
+        {
+          "name": "aoTempo",
+          "line": 40
+        },
+        {
+          "name": "pular",
+          "line": 53
+        },
+        {
+          "name": "trocarVelocidade",
+          "line": 63
+        }
+      ]
+    },
+    "client/src/features/chat/ChatContext.jsx": {
+      "sha256": "fc42b3254f3cb207b0ad568b6cb42b6d314b8381341bca048c22f0655e14f50e",
+      "language": "JavaScript",
+      "bytes": 18271,
+      "symbols": [
+        {
+          "name": "useChat",
+          "line": 30
+        },
+        {
+          "name": "ChatProvider",
+          "line": 36
+        }
+      ]
+    },
+    "client/src/features/chat/ChatFloatingWidget.jsx": {
+      "sha256": "1e99b2c1a3d041a72d5ed4e51dcb5a0e37db7e99a27d8930938fc800f6c8250a",
+      "language": "JavaScript",
+      "bytes": 8227,
+      "symbols": [
+        {
+          "name": "ChatFloatingWidget",
+          "line": 16
+        },
+        {
+          "name": "escolherConversa",
+          "line": 28
+        }
+      ]
+    },
+    "client/src/features/chat/ChatGrupoModal.jsx": {
+      "sha256": "b35feb3c6c5588ca70d4f1f5ff33bbc7a524fd1ed1c16998f9cf89ce32d75899",
+      "language": "JavaScript",
+      "bytes": 9185,
+      "symbols": [
+        {
+          "name": "ChatGrupoModal",
+          "line": 10
+        },
+        {
+          "name": "escolherFoto",
+          "line": 33
+        },
+        {
+          "name": "removerFoto",
+          "line": 48
+        },
+        {
+          "name": "salvarNome",
+          "line": 60
+        },
+        {
+          "name": "apagarGrupo",
+          "line": 73
+        },
+        {
+          "name": "confirmarAdicionar",
+          "line": 85
+        }
+      ]
+    },
+    "client/src/features/chat/ChatNavBadge.jsx": {
+      "sha256": "c625cd90d463d5db5c5c782c79f3d7d9a3a91ac203370e51af566ffd0133eaf4",
+      "language": "JavaScript",
+      "bytes": 470,
+      "symbols": [
+        {
+          "name": "ChatNavBadge",
+          "line": 6
+        }
+      ]
+    },
+    "client/src/features/chat/ChatNovaConversaModal.jsx": {
+      "sha256": "c37eb0effe3faf1a441d042f7ae3e3568d88b7de8922b37b5203eb959f866e4f",
+      "language": "JavaScript",
+      "bytes": 4311,
+      "symbols": [
+        {
+          "name": "ChatNovaConversaModal",
+          "line": 9
+        },
+        {
+          "name": "toggleSelecionado",
+          "line": 21
+        },
+        {
+          "name": "confirmarGrupo",
+          "line": 25
+        }
+      ]
+    },
+    "client/src/features/chat/ChatTab.jsx": {
+      "sha256": "af8e9ae52ba730836193f3143468b8e5396ed046c2e4b537e782e934cf9c4acd",
+      "language": "JavaScript",
+      "bytes": 7832,
+      "symbols": [
+        {
+          "name": "ChatTab",
+          "line": 9
+        },
+        {
+          "name": "abrirPrivada",
+          "line": 46
+        },
+        {
+          "name": "criarGrupoENavegar",
+          "line": 52
+        },
+        {
+          "name": "sairDoGrupo",
+          "line": 58
+        },
+        {
+          "name": "apagarGrupoENavegar",
+          "line": 64
+        }
+      ]
+    },
+    "client/src/features/chat/ChatThreadBody.jsx": {
+      "sha256": "46544f7481252143ec3abb10aaef6aed8c97e34c339219d521a0379c239b79d4",
+      "language": "JavaScript",
+      "bytes": 29031,
+      "symbols": [
+        {
+          "name": "formatHora",
+          "line": 14
+        },
+        {
+          "name": "chaveDia",
+          "line": 23
+        },
+        {
+          "name": "rotuloDia",
+          "line": 26
+        },
+        {
+          "name": "resumoMensagem",
+          "line": 42
+        },
+        {
+          "name": "formatTamanho",
+          "line": 51
+        },
+        {
+          "name": "useLimitesAnexo",
+          "line": 63
+        },
+        {
+          "name": "ChatThreadBody",
+          "line": 84
+        },
+        {
+          "name": "irParaFim",
+          "line": 116
+        },
+        {
+          "name": "aoRolar",
+          "line": 120
+        },
+        {
+          "name": "aoMidiaCarregar",
+          "line": 126
+        },
+        {
+          "name": "enviar",
+          "line": 141
+        },
+        {
+          "name": "inserirEmoji",
+          "line": 161
+        },
+        {
+          "name": "aceitarArquivo",
+          "line": 179
+        },
+        {
+          "name": "escolherArquivo",
+          "line": 193
+        },
+        {
+          "name": "temArquivo",
+          "line": 215
+        },
+        {
+          "name": "entrar",
+          "line": 216
+        },
+        {
+          "name": "sobre",
+          "line": 217
+        },
+        {
+          "name": "sair",
+          "line": 218
+        },
+        {
+          "name": "soltar",
+          "line": 219
+        },
+        {
+          "name": "responder",
+          "line": 238
+        },
+        {
+          "name": "gestoInicio",
+          "line": 248
+        },
+        {
+          "name": "gestoMover",
+          "line": 252
+        },
+        {
+          "name": "gestoFim",
+          "line": 263
+        },
+        {
+          "name": "reagir",
+          "line": 275
+        },
+        {
+          "name": "irParaMensagem",
+          "line": 287
+        },
+        {
+          "name": "enviarAudio",
+          "line": 299
+        },
+        {
+          "name": "apagar",
+          "line": 330
+        }
+      ]
+    },
+    "client/src/features/chat/EmojiPicker.jsx": {
+      "sha256": "544f5dec355407728a2e345cf820fddb9e4d29170dc9571bbbc434679b1a20b5",
+      "language": "JavaScript",
+      "bytes": 6439,
+      "symbols": [
+        {
+          "name": "lerRecentes",
+          "line": 80
+        },
+        {
+          "name": "salvarRecente",
+          "line": 90
+        },
+        {
+          "name": "EmojiPicker",
+          "line": 100
+        },
+        {
+          "name": "aoClicar",
+          "line": 106
+        },
+        {
+          "name": "aoTeclar",
+          "line": 112
+        },
+        {
+          "name": "escolher",
+          "line": 126
+        }
+      ]
+    },
+    "client/src/features/chat/GravadorAudio.jsx": {
+      "sha256": "f9ff5a0b7284f7a723b458ae7564989eb63b7ec211583c1390ccd59585ed6790",
+      "language": "JavaScript",
+      "bytes": 4341,
+      "symbols": [
+        {
+          "name": "formatarTempo",
+          "line": 10
+        },
+        {
+          "name": "useGravadorAudio",
+          "line": 15
+        },
+        {
+          "name": "limpar",
+          "line": 28
+        },
+        {
+          "name": "iniciar",
+          "line": 45
+        },
+        {
+          "name": "pad",
+          "line": 79
+        },
+        {
+          "name": "enviar",
+          "line": 95
+        },
+        {
+          "name": "cancelar",
+          "line": 99
+        }
+      ]
+    },
+    "client/src/features/chat/ReactionPicker.jsx": {
+      "sha256": "6b063d69d9f637f160a4e8a35cb0a3fc369a0e96119124b075dafca84baca424",
+      "language": "JavaScript",
+      "bytes": 3223,
+      "symbols": [
+        {
+          "name": "ReactionPicker",
+          "line": 15
+        },
+        {
+          "name": "posicionar",
+          "line": 20
+        },
+        {
+          "name": "aoClicar",
+          "line": 35
+        },
+        {
+          "name": "aoTeclar",
+          "line": 39
+        },
+        {
+          "name": "item",
+          "line": 52
+        }
+      ]
+    },
+    "client/src/features/clientesFornecedores/ClientesFornecedoresTab.jsx": {
+      "sha256": "11123f9dc1adfe9eacfc0da1270e871d89e1e550bce0f5ad266fe477785d327e",
+      "language": "JavaScript",
+      "bytes": 10779,
+      "symbols": [
+        {
+          "name": "ClientesFornecedoresTab",
+          "line": 31
+        },
+        {
+          "name": "openNew",
+          "line": 41
+        },
+        {
+          "name": "openEdit",
+          "line": 49
+        },
+        {
+          "name": "save",
+          "line": 84
+        }
+      ]
+    },
+    "client/src/features/colaboradores/ColaboradoresTab.jsx": {
+      "sha256": "aec4770efb467482b1c44a46ad2b64e11774e0767f6f42062645af485509eb34",
+      "language": "JavaScript",
+      "bytes": 8688,
+      "symbols": [
+        {
+          "name": "ColaboradoresTab",
+          "line": 28
+        },
+        {
+          "name": "openNew",
+          "line": 38
+        },
+        {
+          "name": "openEdit",
+          "line": 43
+        },
+        {
+          "name": "save",
+          "line": 48
+        }
+      ]
+    },
+    "client/src/features/configuracoes/BackupSecao.jsx": {
+      "sha256": "ccbe18b2b5f24f52d1dd53967a5f35da09cb0743f3d4d2d11816c51594c885af",
+      "language": "JavaScript",
+      "bytes": 15891,
+      "symbols": [
+        {
+          "name": "fmtDataHora",
+          "line": 12
+        },
+        {
+          "name": "contarArquivo",
+          "line": 17
+        },
+        {
+          "name": "BackupSecao",
+          "line": 24
+        },
+        {
+          "name": "recarregarConfig",
+          "line": 54
+        },
+        {
+          "name": "baixarBackup",
+          "line": 58
+        },
+        {
+          "name": "handleFileChange",
+          "line": 62
+        },
+        {
+          "name": "confirmarRestauracao",
+          "line": 86
+        },
+        {
+          "name": "salvarConfig",
+          "line": 99
+        },
+        {
+          "name": "enviarTeste",
+          "line": 114
+        }
+      ]
+    },
+    "client/src/features/configuracoes/ChatArmazenamento.jsx": {
+      "sha256": "e510186bd24787f836d4485da7701dd08381bd5bb46f465a3793beb2211fad0f",
+      "language": "JavaScript",
+      "bytes": 5381,
+      "symbols": [
+        {
+          "name": "fmt",
+          "line": 6
+        },
+        {
+          "name": "ChatArmazenamento",
+          "line": 13
+        },
+        {
+          "name": "aplicar",
+          "line": 19
+        },
+        {
+          "name": "salvar",
+          "line": 27
+        },
+        {
+          "name": "restaurar",
+          "line": 37
+        }
+      ]
+    },
+    "client/src/features/configuracoes/ConfiguracoesTab.jsx": {
+      "sha256": "9166d2414783356f9a7cdfbf31dca9e3c57f0176b45b84905cd2fc8c241f43a3",
+      "language": "JavaScript",
+      "bytes": 2017,
+      "symbols": [
+        {
+          "name": "ConfiguracoesTab",
+          "line": 21
+        },
+        {
+          "name": "escolher",
+          "line": 25
+        }
+      ]
+    },
+    "client/src/features/configuracoes/EspelhoSecao.jsx": {
+      "sha256": "ac5e922bbe7ade804d9a7d6df6247254f02e87135b78607dbcd7b73c1a9486e5",
+      "language": "JavaScript",
+      "bytes": 4744,
+      "symbols": [
+        {
+          "name": "plural",
+          "line": 7
+        },
+        {
+          "name": "EspelhoSecao",
+          "line": 9
+        },
+        {
+          "name": "aplicar",
+          "line": 17
+        },
+        {
+          "name": "gravar",
+          "line": 27
+        },
+        {
+          "name": "salvar",
+          "line": 37
+        },
+        {
+          "name": "restaurar",
+          "line": 50
+        }
+      ]
+    },
+    "client/src/features/configuracoes/GeralSecao.jsx": {
+      "sha256": "7ca7720b696e4cffaf3184a13126021b62bac5e618a0f230c874ee2aa99326fe",
+      "language": "JavaScript",
+      "bytes": 5631,
+      "symbols": [
+        {
+          "name": "nomeFuso",
+          "line": 26
+        },
+        {
+          "name": "GeralSecao",
+          "line": 31
+        },
+        {
+          "name": "horaNo",
+          "line": 56
+        },
+        {
+          "name": "gravar",
+          "line": 65
+        },
+        {
+          "name": "restaurar",
+          "line": 74
+        }
+      ]
+    },
+    "client/src/features/configuracoes/HistoricoSecao.jsx": {
+      "sha256": "d6698ed1c8f2628496200d4bc2115f26f830baf68b44063b671dc5377566d36a",
+      "language": "JavaScript",
+      "bytes": 6650,
+      "symbols": [
+        {
+          "name": "formatDataHora",
+          "line": 50
+        },
+        {
+          "name": "HistoricoSecao",
+          "line": 59
+        }
+      ]
+    },
+    "client/src/features/configuracoes/InicioEspacoSecao.jsx": {
+      "sha256": "61055747506dd5d84619f800ab46dae5d95bb8d0418f6ff317d86d7c994c7ad4",
+      "language": "JavaScript",
+      "bytes": 3723,
+      "symbols": [
+        {
+          "name": "InicioEspacoSecao",
+          "line": 7
+        },
+        {
+          "name": "aplicar",
+          "line": 13
+        },
+        {
+          "name": "acao",
+          "line": 16
+        },
+        {
+          "name": "fmtGb",
+          "line": 26
+        }
+      ]
+    },
+    "client/src/features/configuracoes/PermissionsEditor.jsx": {
+      "sha256": "3941bb66be57428b0a252c05026e418e1bd251ffd58dc99a58bdb41ab86b114c",
+      "language": "JavaScript",
+      "bytes": 1017,
+      "symbols": [
+        {
+          "name": "PermissionsEditor",
+          "line": 3
+        },
+        {
+          "name": "setLevel",
+          "line": 4
+        }
+      ]
+    },
+    "client/src/features/configuracoes/RedesSecao.jsx": {
+      "sha256": "c74f63e0f963ff6490615d81c8a02d54f2d19851551aa43e71c7db790e6c7927",
+      "language": "JavaScript",
+      "bytes": 2926,
+      "symbols": [
+        {
+          "name": "RedesSecao",
+          "line": 5
+        },
+        {
+          "name": "gravar",
+          "line": 12
+        },
+        {
+          "name": "adicionar",
+          "line": 17
+        },
+        {
+          "name": "remover",
+          "line": 23
+        },
+        {
+          "name": "restaurar",
+          "line": 27
+        }
+      ]
+    },
+    "client/src/features/configuracoes/SmtpCard.jsx": {
+      "sha256": "72d0cfef84e508d07d6ecd7f1f5c46a48e13d1cc6abda740a1d4c74d59b66258",
+      "language": "JavaScript",
+      "bytes": 4235,
+      "symbols": [
+        {
+          "name": "SmtpCard",
+          "line": 12
+        },
+        {
+          "name": "aplicar",
+          "line": 18
+        },
+        {
+          "name": "salvar",
+          "line": 24
+        },
+        {
+          "name": "remover",
+          "line": 33
+        },
+        {
+          "name": "preset",
+          "line": 38
+        }
+      ]
+    },
+    "client/src/features/configuracoes/UsuariosSecao.jsx": {
+      "sha256": "7fe1b443ada65d05b5ac048ae32925aaff60ceddf7803fbcae299bc6be3b03a8",
+      "language": "JavaScript",
+      "bytes": 11506,
+      "symbols": [
+        {
+          "name": "UsuariosSecao",
+          "line": 27
+        },
+        {
+          "name": "openNew",
+          "line": 62
+        },
+        {
+          "name": "openEdit",
+          "line": 68
+        },
+        {
+          "name": "escolherFoto",
+          "line": 75
+        },
+        {
+          "name": "removerFoto",
+          "line": 92
+        },
+        {
+          "name": "save",
+          "line": 107
+        },
+        {
+          "name": "confirmDelete",
+          "line": 137
+        }
+      ]
+    },
+    "client/src/features/configuracoes/useRedes.js": {
+      "sha256": "67e75832d5415dd4907ec56885a2943f51c810055dfb704b0a3fc6993f2e1fce",
+      "language": "JavaScript",
+      "bytes": 833,
+      "symbols": [
+        {
+          "name": "useRedes",
+          "line": 8
+        }
+      ]
+    },
+    "client/src/features/contatos/ContatosTab.jsx": {
+      "sha256": "e8f513fa0cc4178763a296a29384cc6efe32e3ee9c0b96e7f7eb5567fe4eb245",
+      "language": "JavaScript",
+      "bytes": 7225,
+      "symbols": [
+        {
+          "name": "ContatosTab",
+          "line": 24
+        },
+        {
+          "name": "openNew",
+          "line": 34
+        },
+        {
+          "name": "openEdit",
+          "line": 39
+        },
+        {
+          "name": "save",
+          "line": 44
+        }
+      ]
+    },
+    "client/src/features/entrevistados/EntrevistadosTab.jsx": {
+      "sha256": "9adf2cbca1b6c3820816ba067965949053fb1b99beed299d6eadcdf65d026cff",
+      "language": "JavaScript",
+      "bytes": 15467,
+      "symbols": [
+        {
+          "name": "EntrevistadosTab",
+          "line": 38
+        },
+        {
+          "name": "openNew",
+          "line": 50
+        },
+        {
+          "name": "openEdit",
+          "line": 55
+        },
+        {
+          "name": "save",
+          "line": 60
+        },
+        {
+          "name": "arquivar",
+          "line": 74
+        },
+        {
+          "name": "reativar",
+          "line": 75
+        },
+        {
+          "name": "clicarReativar",
+          "line": 81
+        }
+      ]
+    },
+    "client/src/features/espelho/EspelhoEntrevistadosModal.jsx": {
+      "sha256": "3cf1dcd18b7ff07b34a02f7c9281b8cc9f2d14fccca0361f74ee23880c3c0fff",
+      "language": "JavaScript",
+      "bytes": 8346,
+      "symbols": [
+        {
+          "name": "EspelhoEntrevistadosModal",
+          "line": 8
+        },
+        {
+          "name": "veiculacoesNoPrograma",
+          "line": 30
+        },
+        {
+          "name": "toggleSelecao",
+          "line": 68
+        },
+        {
+          "name": "executarConfirmacao",
+          "line": 77
+        },
+        {
+          "name": "confirmar",
+          "line": 82
+        }
+      ]
+    },
+    "client/src/features/espelho/EspelhoItemManualModal.jsx": {
+      "sha256": "21c7a8225103ff3721631fa7c8570ab51ea435592b7d271c4dede97d3bc89786",
+      "language": "JavaScript",
+      "bytes": 7783,
+      "symbols": [
+        {
+          "name": "EspelhoItemManualModal",
+          "line": 7
+        },
+        {
+          "name": "toggleSelecao",
+          "line": 31
+        },
+        {
+          "name": "editarModelo",
+          "line": 48
+        },
+        {
+          "name": "confirmar",
+          "line": 63
+        }
+      ]
+    },
+    "client/src/features/espelho/EspelhoMateriasModal.jsx": {
+      "sha256": "389a754ff8c2b9c367ca810481875a96c60bdd1cc0c35e0c7e34e354deb70c04",
+      "language": "JavaScript",
+      "bytes": 7247,
+      "symbols": [
+        {
+          "name": "EspelhoMateriasModal",
+          "line": 9
+        },
+        {
+          "name": "veiculacoesNoPrograma",
+          "line": 31
+        },
+        {
+          "name": "toggleSelecao",
+          "line": 57
+        },
+        {
+          "name": "executarConfirmacao",
+          "line": 66
+        },
+        {
+          "name": "confirmar",
+          "line": 71
+        }
+      ]
+    },
+    "client/src/features/espelho/EspelhoNavBadge.jsx": {
+      "sha256": "0a605030c1828d8710803deba823d98c1d1a7b4d4f1f4a07105a95e35848b23f",
+      "language": "JavaScript",
+      "bytes": 590,
+      "symbols": [
+        {
+          "name": "EspelhoNavBadge",
+          "line": 5
+        }
+      ]
+    },
+    "client/src/features/espelho/EspelhoTab.jsx": {
+      "sha256": "8c03634f0ad87fca14f48ec0397d3e4c867ff5c6a38f037cca7c5be680a10728",
+      "language": "JavaScript",
+      "bytes": 48304,
+      "symbols": [
+        {
+          "name": "EspelhoTab",
+          "line": 26
+        },
+        {
+          "name": "salvarModelo",
+          "line": 65
+        },
+        {
+          "name": "removerModelo",
+          "line": 80
+        },
+        {
+          "name": "novoEspelho",
+          "line": 89
+        },
+        {
+          "name": "abrirEdicao",
+          "line": 98
+        },
+        {
+          "name": "voltarLista",
+          "line": 109
+        },
+        {
+          "name": "temAlteracoes",
+          "line": 116
+        },
+        {
+          "name": "aoFechar",
+          "line": 122
+        },
+        {
+          "name": "clicarVoltar",
+          "line": 131
+        },
+        {
+          "name": "selecionarPrograma",
+          "line": 139
+        },
+        {
+          "name": "duracaoAtualItem",
+          "line": 170
+        },
+        {
+          "name": "passagemDuracaoTexto",
+          "line": 240
+        },
+        {
+          "name": "sanitizarTeleprompter",
+          "line": 267
+        },
+        {
+          "name": "gerarTextoTeleprompter",
+          "line": 269
+        },
+        {
+          "name": "baixarTeleprompterTxt",
+          "line": 303
+        },
+        {
+          "name": "adicionarMateria",
+          "line": 318
+        },
+        {
+          "name": "aplicarNovosItens",
+          "line": 326
+        },
+        {
+          "name": "iniciarTroca",
+          "line": 337
+        },
+        {
+          "name": "fecharModalEscolha",
+          "line": 344
+        },
+        {
+          "name": "adicionarMultiplasMaterias",
+          "line": 346
+        },
+        {
+          "name": "adicionarMultiplosEntrevistados",
+          "line": 353
+        },
+        {
+          "name": "adicionarPassagem",
+          "line": 365
+        },
+        {
+          "name": "adicionarItensManuais",
+          "line": 370
+        },
+        {
+          "name": "moverItem",
+          "line": 377
+        },
+        {
+          "name": "moverItemPara",
+          "line": 391
+        },
+        {
+          "name": "dragHandlers",
+          "line": 400
+        },
+        {
+          "name": "removerItem",
+          "line": 411
+        },
+        {
+          "name": "editarItem",
+          "line": 412
+        },
+        {
+          "name": "sincronizarVeiculacoes",
+          "line": 428
+        },
+        {
+          "name": "igual",
+          "line": 433
+        },
+        {
+          "name": "idsDe",
+          "line": 440
+        },
+        {
+          "name": "emOutroEspelho",
+          "line": 443
+        },
+        {
+          "name": "salvar",
+          "line": 466
+        },
+        {
+          "name": "confirmarExclusao",
+          "line": 505
+        }
+      ]
+    },
+    "client/src/features/espelho/useEspelhoRetencao.js": {
+      "sha256": "794dc185236f9a622129e005d85d63d9eb897f5f5fd5b63dedca162d7e784636",
+      "language": "JavaScript",
+      "bytes": 934,
+      "symbols": [
+        {
+          "name": "useEspelhoRetencao",
+          "line": 9
+        }
+      ]
+    },
+    "client/src/features/espelho/useEspelhoVistos.js": {
+      "sha256": "c6e3cf42de0bf60fc8a6cad93152cf7c07d9dcb228a367fcf46ed82432628661",
+      "language": "JavaScript",
+      "bytes": 2827,
+      "symbols": [
+        {
+          "name": "emitir",
+          "line": 9
+        },
+        {
+          "name": "assinar",
+          "line": 10
+        },
+        {
+          "name": "aplicar",
+          "line": 12
+        },
+        {
+          "name": "carregar",
+          "line": 16
+        },
+        {
+          "name": "ehNovo",
+          "line": 20
+        },
+        {
+          "name": "ehAtualizado",
+          "line": 24
+        },
+        {
+          "name": "useEspelhoVistos",
+          "line": 30
+        },
+        {
+          "name": "marcar",
+          "line": 39
+        },
+        {
+          "name": "marcarTodos",
+          "line": 47
+        }
+      ]
+    },
+    "client/src/features/financeiro/ContasAPagarTab.jsx": {
+      "sha256": "8b976ace02ee61348c360369ee5195f80076a86287d6270dabdcd6d18e3bada2",
+      "language": "JavaScript",
+      "bytes": 26007,
+      "symbols": [
+        {
+          "name": "ContasAPagarTab",
+          "line": 47
+        },
+        {
+          "name": "openNew",
+          "line": 61
+        },
+        {
+          "name": "openEdit",
+          "line": 73
+        },
+        {
+          "name": "save",
+          "line": 78
+        },
+        {
+          "name": "confirmCancelSeries",
+          "line": 96
+        }
+      ]
+    },
+    "client/src/features/financeiro/ContasAReceberTab.jsx": {
+      "sha256": "5180a4124e2b44f65a10c278567fc22b4512397782829ea898e9e1569e4efa7e",
+      "language": "JavaScript",
+      "bytes": 21814,
+      "symbols": [
+        {
+          "name": "ContasAReceberTab",
+          "line": 46
+        },
+        {
+          "name": "openNew",
+          "line": 61
+        },
+        {
+          "name": "openEdit",
+          "line": 71
+        },
+        {
+          "name": "save",
+          "line": 76
+        },
+        {
+          "name": "confirmCancelSeries",
+          "line": 94
+        }
+      ]
+    },
+    "client/src/features/inicio/CartaoTempo.jsx": {
+      "sha256": "a8f0b3d4608d535f9ae640027db592a7c72105cdae576bf2a8a66932ea003920",
+      "language": "JavaScript",
+      "bytes": 5300,
+      "symbols": [
+        {
+          "name": "descreverTempo",
+          "line": 18
+        },
+        {
+          "name": "IconeTempo",
+          "line": 22
+        },
+        {
+          "name": "buscarCidades",
+          "line": 34
+        },
+        {
+          "name": "carregar",
+          "line": 48
+        },
+        {
+          "name": "graus",
+          "line": 61
+        },
+        {
+          "name": "Tempo",
+          "line": 63
+        },
+        {
+          "name": "buscar",
+          "line": 72
+        }
+      ]
+    },
+    "client/src/features/inicio/CartoesCustom.jsx": {
+      "sha256": "5b0087839ef43728cce8c4fcb8994d10baa6d1d8bb2df6191b099a14870e27b8",
+      "language": "JavaScript",
+      "bytes": 4674,
+      "symbols": [
+        {
+          "name": "PostIt",
+          "line": 8
+        },
+        {
+          "name": "Links",
+          "line": 32
+        },
+        {
+          "name": "Imagem",
+          "line": 50
+        },
+        {
+          "name": "VideoCartao",
+          "line": 60
+        },
+        {
+          "name": "Site",
+          "line": 81
+        }
+      ]
+    },
+    "client/src/features/inicio/EditorCartao.jsx": {
+      "sha256": "f164fbeaee12a219c9c83ef4e12d015b73a485ce34af38facb13e3d0543bb874",
+      "language": "JavaScript",
+      "bytes": 11303,
+      "symbols": [
+        {
+          "name": "formatarBytes",
+          "line": 9
+        },
+        {
+          "name": "EditorCartao",
+          "line": 18
+        },
+        {
+          "name": "carregarEspaco",
+          "line": 26
+        },
+        {
+          "name": "escolherArquivo",
+          "line": 29
+        },
+        {
+          "name": "procurar",
+          "line": 48
+        },
+        {
+          "name": "salvar",
+          "line": 57
+        }
+      ]
+    },
+    "client/src/features/inicio/InicioTab.jsx": {
+      "sha256": "8cbbfd3566d9fda212affdd21ae8f9f14569446543548638d5b60b3bd952773f",
+      "language": "JavaScript",
+      "bytes": 21958,
+      "symbols": [
+        {
+          "name": "Numero",
+          "line": 32
+        },
+        {
+          "name": "Lista",
+          "line": 46
+        },
+        {
+          "name": "ir",
+          "line": 47
+        },
+        {
+          "name": "InicioTab",
+          "line": 72
+        },
+        {
+          "name": "pode",
+          "line": 74
+        },
+        {
+          "name": "carregar",
+          "line": 82
+        },
+        {
+          "name": "medir",
+          "line": 155
+        },
+        {
+          "name": "entrar",
+          "line": 165
+        },
+        {
+          "name": "cancelar",
+          "line": 166
+        },
+        {
+          "name": "concluir",
+          "line": 170
+        },
+        {
+          "name": "restaurar",
+          "line": 178
+        },
+        {
+          "name": "enviarNota",
+          "line": 189
+        },
+        {
+          "name": "alterarPostit",
+          "line": 198
+        },
+        {
+          "name": "mudar",
+          "line": 209
+        },
+        {
+          "name": "remover",
+          "line": 210
+        },
+        {
+          "name": "adicionar",
+          "line": 211
+        },
+        {
+          "name": "adicionarSistema",
+          "line": 217
+        },
+        {
+          "name": "mover",
+          "line": 218
+        },
+        {
+          "name": "onLayoutChange",
+          "line": 225
+        },
+        {
+          "name": "conteudo",
+          "line": 239
+        },
+        {
+          "name": "cartaoEl",
+          "line": 252
+        }
+      ]
+    },
+    "client/src/features/materias/MateriasTab.jsx": {
+      "sha256": "103fd7cc000191ef29e44a2d054384896e4d9f61bd419e79b42dd3aadd99b793",
+      "language": "JavaScript",
+      "bytes": 13021,
+      "symbols": [
+        {
+          "name": "MateriasTab",
+          "line": 38
+        },
+        {
+          "name": "openNew",
+          "line": 51
+        },
+        {
+          "name": "openEdit",
+          "line": 56
+        },
+        {
+          "name": "save",
+          "line": 61
+        }
+      ]
+    },
+    "client/src/features/opec/LancarPIModal.jsx": {
+      "sha256": "f43e6fdfbbf76585b932019457fa9ac74516babb2b73a8fb30deede68c8acf9f",
+      "language": "JavaScript",
+      "bytes": 14700,
+      "symbols": [
+        {
+          "name": "proximoMes",
+          "line": 20
+        },
+        {
+          "name": "pecaVazia",
+          "line": 26
+        },
+        {
+          "name": "LancarPIModal",
+          "line": 33
+        },
+        {
+          "name": "corPeca",
+          "line": 57
+        },
+        {
+          "name": "trocarMes",
+          "line": 60
+        },
+        {
+          "name": "atualizarPeca",
+          "line": 66
+        },
+        {
+          "name": "adicionarPeca",
+          "line": 67
+        },
+        {
+          "name": "removerPeca",
+          "line": 68
+        },
+        {
+          "name": "adicionarLinha",
+          "line": 83
+        },
+        {
+          "name": "removerLinha",
+          "line": 84
+        },
+        {
+          "name": "clicarCelula",
+          "line": 88
+        },
+        {
+          "name": "totalLinha",
+          "line": 98
+        },
+        {
+          "name": "totalDia",
+          "line": 99
+        },
+        {
+          "name": "salvar",
+          "line": 132
+        }
+      ]
+    },
+    "client/src/features/opec/OpecTab.jsx": {
+      "sha256": "f7ef76dc41ead95f3b5acaa34e378beb65f966c4ba814308a0516cabe3605b14",
+      "language": "JavaScript",
+      "bytes": 20877,
+      "symbols": [
+        {
+          "name": "OpecTab",
+          "line": 44
+        },
+        {
+          "name": "openNew",
+          "line": 63
+        },
+        {
+          "name": "openEdit",
+          "line": 68
+        },
+        {
+          "name": "save",
+          "line": 73
+        },
+        {
+          "name": "isExpired",
+          "line": 104
+        }
+      ]
+    },
+    "client/src/features/programas/ProgramasTab.jsx": {
+      "sha256": "ad6f1f0799e553d10d093403686be1b786129e0671b1021ad57d208d8b06caa2",
+      "language": "JavaScript",
+      "bytes": 9625,
+      "symbols": [
+        {
+          "name": "ProgramasTab",
+          "line": 30
+        },
+        {
+          "name": "openNew",
+          "line": 40
+        },
+        {
+          "name": "openEdit",
+          "line": 45
+        },
+        {
+          "name": "save",
+          "line": 71
+        }
+      ]
+    },
+    "client/src/features/relatorios/RelatorioBotao.jsx": {
+      "sha256": "009b1cc6b1f119b379c8840b94f8a0bdf201f6d0ffe287a6549188893bc574a4",
+      "language": "JavaScript",
+      "bytes": 660,
+      "symbols": [
+        {
+          "name": "RelatorioBotao",
+          "line": 7
+        }
+      ]
+    },
+    "client/src/features/relatorios/RelatorioDialog.jsx": {
+      "sha256": "1d12d77528a613ba29fac4c138ee6e84e0ee88dcdbd710df6602b3fb4079730c",
+      "language": "JavaScript",
+      "bytes": 21695,
+      "symbols": [
+        {
+          "name": "RelatorioDialog",
+          "line": 22
+        },
+        {
+          "name": "onKey",
+          "line": 43
+        },
+        {
+          "name": "formatMesAno",
+          "line": 171
+        }
+      ]
+    },
+    "client/src/features/todo/TodoNavBadge.jsx": {
+      "sha256": "90ea9d485adf02a3ece47971c16383b4c64412ea9dff23559b9407ab0f4bc95b",
+      "language": "JavaScript",
+      "bytes": 245,
+      "symbols": [
+        {
+          "name": "TodoNavBadge",
+          "line": 3
+        }
+      ]
+    },
+    "client/src/features/todo/TodoTab.jsx": {
+      "sha256": "d2c3cc5adeaf72dbac52b43f064599c5c9b8532e43a7e6b36652371c4a8175b5",
+      "language": "JavaScript",
+      "bytes": 13381,
+      "symbols": [
+        {
+          "name": "TodoTab",
+          "line": 19
+        },
+        {
+          "name": "adicionar",
+          "line": 75
+        },
+        {
+          "name": "toggleConcluida",
+          "line": 93
+        },
+        {
+          "name": "confirmarExclusao",
+          "line": 102
+        },
+        {
+          "name": "abrirDetalhes",
+          "line": 114
+        },
+        {
+          "name": "salvarEdicao",
+          "line": 123
+        }
+      ]
+    },
+    "client/src/lib/constants.js": {
+      "sha256": "93d05c12f22ab6d43e1f77a23f07e99c6ee416b2bf38a9d6333c3c1189c52099",
+      "language": "JavaScript",
+      "bytes": 1286,
+      "symbols": []
+    },
+    "client/src/lib/dates.js": {
+      "sha256": "eb5e7b6315dfc06c66fde5d3793ea75ebbed80abf4707aa58a7748fd2cd87bc9",
+      "language": "JavaScript",
+      "bytes": 4481,
+      "symbols": [
+        {
+          "name": "formatDateBR",
+          "line": 2
+        },
+        {
+          "name": "todayISO",
+          "line": 9
+        },
+        {
+          "name": "isOverdue",
+          "line": 11
+        },
+        {
+          "name": "addDaysISO",
+          "line": 17
+        },
+        {
+          "name": "addMonthsISO",
+          "line": 32
+        },
+        {
+          "name": "diaSemanaExtenso",
+          "line": 46
+        },
+        {
+          "name": "formatWeekdays",
+          "line": 81
+        },
+        {
+          "name": "countOcorrenciasNoPeriodo",
+          "line": 90
+        }
+      ]
+    },
+    "client/src/lib/duration.js": {
+      "sha256": "324508b840678f9d700c9e38af2a7cda788ae0f5f849f3b66cef4db80277f117",
+      "language": "JavaScript",
+      "bytes": 2984,
+      "symbols": [
+        {
+          "name": "formatDuracaoAspas",
+          "line": 1
+        },
+        {
+          "name": "parseDuracaoParaSegundos",
+          "line": 14
+        },
+        {
+          "name": "formatSegundosParaDuracao",
+          "line": 39
+        },
+        {
+          "name": "distribuirSpotsEmPassagens",
+          "line": 55
+        }
+      ]
+    },
+    "client/src/lib/espelho.js": {
+      "sha256": "062456d55154d07534410f0b6bc244a457419628c2011690db144c29d2917481",
+      "language": "JavaScript",
+      "bytes": 2392,
+      "symbols": [
+        {
+          "name": "numeroBlocoNoIndice",
+          "line": 4
+        },
+        {
+          "name": "diasParaExpirar",
+          "line": 15
+        },
+        {
+          "name": "tomDoPrograma",
+          "line": 29
+        },
+        {
+          "name": "corSolidaDoPrograma",
+          "line": 38
+        },
+        {
+          "name": "textoSobreCor",
+          "line": 42
+        },
+        {
+          "name": "lin",
+          "line": 44
+        }
+      ]
+    },
+    "client/src/lib/financeiro.js": {
+      "sha256": "9f4096bd345ea923fa41626c0fdb5aaa271d067aad3c7d4261e0483798c68ff3",
+      "language": "JavaScript",
+      "bytes": 4837,
+      "symbols": [
+        {
+          "name": "generateInstallments",
+          "line": 10
+        },
+        {
+          "name": "generateContratoMinimo",
+          "line": 37
+        },
+        {
+          "name": "generateContaFixa",
+          "line": 60
+        },
+        {
+          "name": "clientDisplayName",
+          "line": 78
+        },
+        {
+          "name": "buildCancelableSeries",
+          "line": 87
+        },
+        {
+          "name": "cancelSeries",
+          "line": 113
+        }
+      ]
+    },
+    "client/src/lib/fuso.js": {
+      "sha256": "e924079ed601e293a54cb5f3a533942fc62775986dc4d92493b03f34d5a95e11",
+      "language": "JavaScript",
+      "bytes": 2158,
+      "symbols": [
+        {
+          "name": "setFuso",
+          "line": 9
+        },
+        {
+          "name": "getFuso",
+          "line": 13
+        },
+        {
+          "name": "dt",
+          "line": 15
+        },
+        {
+          "name": "hojeISO",
+          "line": 18
+        },
+        {
+          "name": "partesAgora",
+          "line": 24
+        },
+        {
+          "name": "formatHora",
+          "line": 32
+        },
+        {
+          "name": "formatData",
+          "line": 33
+        },
+        {
+          "name": "formatDataHora",
+          "line": 34
+        },
+        {
+          "name": "deslocamento",
+          "line": 37
+        }
+      ]
+    },
+    "client/src/lib/inicio.js": {
+      "sha256": "865c83d99634cd9d62259c9ef0edea9eff95e6b0a439c9a76dca24a1fbe5eeee",
+      "language": "JavaScript",
+      "bytes": 5683,
+      "symbols": [
+        {
+          "name": "diasEntre",
+          "line": 13
+        },
+        {
+          "name": "textoPrazoRelativo",
+          "line": 15
+        },
+        {
+          "name": "materiasEmAndamento",
+          "line": 22
+        },
+        {
+          "name": "insercoesNoArHoje",
+          "line": 29
+        },
+        {
+          "name": "vencemEmBreve",
+          "line": 41
+        },
+        {
+          "name": "contas",
+          "line": 49
+        },
+        {
+          "name": "contasEmAtraso",
+          "line": 67
+        },
+        {
+          "name": "n",
+          "line": 68
+        },
+        {
+          "name": "minhasTarefas",
+          "line": 73
+        },
+        {
+          "name": "espelhosExpirando",
+          "line": 87
+        },
+        {
+          "name": "saudacao",
+          "line": 100
+        }
+      ]
+    },
+    "client/src/lib/inicioLayout.js": {
+      "sha256": "ed4740586b5fc548898aae3c5103068a78b2cf469ff195a1490fe3e5843b446a",
+      "language": "JavaScript",
+      "bytes": 6160,
+      "symbols": [
+        {
+          "name": "uid",
+          "line": 37
+        },
+        {
+          "name": "tamanhoMinimo",
+          "line": 39
+        },
+        {
+          "name": "migrarLayout",
+          "line": 42
+        },
+        {
+          "name": "alturaDaLista",
+          "line": 49
+        },
+        {
+          "name": "layoutPadrao",
+          "line": 53
+        },
+        {
+          "name": "acharVaga",
+          "line": 89
+        },
+        {
+          "name": "bate",
+          "line": 91
+        },
+        {
+          "name": "novoCartao",
+          "line": 96
+        },
+        {
+          "name": "novoSistema",
+          "line": 102
+        },
+        {
+          "name": "ordemDePilha",
+          "line": 108
+        },
+        {
+          "name": "youtubeEmbed",
+          "line": 111
+        },
+        {
+          "name": "normalizarUrl",
+          "line": 126
+        },
+        {
+          "name": "urlValida",
+          "line": 131
+        },
+        {
+          "name": "ehArquivoProprio",
+          "line": 132
+        }
+      ]
+    },
+    "client/src/lib/masks.js": {
+      "sha256": "5f2a78c01af754cbfa97cb3f02072ee77561a2a255f066c121b816a2dd414cc6",
+      "language": "JavaScript",
+      "bytes": 2474,
+      "symbols": [
+        {
+          "name": "soDigitos",
+          "line": 4
+        },
+        {
+          "name": "formatDuracaoDigitada",
+          "line": 12
+        },
+        {
+          "name": "normalizarDuracao",
+          "line": 20
+        },
+        {
+          "name": "formatInteiro",
+          "line": 29
+        },
+        {
+          "name": "formatMoedaDigitada",
+          "line": 35
+        },
+        {
+          "name": "moedaParaValor",
+          "line": 40
+        },
+        {
+          "name": "valorParaMoeda",
+          "line": 44
+        }
+      ]
+    },
+    "client/src/lib/opec.js": {
+      "sha256": "e622f1d7ce5c6e8572c0baa29c4cc315e709cecdf720e0bfbd8bbbcf36328e3e",
+      "language": "JavaScript",
+      "bytes": 4256,
+      "symbols": [
+        {
+          "name": "modoDoItem",
+          "line": 17
+        },
+        {
+          "name": "datasDoItem",
+          "line": 19
+        },
+        {
+          "name": "chaveDoDia",
+          "line": 22
+        },
+        {
+          "name": "noArNoDia",
+          "line": 27
+        },
+        {
+          "name": "insercoesNoPeriodo",
+          "line": 37
+        },
+        {
+          "name": "diasSemanaDoItem",
+          "line": 50
+        },
+        {
+          "name": "descreverVeiculacao",
+          "line": 56
+        },
+        {
+          "name": "normalizarInsercao",
+          "line": 70
+        },
+        {
+          "name": "diasDoMes",
+          "line": 91
+        }
+      ]
+    },
+    "client/src/lib/permissions.js": {
+      "sha256": "f771d49e02b1eda0ab0a9867af8706831f08a385a1770548e37753ca4782a518",
+      "language": "JavaScript",
+      "bytes": 1020,
+      "symbols": [
+        {
+          "name": "permissionLabel",
+          "line": 15
+        },
+        {
+          "name": "summarizePermissions",
+          "line": 18
+        }
+      ]
+    },
+    "client/src/lib/programas.js": {
+      "sha256": "11b62e0325922124fa422a156420b7668a71074ec92566015a9a997db0e2d609",
+      "language": "JavaScript",
+      "bytes": 2658,
+      "symbols": [
+        {
+          "name": "getHorarios",
+          "line": 1
+        },
+        {
+          "name": "formatHorarios",
+          "line": 6
+        },
+        {
+          "name": "corValida",
+          "line": 38
+        },
+        {
+          "name": "corDaSigla",
+          "line": 41
+        },
+        {
+          "name": "corDoEspelho",
+          "line": 50
+        }
+      ]
+    },
+    "client/src/lib/publicacoes.js": {
+      "sha256": "ab6152d91787b8ba17bc2420b3cb47dd179c543f38a0f14859ffb8af80e6818e",
+      "language": "JavaScript",
+      "bytes": 1044,
+      "symbols": [
+        {
+          "name": "publicacaoDe",
+          "line": 7
+        },
+        {
+          "name": "alternarPublicacao",
+          "line": 10
+        },
+        {
+          "name": "mudarDataPublicacao",
+          "line": 14
+        },
+        {
+          "name": "resumoPublicacoes",
+          "line": 16
+        },
+        {
+          "name": "textoPublicacoes",
+          "line": 18
+        }
+      ]
+    },
+    "client/src/lib/realtime.js": {
+      "sha256": "c80804143ab7d6bb31e92393763d87cf751d31a32974ccbd8ce604a6e74da0dd",
+      "language": "JavaScript",
+      "bytes": 4835,
+      "symbols": [
+        {
+          "name": "showBrowserNotification",
+          "line": 4
+        },
+        {
+          "name": "playNotificationSound",
+          "line": 26
+        },
+        {
+          "name": "applyRealtimeEvent",
+          "line": 44
+        },
+        {
+          "name": "onRealtimeMessage",
+          "line": 70
+        },
+        {
+          "name": "setSocketSend",
+          "line": 81
+        },
+        {
+          "name": "sendRealtimeMessage",
+          "line": 84
+        },
+        {
+          "name": "emitRealtimeMessage",
+          "line": 87
+        },
+        {
+          "name": "getKnownBuildId",
+          "line": 96
+        },
+        {
+          "name": "setKnownBuildId",
+          "line": 99
+        }
+      ]
+    },
+    "client/src/lib/saidaGuard.js": {
+      "sha256": "030f2ac62a70a9f4595b0bcdfa91c94f287845e099379bc6e9fe85123812736e",
+      "language": "JavaScript",
+      "bytes": 545,
+      "symbols": [
+        {
+          "name": "registrarGuardaDeSaida",
+          "line": 7
+        },
+        {
+          "name": "haAlteracoesNaoSalvas",
+          "line": 12
+        }
+      ]
+    },
+    "client/src/lib/sort.js": {
+      "sha256": "9c2083c43d287a8bbbfc45cac779fbd65c3b01c113142691d5d58a7e63712b5e",
+      "language": "JavaScript",
+      "bytes": 2536,
+      "symbols": [
+        {
+          "name": "vazio",
+          "line": 13
+        },
+        {
+          "name": "comparaPadrao",
+          "line": 15
+        },
+        {
+          "name": "comparaVencimento",
+          "line": 23
+        },
+        {
+          "name": "useSortable",
+          "line": 33
+        },
+        {
+          "name": "alternar",
+          "line": 36
+        }
+      ]
+    },
+    "client/src/lib/text.js": {
+      "sha256": "4514b1f70382fec16790d083a9728e3aad91045e01890fa381511ad0e2bb8339",
+      "language": "JavaScript",
+      "bytes": 358,
+      "symbols": [
+        {
+          "name": "caixaAlta",
+          "line": 1
+        },
+        {
+          "name": "primeirosDoisNomes",
+          "line": 4
+        }
+      ]
+    },
+    "client/src/lib/theme.js": {
+      "sha256": "5cf53a7b51895e3fc5a53bb63b84c9634d27fd6e5c0614ec0168bdb2a8a27c62",
+      "language": "JavaScript",
+      "bytes": 1381,
+      "symbols": [
+        {
+          "name": "getTheme",
+          "line": 9
+        },
+        {
+          "name": "applyTheme",
+          "line": 20
+        },
+        {
+          "name": "setTheme",
+          "line": 32
+        },
+        {
+          "name": "toggleTheme",
+          "line": 41
+        }
+      ]
+    },
+    "client/src/lib/todoPendentes.js": {
+      "sha256": "393597deada6070247e8a479c983464a90dbbcbdb8c7773dcdf97848c3c692ec",
+      "language": "JavaScript",
+      "bytes": 1912,
+      "symbols": [
+        {
+          "name": "contar",
+          "line": 10
+        },
+        {
+          "name": "atualizarPendentes",
+          "line": 14
+        },
+        {
+          "name": "adicionarPendente",
+          "line": 20
+        },
+        {
+          "name": "usePendentes",
+          "line": 25
+        },
+        {
+          "name": "tarefasNaoAvisadas",
+          "line": 37
+        },
+        {
+          "name": "marcarAvisada",
+          "line": 48
+        }
+      ]
+    },
+    "client/src/lib/todoPriority.js": {
+      "sha256": "8953ab2a836d2991a2a2a33c129cb76cf3daad69c509b3e00a5604e4df6fe9e3",
+      "language": "JavaScript",
+      "bytes": 457,
+      "symbols": [
+        {
+          "name": "isPrazoAtrasado",
+          "line": 6
+        }
+      ]
+    },
+    "client/src/lib/validators.js": {
+      "sha256": "a9df4dd1330e77f50303971fa6a1b0c887b187147774b7177f7786ccbf8e3928",
+      "language": "JavaScript",
+      "bytes": 3264,
+      "symbols": [
+        {
+          "name": "uid",
+          "line": 1
+        },
+        {
+          "name": "formatBRL",
+          "line": 5
+        },
+        {
+          "name": "formatCPF",
+          "line": 9
+        },
+        {
+          "name": "isValidCPF",
+          "line": 16
+        },
+        {
+          "name": "formatCNPJ",
+          "line": 33
+        },
+        {
+          "name": "isValidCNPJ",
+          "line": 41
+        },
+        {
+          "name": "calc",
+          "line": 45
+        },
+        {
+          "name": "formatPhone",
+          "line": 57
+        },
+        {
+          "name": "isValidPhone",
+          "line": 65
+        },
+        {
+          "name": "isValidEmail",
+          "line": 70
+        }
+      ]
+    },
+    "client/src/lib/veiculacao.js": {
+      "sha256": "62e51f9605833618d278d43fddef324eac5f4bba0b20a132d25d29dde41802ee",
+      "language": "JavaScript",
+      "bytes": 1408,
+      "symbols": [
+        {
+          "name": "normalizeVeiculacao",
+          "line": 7
+        },
+        {
+          "name": "formatVeiculacaoItem",
+          "line": 10
+        },
+        {
+          "name": "formatVeiculacaoSummary",
+          "line": 16
+        },
+        {
+          "name": "formatVeiculacaoFull",
+          "line": 24
+        }
+      ]
+    },
+    "client/src/main.jsx": {
+      "sha256": "11422db8e688cc9d5a306c91d56a868224e3187cf953bd03199330e73b2ca5a6",
+      "language": "JavaScript",
+      "bytes": 656,
+      "symbols": []
+    },
+    "client/src/styles/index.css": {
+      "sha256": "da3813a63a4fff5a727fd1c85b2e4c9c588c4457421e26864f6618f046fd4777",
+      "language": "CSS",
+      "bytes": 165176,
+      "symbols": []
+    },
+    "client/vite.config.js": {
+      "sha256": "7c14be3d2eec0571b162fe6dca6097889b090ba454b5b2a7ccec0bbbe3dc1163",
+      "language": "JavaScript",
+      "bytes": 1024,
+      "symbols": []
+    },
+    "docker-compose.yml": {
+      "sha256": "fc0c4f701b5870c26f805e88d5f57f4c7af6a957beb37554e527e3c84a5c2388",
+      "language": "YAML",
+      "bytes": 670,
+      "symbols": []
+    },
+    "docs/API.md": {
+      "sha256": "ecf800b2a985127e55d6271915b7e88cd1fbfed7558a3b868a94ef66d1c505d6",
+      "language": "Markdown",
+      "bytes": 31251,
+      "symbols": []
+    },
+    "docs/ARQUITETURA.md": {
+      "sha256": "ad9d63be3e7b57dfbfe264e03299aa5ab455e776d0455c91edbb822f5b6685e5",
+      "language": "Markdown",
+      "bytes": 70287,
+      "symbols": []
+    },
+    "docs/CONTRATO-TELEPROMPTER.md": {
+      "sha256": "c391356be17d03168a26f9c998d9aa57fb94dd086319504e2c6b997afbcee3a8",
+      "language": "Markdown",
+      "bytes": 2909,
+      "symbols": []
+    },
+    "docs/DEPLOY.md": {
+      "sha256": "dabbd0d4d4ac115c118ee0d2525c0a2f552beb337f996eee4352826bf8947022",
+      "language": "Markdown",
+      "bytes": 14043,
+      "symbols": []
+    },
+    "docs/FUNCIONALIDADES.md": {
+      "sha256": "f0d8053178de4da5e720705ff847d4a87fdbfedd84182cf15cf9347ccd424cc3",
+      "language": "Markdown",
+      "bytes": 74748,
+      "symbols": []
+    },
+    "qa/screenshots/gerar.mjs": {
+      "sha256": "4f7205f27a92df1ff805df844358ba56be495940872b2abf7bc09b0a749f2738",
+      "language": "Other",
+      "bytes": 14481,
+      "symbols": []
+    },
+    "server/auth.js": {
+      "sha256": "fe7a288ffa9d156222e6bea47037eedff04e610ab1dc6075bc710cb725ad796b",
+      "language": "JavaScript",
+      "bytes": 1914,
+      "symbols": [
+        {
+          "name": "loadOrCreateSecret",
+          "line": 16
+        },
+        {
+          "name": "getAppSecret",
+          "line": 38
+        },
+        {
+          "name": "signToken",
+          "line": 45
+        },
+        {
+          "name": "verifyToken",
+          "line": 51
+        }
+      ]
+    },
+    "server/backup.js": {
+      "sha256": "b2b30a8df5f2c03fde4abddf803d70c75a95193327a5345056afce8853f382b1",
+      "language": "JavaScript",
+      "bytes": 18049,
+      "symbols": [
+        {
+          "name": "exportAllData",
+          "line": 17
+        },
+        {
+          "name": "normalizarBackupLegado",
+          "line": 53
+        },
+        {
+          "name": "restoreAllData",
+          "line": 78
+        },
+        {
+          "name": "listarEnvios",
+          "line": 149
+        },
+        {
+          "name": "registrarEnvio",
+          "line": 156
+        },
+        {
+          "name": "contarBackup",
+          "line": 172
+        },
+        {
+          "name": "ultimoEnvioAutomatico",
+          "line": 189
+        },
+        {
+          "name": "getBackupConfig",
+          "line": 194
+        },
+        {
+          "name": "setBackupConfig",
+          "line": 208
+        },
+        {
+          "name": "limparErroEnvio",
+          "line": 224
+        },
+        {
+          "name": "chaveSmtp",
+          "line": 256
+        },
+        {
+          "name": "cifrar",
+          "line": 260
+        },
+        {
+          "name": "decifrar",
+          "line": 267
+        },
+        {
+          "name": "smtpEfetivo",
+          "line": 278
+        },
+        {
+          "name": "getSmtpPublico",
+          "line": 291
+        },
+        {
+          "name": "setSmtp",
+          "line": 304
+        },
+        {
+          "name": "limparSmtp",
+          "line": 317
+        },
+        {
+          "name": "getTransport",
+          "line": 322
+        },
+        {
+          "name": "isSmtpConfigured",
+          "line": 333
+        },
+        {
+          "name": "sendBackupEmail",
+          "line": 337
+        },
+        {
+          "name": "enviarBackupEmail",
+          "line": 348
+        },
+        {
+          "name": "dataLocalISO",
+          "line": 398
+        },
+        {
+          "name": "checkAndRunScheduled",
+          "line": 411
+        },
+        {
+          "name": "startBackupScheduler",
+          "line": 433
+        }
+      ]
+    },
+    "server/backupEmail.js": {
+      "sha256": "699f60744286adcc74a6aa53379ee8887d4036983614812c4e063163b8426153",
+      "language": "JavaScript",
+      "bytes": 11131,
+      "symbols": [
+        {
+          "name": "formatarTamanho",
+          "line": 14
+        },
+        {
+          "name": "textoFrequencia",
+          "line": 23
+        },
+        {
+          "name": "textoProximo",
+          "line": 32
+        },
+        {
+          "name": "esc",
+          "line": 47
+        },
+        {
+          "name": "montarEmailBackup",
+          "line": 49
+        },
+        {
+          "name": "celula",
+          "line": 56
+        },
+        {
+          "name": "passo",
+          "line": 72
+        }
+      ]
+    },
+    "server/chat.js": {
+      "sha256": "72a83bb828cbd8f60b6a2766f547cc120e422c14b71565ce6cda26f9846661f2",
+      "language": "JavaScript",
+      "bytes": 22816,
+      "symbols": [
+        {
+          "name": "uid",
+          "line": 5
+        },
+        {
+          "name": "numeroEnv",
+          "line": 29
+        },
+        {
+          "name": "getLimitesChat",
+          "line": 53
+        },
+        {
+          "name": "setLimitesChat",
+          "line": 62
+        },
+        {
+          "name": "restaurarLimitesChat",
+          "line": 73
+        },
+        {
+          "name": "parseConversa",
+          "line": 107
+        },
+        {
+          "name": "parseMensagem",
+          "line": 112
+        },
+        {
+          "name": "getConversaRaw",
+          "line": 117
+        },
+        {
+          "name": "souParticipante",
+          "line": 122
+        },
+        {
+          "name": "ultimaMensagem",
+          "line": 126
+        },
+        {
+          "name": "marcarComoLidaInterno",
+          "line": 131
+        },
+        {
+          "name": "contarNaoLidas",
+          "line": 138
+        },
+        {
+          "name": "listConversas",
+          "line": 151
+        },
+        {
+          "name": "totalNaoLidas",
+          "line": 167
+        },
+        {
+          "name": "getConversa",
+          "line": 171
+        },
+        {
+          "name": "criarOuAbrirPrivada",
+          "line": 182
+        },
+        {
+          "name": "criarGrupo",
+          "line": 202
+        },
+        {
+          "name": "renomearGrupo",
+          "line": 224
+        },
+        {
+          "name": "definirFotoGrupo",
+          "line": 242
+        },
+        {
+          "name": "apagarGrupo",
+          "line": 259
+        },
+        {
+          "name": "adicionarParticipantes",
+          "line": 276
+        },
+        {
+          "name": "removerParticipante",
+          "line": 293
+        },
+        {
+          "name": "listMensagens",
+          "line": 305
+        },
+        {
+          "name": "resumoParaCitacao",
+          "line": 324
+        },
+        {
+          "name": "criarMensagem",
+          "line": 336
+        },
+        {
+          "name": "reagirMensagem",
+          "line": 371
+        },
+        {
+          "name": "apagarMensagem",
+          "line": 388
+        },
+        {
+          "name": "marcarComoLida",
+          "line": 400
+        },
+        {
+          "name": "removerArquivoDeAnexo",
+          "line": 408
+        },
+        {
+          "name": "expirarAnexo",
+          "line": 423
+        },
+        {
+          "name": "tamanhoDaPastaDeAnexos",
+          "line": 439
+        },
+        {
+          "name": "resumoArmazenamentoChat",
+          "line": 450
+        },
+        {
+          "name": "aplicarTetoDeAnexos",
+          "line": 470
+        },
+        {
+          "name": "limparAnexos",
+          "line": 490
+        },
+        {
+          "name": "arquivoPertenceAUsuario",
+          "line": 530
+        },
+        {
+          "name": "listUsuariosParaChat",
+          "line": 542
+        }
+      ]
+    },
+    "server/db.js": {
+      "sha256": "64092522ffc65bcafc92282aaa2f017d734c48a543d195683d79db0570315633",
+      "language": "JavaScript",
+      "bytes": 44124,
+      "symbols": [
+        {
+          "name": "tableExists",
+          "line": 39
+        },
+        {
+          "name": "uid",
+          "line": 155
+        },
+        {
+          "name": "fusoValido",
+          "line": 172
+        },
+        {
+          "name": "getFuso",
+          "line": 179
+        },
+        {
+          "name": "aplicarFuso",
+          "line": 184
+        },
+        {
+          "name": "setFuso",
+          "line": 188
+        },
+        {
+          "name": "restaurarFuso",
+          "line": 196
+        },
+        {
+          "name": "hojeISO",
+          "line": 204
+        },
+        {
+          "name": "getRedes",
+          "line": 217
+        },
+        {
+          "name": "setRedes",
+          "line": 223
+        },
+        {
+          "name": "restaurarRedes",
+          "line": 241
+        },
+        {
+          "name": "todayISO",
+          "line": 246
+        },
+        {
+          "name": "seedIfEmpty",
+          "line": 248
+        },
+        {
+          "name": "seedAdminIfEmpty",
+          "line": 315
+        },
+        {
+          "name": "addMonthsISO",
+          "line": 336
+        },
+        {
+          "name": "monthsBetweenISO",
+          "line": 354
+        },
+        {
+          "name": "replenishContaFixa",
+          "line": 368
+        },
+        {
+          "name": "parseUserRow",
+          "line": 427
+        },
+        {
+          "name": "primeirosDoisNomes",
+          "line": 449
+        },
+        {
+          "name": "nomeExibicao",
+          "line": 457
+        },
+        {
+          "name": "listUsers",
+          "line": 461
+        },
+        {
+          "name": "getUserRowByUsername",
+          "line": 467
+        },
+        {
+          "name": "getUserById",
+          "line": 471
+        },
+        {
+          "name": "countAdmins",
+          "line": 476
+        },
+        {
+          "name": "createUser",
+          "line": 480
+        },
+        {
+          "name": "updateUser",
+          "line": 488
+        },
+        {
+          "name": "deleteUser",
+          "line": 505
+        },
+        {
+          "name": "updateUserFoto",
+          "line": 512
+        },
+        {
+          "name": "listItems",
+          "line": 519
+        },
+        {
+          "name": "getItem",
+          "line": 527
+        },
+        {
+          "name": "createItem",
+          "line": 532
+        },
+        {
+          "name": "updateItem",
+          "line": 545
+        },
+        {
+          "name": "deleteItem",
+          "line": 564
+        },
+        {
+          "name": "getEspelhoRetencaoDias",
+          "line": 587
+        },
+        {
+          "name": "setEspelhoRetencaoDias",
+          "line": 592
+        },
+        {
+          "name": "restaurarEspelhoRetencaoDias",
+          "line": 602
+        },
+        {
+          "name": "criadoEmDeUpdatedAt",
+          "line": 608
+        },
+        {
+          "name": "espelhosComCriacao",
+          "line": 616
+        },
+        {
+          "name": "contarEspelhosQueVenceriam",
+          "line": 634
+        },
+        {
+          "name": "pruneEspelhosVencidos",
+          "line": 642
+        },
+        {
+          "name": "pruneEntrevistadosVencidos",
+          "line": 656
+        },
+        {
+          "name": "pruneContasReceberAtrasadas",
+          "line": 676
+        },
+        {
+          "name": "pruneContasPagarAtrasadas",
+          "line": 695
+        },
+        {
+          "name": "fieldLabel",
+          "line": 776
+        },
+        {
+          "name": "labelForRecord",
+          "line": 780
+        },
+        {
+          "name": "diffChangedFields",
+          "line": 797
+        },
+        {
+          "name": "buildHistoricoDescription",
+          "line": 813
+        },
+        {
+          "name": "addHistoricoEntry",
+          "line": 839
+        },
+        {
+          "name": "parseHistoricoRow",
+          "line": 848
+        },
+        {
+          "name": "listHistorico",
+          "line": 862
+        },
+        {
+          "name": "pruneHistoricoAntigo",
+          "line": 897
+        }
+      ]
+    },
+    "server/espelhoModelos.js": {
+      "sha256": "b0a68e22f7a0b14ddc9ca0b78ec80e1693e2cf3b7c482394f2030b7d7f563a92",
+      "language": "JavaScript",
+      "bytes": 1461,
+      "symbols": [
+        {
+          "name": "uid",
+          "line": 3
+        },
+        {
+          "name": "listEspelhoModelos",
+          "line": 13
+        },
+        {
+          "name": "createEspelhoModelo",
+          "line": 18
+        },
+        {
+          "name": "updateEspelhoModelo",
+          "line": 28
+        },
+        {
+          "name": "deleteEspelhoModelo",
+          "line": 41
+        }
+      ]
+    },
+    "server/espelhoVistos.js": {
+      "sha256": "08142fd23dfa7afa05740bd4a9cc27811c58a8696b69988b24389fc20b2db0e2",
+      "language": "JavaScript",
+      "bytes": 5797,
+      "symbols": [
+        {
+          "name": "getVistos",
+          "line": 20
+        },
+        {
+          "name": "marcarVisto",
+          "line": 38
+        },
+        {
+          "name": "marcarTodosVistos",
+          "line": 45
+        },
+        {
+          "name": "rotuloItem",
+          "line": 59
+        },
+        {
+          "name": "descreverAlteracao",
+          "line": 61
+        },
+        {
+          "name": "aplicarAlteracao",
+          "line": 100
+        },
+        {
+          "name": "apagarVistosDoUsuario",
+          "line": 116
+        }
+      ]
+    },
+    "server/index.js": {
+      "sha256": "e51442fa3d5390da764e092284326126524335c1c8da5b03780b0ba176570209",
+      "language": "JavaScript",
+      "bytes": 56784,
+      "symbols": [
+        {
+          "name": "apagarFotoAntiga",
+          "line": 152
+        },
+        {
+          "name": "setAuthCookie",
+          "line": 161
+        },
+        {
+          "name": "requireAuth",
+          "line": 170
+        },
+        {
+          "name": "requireAdmin",
+          "line": 181
+        },
+        {
+          "name": "requireCollectionAccess",
+          "line": 189
+        },
+        {
+          "name": "checkCollection",
+          "line": 200
+        },
+        {
+          "name": "registrarHistorico",
+          "line": 214
+        },
+        {
+          "name": "pruneEntrevistadosELog",
+          "line": 239
+        },
+        {
+          "name": "pruneContasReceberELog",
+          "line": 262
+        },
+        {
+          "name": "pruneContasPagarELog",
+          "line": 288
+        },
+        {
+          "name": "configComExtras",
+          "line": 504
+        },
+        {
+          "name": "avisarLimitesMudaram",
+          "line": 545
+        },
+        {
+          "name": "configEspelho",
+          "line": 569
+        },
+        {
+          "name": "pruneEspelhosELog",
+          "line": 574
+        },
+        {
+          "name": "avisarEspelhoConfig",
+          "line": 580
+        },
+        {
+          "name": "espelhoVer",
+          "line": 585
+        },
+        {
+          "name": "configFuso",
+          "line": 619
+        },
+        {
+          "name": "avisarFuso",
+          "line": 622
+        },
+        {
+          "name": "configRedes",
+          "line": 641
+        },
+        {
+          "name": "avisarRedes",
+          "line": 642
+        },
+        {
+          "name": "configInicioEspaco",
+          "line": 657
+        },
+        {
+          "name": "gb",
+          "line": 718
+        },
+        {
+          "name": "podeVerEspelho",
+          "line": 800
+        },
+        {
+          "name": "podeEditarEspelho",
+          "line": 803
+        },
+        {
+          "name": "uploadAnexo",
+          "line": 879
+        },
+        {
+          "name": "descartarArquivo",
+          "line": 1024
+        },
+        {
+          "name": "limparAnexosComLog",
+          "line": 1220
+        }
+      ]
+    },
+    "server/inicio.js": {
+      "sha256": "295b007792b8b13a78d9cdbc1e1b07e4399cb76796170ad79a0cd52c62f5d417",
+      "language": "JavaScript",
+      "bytes": 7797,
+      "symbols": [
+        {
+          "name": "txt",
+          "line": 33
+        },
+        {
+          "name": "inteiro",
+          "line": 34
+        },
+        {
+          "name": "urlSegura",
+          "line": 39
+        },
+        {
+          "name": "fonteMidia",
+          "line": 43
+        },
+        {
+          "name": "sanitizarLayout",
+          "line": 50
+        },
+        {
+          "name": "getLayout",
+          "line": 90
+        },
+        {
+          "name": "arquivosReferenciados",
+          "line": 96
+        },
+        {
+          "name": "limparArquivosDoUsuario",
+          "line": 108
+        },
+        {
+          "name": "salvarLayout",
+          "line": 119
+        },
+        {
+          "name": "restaurarLayout",
+          "line": 125
+        },
+        {
+          "name": "apagarDadosDoUsuario",
+          "line": 130
+        },
+        {
+          "name": "caminhoArquivo",
+          "line": 135
+        },
+        {
+          "name": "getQuotaGB",
+          "line": 146
+        },
+        {
+          "name": "setQuotaGB",
+          "line": 151
+        },
+        {
+          "name": "restaurarQuotaGB",
+          "line": 159
+        },
+        {
+          "name": "usoPorUsuario",
+          "line": 164
+        },
+        {
+          "name": "usoDoUsuario",
+          "line": 173
+        }
+      ]
+    },
+    "server/loginGuard.js": {
+      "sha256": "a51fe2ad7224224c16aea101cdf9487ee2d8553a9ca77704697206e889e3a301",
+      "language": "JavaScript",
+      "bytes": 4097,
+      "symbols": [
+        {
+          "name": "chaveUsuario",
+          "line": 30
+        },
+        {
+          "name": "vivo",
+          "line": 32
+        },
+        {
+          "name": "verificarBloqueio",
+          "line": 41
+        },
+        {
+          "name": "somarFalha",
+          "line": 49
+        },
+        {
+          "name": "registrarFalha",
+          "line": 59
+        },
+        {
+          "name": "registrarSucesso",
+          "line": 67
+        },
+        {
+          "name": "horaLocal",
+          "line": 72
+        },
+        {
+          "name": "mensagemBloqueio",
+          "line": 76
+        },
+        {
+          "name": "mensagemFalha",
+          "line": 81
+        },
+        {
+          "name": "_zerar",
+          "line": 96
+        }
+      ]
+    },
+    "server/package-lock.json": {
+      "sha256": "4ad9b3296301e8ea4ad5f3405bc17df087d9be97bde1485585a7065bbeab0ab6",
+      "language": "JSON",
+      "bytes": 56614,
+      "symbols": []
+    },
+    "server/package.json": {
+      "sha256": "93b6d8771446e4d7bbbaa59784db2f3fa2d3e5aca3dc065669d821b8ae20ef72",
+      "language": "JSON",
+      "bytes": 527,
+      "symbols": []
+    },
+    "server/programaCor.js": {
+      "sha256": "4bd6a7dbb4029eb734c0e3683ceb579567068bebe7c1d3f13e83b7b53df42392",
+      "language": "JavaScript",
+      "bytes": 1369,
+      "symbols": [
+        {
+          "name": "corValida",
+          "line": 14
+        },
+        {
+          "name": "comCorDoPrograma",
+          "line": 16
+        }
+      ]
+    },
+    "server/realtime.js": {
+      "sha256": "affc287fb241e0d96c18bb71b78061de95c004766647ef38e9a684abbca2e2dd",
+      "language": "JavaScript",
+      "bytes": 8266,
+      "symbols": [
+        {
+          "name": "parseCookies",
+          "line": 11
+        },
+        {
+          "name": "canView",
+          "line": 28
+        },
+        {
+          "name": "setupRealtime",
+          "line": 34
+        },
+        {
+          "name": "broadcastChange",
+          "line": 133
+        },
+        {
+          "name": "notifyUser",
+          "line": 145
+        },
+        {
+          "name": "broadcastAll",
+          "line": 154
+        },
+        {
+          "name": "notifyUsers",
+          "line": 163
+        },
+        {
+          "name": "estaOnline",
+          "line": 174
+        },
+        {
+          "name": "getOnlineUserIds",
+          "line": 185
+        },
+        {
+          "name": "broadcastPresence",
+          "line": 196
+        },
+        {
+          "name": "notifyAdmins",
+          "line": 206
+        }
+      ]
+    },
+    "server/todos.js": {
+      "sha256": "a1cee19b06867abe701b5c89683e5b8fb81268a703006f3fbeba6598b3564ce7",
+      "language": "JavaScript",
+      "bytes": 4164,
+      "symbols": [
+        {
+          "name": "uid",
+          "line": 3
+        },
+        {
+          "name": "allTodos",
+          "line": 13
+        },
+        {
+          "name": "listTodos",
+          "line": 21
+        },
+        {
+          "name": "createTodo",
+          "line": 34
+        },
+        {
+          "name": "podeMexer",
+          "line": 66
+        },
+        {
+          "name": "updateTodo",
+          "line": 70
+        },
+        {
+          "name": "deleteTodo",
+          "line": 90
+        }
+      ]
+    }
+  }
+}

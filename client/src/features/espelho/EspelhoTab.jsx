@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Trash2, Search, AlertTriangle, Eye, FileDown, ScrollText, ArrowUp, ArrowDown, FileText, GripVertical, Check, Clock3, Repeat2 } from "lucide-react";
+import { Plus, Trash2, Search, AlertTriangle, Eye, Printer, ScrollText, ArrowUp, ArrowDown, FileText, GripVertical, Check, Clock3, Repeat2, CalendarDays } from "lucide-react";
 import { uid } from "../../lib/validators.js";
-import { formatDateBR, todayISO, diaSemanaExtenso, WEEKDAY_KEYS_BY_INDEX } from "../../lib/dates.js";
+import { formatDateBR, todayISO, diaSemanaExtenso } from "../../lib/dates.js";
+import { noArNoDia } from "../../lib/opec.js";
 import { formatDuracaoAspas, parseDuracaoParaSegundos, formatSegundosParaDuracao, distribuirSpotsEmPassagens } from "../../lib/duration.js";
 import { caixaAlta, primeirosDoisNomes } from "../../lib/text.js";
-import { getHorarios, formatHorarios } from "../../lib/programas.js";
-import { numeroBlocoNoIndice, diasParaExpirar, tomDoPrograma } from "../../lib/espelho.js";
+import { getHorarios, formatHorarios, corDoEspelho, corValida } from "../../lib/programas.js";
+import { SiglaBadge } from "../../components/common/SiglaBadge.jsx";
+import { numeroBlocoNoIndice, diasParaExpirar, corSolidaDoPrograma, textoSobreCor } from "../../lib/espelho.js";
 import { useEspelhoRetencao } from "./useEspelhoRetencao.js";
 import { useEspelhoVistos } from "./useEspelhoVistos.js";
 import { apiListEspelhoModelos, apiCreateEspelhoModelo, apiUpdateEspelhoModelo, apiDeleteEspelhoModelo } from "../../api/espelhoModelos.js";
@@ -143,6 +145,7 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
         programaId,
         programaNome: p?.nome || "",
         programaSigla: p?.sigla || p?.nome || "",
+        programaCor: corValida(p?.cor),
         horarioPrograma: p && getHorarios(p).length > 0 ? formatHorarios(p) : "",
         titulo: tituloEraAuto && p ? `ESPELHO DO PROGRAMA: ${p.nome.toUpperCase()}` : f.titulo,
       };
@@ -199,13 +202,11 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
   // como um spot separado e indivisível, em segundos.
   const opecSpotsSegundos = useMemo(() => {
     if (!form?.data || !form?.programaSigla) return [];
-    const diaKey = WEEKDAY_KEYS_BY_INDEX[new Date(form.data + "T00:00:00").getDay()];
     const spots = [];
     (breaksItems || []).forEach((b) => {
       if (b.programa !== form.programaSigla) return;
-      if (!(b.diasSemana || []).includes(diaKey)) return;
-      if (b.inicio && b.inicio > form.data) return;
-      if (!b.naoVence && b.vencimento && b.vencimento < form.data) return;
+      // Mesma regra da aba OPEC: dias da semana OU datas específicas (P.I.).
+      if (!noArNoDia(b, form.data)) return;
       const dur = parseDuracaoParaSegundos(b.duracao);
       if (dur <= 0) return;
       const qtd = Math.max(1, Number(b.quantidade) || 1);
@@ -479,10 +480,10 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
     setSalvando(true);
     try {
       if (editingId) {
-        await onUpdate({ ...form, id: editingId });
+        await onUpdate({ ...form, programaCor: corDoEspelho(programasItems, form), id: editingId });
       } else {
         const criadoPor = primeirosDoisNomes(currentUser?.nomeCompleto) || currentUser?.username || "";
-        await onCreate({ ...form, criadoPor });
+        await onCreate({ ...form, programaCor: corDoEspelho(programasItems, form), criadoPor });
       }
       const falhas = await sincronizarVeiculacoes(form.itens, editingId ? formOriginal : null);
       if (falhas.length > 0) {
@@ -559,7 +560,7 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
                       <span className="espelho-data-sem">{dow.charAt(0) + dow.slice(1).toLowerCase()}</span>
                     </td>
                     <td className="espelho-prog-cell">
-                      {sigla ? <span className={`badge badge-${tomDoPrograma(sigla)}`}>{sigla}</span> : "—"}
+                      {sigla ? <SiglaBadge sigla={sigla} cor={corDoEspelho(programasItems, esp)} /> : "—"}
                       {esp.programaNome && esp.programaNome !== sigla && <span className="espelho-prog-nome">{esp.programaNome}</span>}
                       {esp.horarioPrograma && <span className="espelho-prog-nome">{esp.horarioPrograma}</span>}
                     </td>
@@ -608,8 +609,8 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
           <strong>{formatSegundosParaDuracao(temposTotais.totalSeg) || "0:00"}</strong>
         </div>
         <div className="espelho-editor-acoes" style={{ display: "flex", gap: 8 }}>
-          <button className="btn-ghost" onClick={() => window.print()}><FileDown size={16} /> Baixar PDF</button>
-          <button className="btn-ghost" onClick={baixarTeleprompterTxt}><FileText size={16} /> Baixar TXT (teleprompter)</button>
+          <button className="btn-ghost" onClick={() => window.print()}><Printer size={16} /> Imprimir</button>
+          <button className="btn-ghost" onClick={baixarTeleprompterTxt}><FileText size={16} /> Baixar TXT</button>
           {canEdit && (
             <button className="btn-primary" onClick={salvar} disabled={salvando}>{salvando ? "Salvando..." : "Salvar espelho"}</button>
           )}
@@ -628,7 +629,11 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
             disabled={!canEdit}
           >
             <option value="">Selecione um programa...</option>
-            {(programasItems || []).map((p) => <option key={p.id} value={p.id}>{p.nome}{p.sigla ? ` (${p.sigla})` : ""}</option>)}
+            {(programasItems || []).map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.nome}{p.sigla ? <>{" "}<SiglaBadge sigla={p.sigla} cor={p.cor} className="espelho-opcao-sigla" /></> : ""}
+              </option>
+            ))}
           </Select>
         </Field>
         <Field label="Data de veiculação">
@@ -658,7 +663,31 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
           <button type="button" className="icon-btn" onClick={() => setAvisoAlteracao("")} aria-label="Dispensar aviso">×</button>
         </div>
       )}
-      {form.data && <p className="field-hint espelho-dia-semana">{diaSemanaExtenso(form.data)}{form.horarioPrograma ? ` · ${form.horarioPrograma}` : ""}</p>}
+      {form.programaSigla ? (() => {
+        const corProg = corSolidaDoPrograma(form.programaSigla, corDoEspelho(programasItems, form));
+        return (
+        <div className="espelho-cabecalho-prog" style={{ "--prog": corProg, "--prog-texto": textoSobreCor(corProg) }}>
+          <span className="espelho-cabecalho-sigla">{form.programaSigla}</span>
+          <div className="espelho-cabecalho-nome">
+            <strong>{form.programaNome || form.programaSigla}</strong>
+            <span>Espelho do programa</span>
+          </div>
+          <div className="espelho-cabecalho-chips">
+            {form.data && (
+              <span className="espelho-cabecalho-chip">
+                <CalendarDays size={14} />
+                {diaSemanaExtenso(form.data).charAt(0) + diaSemanaExtenso(form.data).slice(1).toLowerCase()}, {formatDateBR(form.data)}
+              </span>
+            )}
+            {form.horarioPrograma && (
+              <span className="espelho-cabecalho-chip"><Clock3 size={14} />{form.horarioPrograma}</span>
+            )}
+          </div>
+        </div>
+        );
+      })() : (
+        form.data && <p className="field-hint espelho-dia-semana">{diaSemanaExtenso(form.data)}</p>
+      )}
 
       {canEdit && (
         <div className="espelho-adders">
@@ -878,7 +907,18 @@ export function EspelhoTab({ items, onCreate, onUpdate, onDelete, canEdit = true
       />
 
       <div className="print-only espelho-print">
-        <div className="report-print-brand">Sintonia</div>
+        <div className="espelho-print-topo">
+          <span className="report-print-brand">Sintonia</span>
+          {form.programaSigla && (() => {
+            const corProg = corSolidaDoPrograma(form.programaSigla, corDoEspelho(programasItems, form));
+            return (
+              <span className="espelho-print-programa">
+                <span className="espelho-print-sigla" style={{ "--prog": corProg, "--prog-texto": textoSobreCor(corProg) }}>{form.programaSigla}</span>
+                {form.programaNome && form.programaNome !== form.programaSigla && <span className="espelho-print-prog-nome">{form.programaNome}</span>}
+              </span>
+            );
+          })()}
+        </div>
         <table className="espelho-print-table">
           <colgroup>
             <col style={{ width: "140px" }} />

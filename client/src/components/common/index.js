@@ -22,3 +22,5 @@ export { DurationInput, IntegerInput, MoneyInput } from "./MaskedInputs.jsx";
 export { DateInput } from "./DateInput.jsx";
 export { Select } from "./Select.jsx";
 export { SortTh } from "./SortTh.jsx";
+export { SiglaBadge } from "./SiglaBadge.jsx";
+export { DatasPicker } from "./DatasPicker.jsx";

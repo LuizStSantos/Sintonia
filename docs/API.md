@@ -111,6 +111,21 @@ a contagem é a partir da CRIAÇÃO, não da veiculação). O servidor grava soz
 campo `criadoEm` (ISO) ao criar e o preserva nas edições; qualquer `criadoEm` enviado
 pelo cliente é ignorado. Espelhos antigos sem `criadoEm` ganham um, tirado da última gravação.
 
+Cada espelho devolvido por `GET /api/espelho` leva `programaCor`: a cor atual
+do programa (`"#RRGGBB"`, do campo `cor` do cadastro em `programas`) ou `""`
+(cor automática pela sigla). Ver `server/programaCor.js` e o
+[contrato com o Sintonia Teleprompter](./CONTRATO-TELEPROMPTER.md).
+
+**Campos novos (todos opcionais; registros antigos continuam válidos):**
+- `programas.cor` — `"#RRGGBB"` ou vazio.
+- `opec.modoVeiculacao` — `"semana"` (padrão, usa `diasSemana`/`inicio`/
+  `vencimento`) ou `"datas"` (usa `datas`: lista de `AAAA-MM-DD`; `inicio` e
+  `vencimento` = primeira e última data). Também `pi`, `campanha` e `peca`
+  quando a inserção foi criada "Por P.I." (Nova inserção). A regra de "vai ao ar no dia" é
+  `noArNoDia` em `client/src/lib/opec.js`.
+- `espelho.programaCor` — cor gravada junto com o espelho (fallback se o
+  programa for apagado).
+
 Toda leitura da coleção `entrevistados` primeiro roda `pruneEntrevistadosVencidos()`
 (inativa, sem apagar, entrevistas cuja data já passou) e registra cada
 inativação no Histórico atribuída a um usuário sintético `Sistema`

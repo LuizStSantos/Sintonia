@@ -1,7 +1,7 @@
 {
   "name": "controle-tv-server",
   "private": true,
-  "version": "1.26.0",
+  "version": "1.27.0",
   "author": "Luiz Stormorwski dos Santos <luiz.st.santos@gmail.com> (64 99291-5066)",
   "type": "module",
   "scripts": {

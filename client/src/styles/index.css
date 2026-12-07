@@ -297,7 +297,33 @@ body{ font-family:'IBM Plex Sans', system-ui, sans-serif; }
 @media (max-width: 900px){
   .espelho-form-grid{ grid-template-columns:1fr; }
 }
-.espelho-dia-semana{ margin-top:0; margin-bottom:18px; }
+.espelho-dia-semana{ margin-top:0; margin-bottom:18px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+/* Cabeçalho do programa no editor do espelho: faixa com a cor da sigla. */
+.espelho-cabecalho-prog{
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  margin:6px 0 18px; padding:12px 16px;
+  border:1px solid color-mix(in srgb, var(--prog) 30%, var(--border));
+  border-left:4px solid var(--prog);
+  border-radius:12px;
+  background:linear-gradient(90deg, color-mix(in srgb, var(--prog) 12%, var(--panel)) 0%, var(--panel) 60%);
+}
+.espelho-cabecalho-sigla{
+  font-family:'IBM Plex Mono', monospace; font-weight:700; letter-spacing:.05em;
+  font-size:15px; padding:6px 14px; border-radius:9px; white-space:nowrap;
+  background:var(--prog); color:var(--prog-texto);
+  box-shadow:0 2px 8px color-mix(in srgb, var(--prog) 35%, transparent);
+}
+.espelho-cabecalho-nome{ display:flex; flex-direction:column; line-height:1.2; min-width:0; }
+.espelho-cabecalho-nome strong{ font-family:'Space Grotesk', sans-serif; font-size:17px; font-weight:600; color:var(--text); }
+.espelho-cabecalho-nome span{ font-size:11.5px; color:var(--text-dimmer); text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
+.espelho-cabecalho-chips{ display:flex; gap:8px; flex-wrap:wrap; margin-left:auto; }
+.espelho-cabecalho-chip{
+  display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:20px;
+  font-size:12.5px; color:var(--text-dim); background:var(--panel-2); border:1px solid var(--border);
+}
+.espelho-cabecalho-chip svg{ color:var(--prog); }
+@media (max-width: 640px){ .espelho-cabecalho-chips{ margin-left:0; width:100%; } }
+.espelho-opcao-sigla{ font-size:11.5px; padding:1px 8px; margin-left:4px; vertical-align:1px; }
 
 .espelho-adders{
   display:grid;
@@ -1238,7 +1264,7 @@ tbody tr:hover{ background:var(--panel-2); }
 .drawer-body{ padding:18px 20px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px; }
 .field{ display:flex; flex-direction:column; gap:6px; }
 .field-label{ font-size:12.5px; color:var(--text-dim); }
-.field input, .field select, .field textarea{
+.field input, .field select, .field textarea, .pi-modal input, .pi-modal select{
   background:var(--panel-2);
   border:1px solid var(--border);
   border-radius:7px;
@@ -1249,8 +1275,8 @@ tbody tr:hover{ background:var(--panel-2); }
   transition:border-color .12s ease, box-shadow .12s ease;
 }
 .field textarea{ resize:vertical; min-height:70px; line-height:1.4; }
-.field input:hover, .field select:hover, .field textarea:hover{ border-color:var(--text-dimmer); }
-.field input:focus, .field select:focus, .field textarea:focus{
+.field input:hover, .field select:hover, .field textarea:hover, .pi-modal input:hover, .pi-modal select:hover{ border-color:var(--text-dimmer); }
+.field input:focus, .field select:focus, .field textarea:focus, .pi-modal input:focus, .pi-modal select:focus{
   outline:none;
   border-color:var(--blue);
   box-shadow:0 0 0 3px rgba(76,139,232,0.15);
@@ -2818,6 +2844,14 @@ thead th.th-sortable.ativa .th-sort-seta{ opacity:1; color:var(--red); }
 .badge-purple{ background:#2A1F3F; color:#B79BF0; border-color:#443465; }
 .badge-teal{ background:#0F2F31; color:#4FD1C5; border-color:#1C5256; }
 .badge-gray{ background:#22262E; color:#9096A1; border-color:#2E333D; }
+/* Selo com a cor escolhida para o programa (aba Programas). Mesma conta no
+   Sintonia Teleprompter: fundo 16% da cor sobre o painel, borda 40%, texto
+   85% da cor misturada ao texto do tema. */
+.badge-cor{
+  background:color-mix(in srgb, var(--selo) 16%, var(--panel));
+  color:color-mix(in srgb, var(--selo) 85%, var(--text));
+  border-color:color-mix(in srgb, var(--selo) 40%, var(--panel));
+}
 :root[data-theme="claro"] .badge-green{ background:#DDF3E5; color:#1E7A45; border-color:#9ED3B2; }
 :root[data-theme="claro"] .badge-amber{ background:#FBEFD3; color:#8A5A06; border-color:#E3C27E; }
 :root[data-theme="claro"] .badge-red{ background:#FBE0DD; color:#B3261E; border-color:#EBA9A3; }
@@ -3320,3 +3354,124 @@ button, input, select, textarea{ font-family:inherit; }
 .espelho-troca-menu button{ text-align:left; padding:7px 10px; border-radius:6px; background:none; border:0; color:inherit; cursor:pointer; font:inherit; }
 .espelho-troca-menu button:hover{ background:rgba(127,127,127,.18); }
 .espelho-troca-titulo{ padding:4px 10px; font-size:11px; opacity:.6; text-transform:uppercase; letter-spacing:.04em; }
+
+/* ---------- Cor do programa (aba Programas) ---------- */
+.cor-picker{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.cor-chip{
+  width:30px; height:30px; border-radius:50%; border:2px solid var(--border);
+  cursor:pointer; padding:0; position:relative; background:var(--chip);
+}
+.cor-chip:hover{ transform:scale(1.08); }
+.cor-chip.ativa{ border-color:var(--text); box-shadow:0 0 0 2px var(--panel), 0 0 0 4px var(--chip); }
+.cor-chip-auto{
+  width:auto; height:30px; border-radius:16px; padding:0 12px; font-size:12.5px;
+  background:var(--panel-2); color:var(--text-dim);
+}
+.cor-chip-auto.ativa{ color:var(--text); box-shadow:none; }
+.cor-custom{ display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--text-dim); cursor:pointer; }
+.cor-custom input[type=color]{ width:34px; height:30px; padding:0; border:2px solid var(--border); border-radius:8px; background:none; cursor:pointer; }
+.cor-previa{ display:flex; align-items:center; gap:10px; margin-top:10px; font-size:12.5px; color:var(--text-dim); }
+.cor-previa .badge{ font-size:13px; }
+
+/* ---------- OPEC: datas específicas e lançamento de P.I. ---------- */
+.modo-veiculacao{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.modo-veiculacao button{
+  text-align:left; padding:10px 12px; border-radius:10px; border:1px solid var(--border);
+  background:var(--panel-2); color:var(--text-dim); cursor:pointer; font:inherit; line-height:1.3;
+}
+.modo-veiculacao button strong{ display:block; color:var(--text); font-size:13.5px; margin-bottom:2px; }
+.modo-veiculacao button small{ font-size:12px; }
+.modo-veiculacao button.ativo{ border-color:var(--blue); background:color-mix(in srgb, var(--blue) 12%, var(--panel-2)); }
+
+.datas-picker{ border:1px solid var(--border); border-radius:12px; padding:10px; background:var(--panel-2); }
+.datas-picker-topo{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+.datas-picker-topo strong{ font-family:'Space Grotesk', sans-serif; font-size:14.5px; text-transform:capitalize; }
+.datas-picker-grade{ display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; }
+.datas-picker-sem{ text-align:center; font-size:11.5px; color:var(--text-dimmer); padding:2px 0; font-weight:600; }
+.datas-picker-sem.domingo, .datas-picker-dia.domingo{ color:var(--red); }
+.datas-picker-dia{
+  height:34px; border-radius:8px; border:1px solid transparent; background:var(--panel);
+  color:var(--text); cursor:pointer; font:inherit; font-size:13px; font-variant-numeric:tabular-nums;
+}
+.datas-picker-dia:hover{ border-color:var(--text-dimmer); }
+.datas-picker-dia.marcado{ background:var(--blue); color:#fff; font-weight:600; }
+.datas-picker-dia.hoje{ border-color:var(--amber); }
+.datas-picker-atalhos{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center; }
+.datas-picker-atalhos span{ font-size:12px; color:var(--text-dim); margin-right:2px; }
+.datas-picker-atalhos button{
+  font:inherit; font-size:12px; padding:4px 9px; border-radius:14px; border:1px solid var(--border);
+  background:var(--panel); color:var(--text-dim); cursor:pointer;
+}
+.datas-picker-atalhos button:hover{ color:var(--text); border-color:var(--text-dimmer); }
+.datas-picker-resumo{ margin-top:8px; font-size:12.5px; color:var(--text-dim); }
+.datas-picker-resumo b{ color:var(--text); }
+
+.pi-modal{ width:min(1280px, 96vw); max-height:92vh; display:flex; flex-direction:column; }
+.pi-corpo{ overflow:auto; padding:16px 20px; display:flex; flex-direction:column; gap:16px; }
+.pi-cabecalho{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:12px; }
+.pi-secao-titulo{ font-family:'Space Grotesk', sans-serif; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-dim); margin:0 0 8px; display:flex; align-items:center; gap:8px; }
+.pi-pecas{ display:flex; flex-direction:column; gap:6px; }
+.pi-peca{ display:grid; grid-template-columns:38px 1fr 110px 34px; gap:8px; align-items:center; }
+.pi-peca-letra{
+  width:34px; height:34px; border-radius:8px; display:grid; place-items:center; font-weight:700;
+  font-family:'IBM Plex Mono', monospace; color:#fff; background:var(--peca);
+}
+.pi-grade-wrap{ overflow-x:auto; border:1px solid var(--border); border-radius:12px; }
+.pi-grade{ border-collapse:collapse; width:100%; font-size:12.5px; }
+.pi-grade th, .pi-grade td{ border:1px solid var(--border); padding:0; text-align:center; min-width:30px; height:32px; }
+.pi-grade thead th{ background:var(--panel-2); font-weight:600; padding:3px 0; }
+.pi-grade thead th.domingo{ color:var(--red); }
+.pi-grade .pi-prog select{ width:100%; padding:5px 8px; font-size:12.5px; }
+.pi-grade .pi-prog{ text-align:left; padding:0 10px; min-width:190px; white-space:nowrap; position:sticky; left:0; background:var(--panel); z-index:1; }
+.pi-grade .pi-prog .badge{ margin-right:6px; }
+.pi-grade .pi-prog-remover{ float:right; margin-top:5px; }
+.pi-celula{ width:100%; height:100%; min-height:30px; border:0; background:transparent; color:var(--text); cursor:pointer; font:inherit; font-weight:700; font-family:'IBM Plex Mono', monospace; }
+.pi-celula:hover{ background:var(--panel-2); }
+.pi-celula.marcada{ background:var(--peca); color:#fff; }
+.pi-celula.domingo:not(.marcada){ background:color-mix(in srgb, var(--red) 6%, transparent); }
+.pi-grade .pi-total{ font-weight:700; font-variant-numeric:tabular-nums; min-width:44px; background:var(--panel-2); }
+.pi-grade tfoot td{ background:var(--panel-2); font-weight:600; }
+.pi-pincel{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:12.5px; color:var(--text-dim); }
+.pi-pincel button{ font:inherit; font-weight:700; font-family:'IBM Plex Mono', monospace; min-width:34px; height:30px; border-radius:8px; border:2px solid transparent; cursor:pointer; color:#fff; background:var(--peca); }
+.pi-pincel button.ativo{ border-color:var(--text); }
+.pi-pincel button.borracha{ background:var(--panel-2); color:var(--text-dim); font-family:inherit; font-weight:500; padding:0 10px; }
+.pi-resumo{ display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:var(--text-dim); }
+.pi-resumo b{ color:var(--text); }
+.pi-previa-lista{ margin:0; padding-left:18px; font-size:13px; color:var(--text-dim); }
+.pi-previa-lista li{ margin:2px 0; }
+.opec-pi-tag{ font-size:11px; padding:1px 7px; border-radius:10px; margin-left:6px; background:var(--panel-2); color:var(--text-dim); border:1px solid var(--border); font-family:'IBM Plex Mono', monospace; }
+@media (max-width: 760px){
+  .pi-cabecalho{ grid-template-columns:1fr; }
+  .modo-veiculacao{ grid-template-columns:1fr; }
+}
+
+/* Espelho impresso: sigla na cor do programa no topo da folha. A regra geral
+   de impressão tira cores e fundos (* { background:transparent }); aqui a cor
+   volta de propósito, e print-color-adjust faz o navegador imprimir o fundo. */
+.espelho-print-topo{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px; }
+.espelho-print-programa{ display:inline-flex; align-items:center; gap:8px; }
+@media print{
+  .espelho-print .espelho-print-sigla{
+    background:var(--prog) !important; color:var(--prog-texto) !important;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    font-family:'IBM Plex Mono', monospace !important; font-weight:700; letter-spacing:.05em;
+    font-size:12px !important; padding:3px 10px; border-radius:6px;
+  }
+  .espelho-print .espelho-print-prog-nome{ font-size:11.5px !important; font-weight:600; }
+}
+
+/* OPEC: "Nova inserção" — escolher entre P.I. e avulsa. */
+.opec-escolha{ width:560px; max-width:100%; }
+.opec-escolha-topo{ display:flex; align-items:center; justify-content:space-between; margin-bottom:2px; }
+.opec-escolha-topo h3{ margin:0; }
+.opec-escolha-opcoes{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.opec-escolha-opcoes button{
+  display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left;
+  padding:16px; border-radius:12px; border:1px solid var(--border); background:var(--panel-2);
+  color:var(--text-dim); cursor:pointer; font:inherit; transition:border-color .12s ease, transform .12s ease;
+}
+.opec-escolha-opcoes button svg{ color:var(--blue); margin-bottom:4px; }
+.opec-escolha-opcoes button strong{ color:var(--text); font-family:'Space Grotesk', sans-serif; font-size:15.5px; }
+.opec-escolha-opcoes button small{ font-size:12.5px; line-height:1.45; }
+.opec-escolha-opcoes button:hover, .opec-escolha-opcoes button:focus-visible{ border-color:var(--blue); transform:translateY(-1px); outline:none; }
+@media (max-width: 560px){ .opec-escolha-opcoes{ grid-template-columns:1fr; } }

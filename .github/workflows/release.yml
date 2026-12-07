@@ -1,0 +1,49 @@
+name: Release
+
+# Quando chega na main uma versão nova do cliente (client/package.json) com a
+# seção correspondente no CHANGELOG.md, cria a tag vX.Y.Z e a GitHub Release
+# com as notas dessa versão. Também pode ser disparado à mão.
+on:
+  push:
+    branches: [main]
+    paths: [client/package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validar:
+    uses: ./.github/workflows/validar.yml
+
+  release:
+    needs: validar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Versão
+        run: |
+          version=$(node -p "require('./client/package.json').version")
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+      - name: Notas do CHANGELOG
+        run: |
+          awk -v v="$VERSION" '
+            /^## \[/ { found = index($0, "## [" v "]") == 1; next }
+            found { print }
+          ' CHANGELOG.md > notas.md
+          if ! grep -q '[^[:space:]]' notas.md; then
+            echo "::warning::CHANGELOG.md não tem a seção $VERSION; nada a publicar"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+      - name: Publicar
+        if: env.SKIP != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG já publicada"; exit 0
+          fi
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Sintonia $VERSION" --notes-file notas.md

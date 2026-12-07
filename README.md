@@ -11,11 +11,26 @@ recebe um aviso e a página recarrega sozinha, pegando o código novo — sem
 precisar avisar ninguém, e sem perder o login).
 
 ```
-controle-tv-db/
+Sintonia/
   server/     -> API (Express) + WebSocket (tempo real) + banco (SQLite) + autenticação
   client/     -> Front-end (React + Vite)
-  docs/       -> documentação completa (ver abaixo)
+  docs/       -> documentação completa (ver abaixo); docs/images = telas do README
+  qa/         -> gerador das imagens do README (servidor descartável + Playwright)
+  .claude/    -> agentes, hook e scripts da IA (ver CLAUDE.md)
 ```
+
+![OPEC: inserções por dias da semana ou datas específicas da P.I.](docs/images/opec.png)
+
+## Telas
+
+| | |
+|---|---|
+| **Nova inserção por P.I.** — ao criar, escolha "Por P.I." ou "Avulsa"; na P.I. copie a grade do pedido de inserção: peças A, B, C nos dias exatos de cada programa, com os totais do papel.<br/><a href="docs/images/opec-lancar-pi.png"><img src="docs/images/opec-lancar-pi.png" alt="Lançar P.I." /></a> | **Datas específicas** — o VT vai só nos dias marcados no calendário (ou toda semana, como antes).<br/><a href="docs/images/opec-datas.png"><img src="docs/images/opec-datas.png" alt="Datas específicas na OPEC" /></a> |
+| **Espelho** — o roteiro do dia, com o tempo de break calculado pela OPEC daquele dia, Imprimir e Baixar TXT.<br/><a href="docs/images/espelho-editor.png"><img src="docs/images/espelho-editor.png" alt="Editor de espelho" /></a> | **Lista de espelhos** — cada programa com o selo colorido da sigla.<br/><a href="docs/images/espelho.png"><img src="docs/images/espelho.png" alt="Lista de espelhos" /></a> |
+| **Programas** — a cor da sigla, a mesma no Espelho, na OPEC e no Sintonia Teleprompter.<br/><a href="docs/images/programas-cor.png"><img src="docs/images/programas-cor.png" alt="Cor do programa" /></a> | **Início** — o painel do dia: no ar hoje, vencendo, tarefas e matérias.<br/><a href="docs/images/inicio.png"><img src="docs/images/inicio.png" alt="Início" /></a> |
+
+As imagens são do sistema de verdade, com dados fictícios. Para gerar de novo:
+`node qa/screenshots/gerar.mjs` (veja `CLAUDE.md`).
 
 ## Documentação completa
 
@@ -29,6 +44,11 @@ Este README é só a porta de entrada. Para o resto, veja a pasta `docs/`:
   `features/`...), com um guia de "onde eu mexo para..." por tipo de pedido.
 - **[docs/API.md](./docs/API.md)** — rotas da API, autenticação, modelo de
   dados no banco e eventos do WebSocket.
+- **[docs/CONTRATO-TELEPROMPTER.md](./docs/CONTRATO-TELEPROMPTER.md)** — o
+  que o [Sintonia Teleprompter](https://github.com/LuizStSantos/Sintonia-Teleprompter)
+  usa deste servidor e a regra para mudar sem quebrar.
+- **[CHANGELOG.md](./CHANGELOG.md)** — o que mudou em cada versão.
+- **[CLAUDE.md](./CLAUDE.md)** — guia para a IA: mapa do código, agentes e regras.
 - **[docs/DEPLOY.md](./docs/DEPLOY.md)** — instalar do zero num servidor,
   atualizar depois de uma mudança de código, backup/restauração pela linha
   de comando, e o que sobrevive (ou não) a uma atualização.
