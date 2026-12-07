@@ -6,6 +6,10 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+## [1.48.0] — 2026-12-07
+
+Cliente 1.48.0 · servidor 1.27.0
+
 ### Adicionado
 - Imagem Docker pronta no GitHub Packages (`ghcr.io/luizstsantos/sintonia`):
   publicada a cada versão (`latest`, `X.Y.Z`, `X.Y`) e a cada mudança na
