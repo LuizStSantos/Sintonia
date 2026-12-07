@@ -8,7 +8,7 @@ import { StatCard } from "../../components/common/StatCard.jsx";
 import { Toolbar } from "../../components/common/Toolbar.jsx";
 import { EmptyRow } from "../../components/common/EmptyRow.jsx";
 import { Drawer } from "../../components/common/Drawer.jsx";
-import { noArNoDia, modoDoItem, datasDoItem, diasSemanaDoItem, descreverVeiculacao, normalizarInsercao, MODO_DATAS, MODO_SEMANA } from "../../lib/opec.js";
+import { noArNoDia, modoDoItem, datasDoItem, descreverVeiculacao, normalizarInsercao, MODO_DATAS, MODO_SEMANA } from "../../lib/opec.js";
 import { corDaSigla } from "../../lib/programas.js";
 import { DatasPicker } from "../../components/common/DatasPicker.jsx";
 import { SiglaBadge } from "../../components/common/SiglaBadge.jsx";
@@ -43,7 +43,6 @@ const SORT_ACESSORES = {
 // coleção no banco/permissões, que se chama "opec".
 export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, clientesCadastroItems, programasItems }) {
   const [search, setSearch] = useState("");
-  const [weekdayFilter, setWeekdayFilter] = useState("");
   const [programaFilter, setProgramaFilter] = useState("");
   const [mostrarVencidos, setMostrarVencidos] = useState(false);
   // "Ver para o dia": simula a grade de um dia futuro (ex.: montar a OPEC de
@@ -107,14 +106,13 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
     return items
       .filter((i) => {
         const matchSearch = `${i.nomeVT || ""} ${i.programa} ${i.cliente}`.toLowerCase().includes(search.toLowerCase());
-        const matchWeekday = !weekdayFilter || diasSemanaDoItem(i).includes(weekdayFilter);
         const matchPrograma = !programaFilter || i.programa === programaFilter;
         const matchVencido = mostrarVencidos || !isExpired(i);
         if (diaRef) return matchSearch && matchPrograma && noArNoDia(i, diaRef);
-        return matchSearch && matchWeekday && matchPrograma && matchVencido;
+        return matchSearch && matchPrograma && matchVencido;
       })
       .sort((a, b) => (a.vencimento || "").localeCompare(b.vencimento || ""));
-  }, [items, search, weekdayFilter, programaFilter, mostrarVencidos, diaRef]);
+  }, [items, search, programaFilter, mostrarVencidos, diaRef]);
   const { rows, sort } = useSortable(filtered, SORT_ACESSORES, { key: "vencimento", dir: "asc" });
 
   const stats = useMemo(() => {
@@ -138,10 +136,6 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
         extraActions={<RelatorioBotao tipo="break" items={items} />}
         extraFilter={
           <>
-            <Select className="select-filter" value={weekdayFilter} onChange={(e) => setWeekdayFilter(e.target.value)}>
-              <option value="">Todos os dias</option>
-              {WEEKDAYS.map((d) => <option key={d.key} value={d.key}>{d.full}</option>)}
-            </Select>
             <Select className="select-filter" value={programaFilter} onChange={(e) => setProgramaFilter(e.target.value)}>
               <option value="">Todos os programas</option>
               {(programasItems || []).map((p) => (

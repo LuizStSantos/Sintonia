@@ -12,6 +12,11 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   `main` (tag `main`). Atualizar o servidor agora é `docker compose pull &&
   docker compose up -d`; `docker compose up -d --build` continua funcionando.
 
+### Removido
+- OPEC: filtro "Todos os dias" (dia da semana) da barra de busca. Para ver o
+  que vai ao ar num dia, use **Ver para o dia**, que também considera as
+  datas específicas da P.I.
+
 ## [1.47.0] — 2026-12-07
 
 Cliente 1.47.0 · servidor 1.27.0
