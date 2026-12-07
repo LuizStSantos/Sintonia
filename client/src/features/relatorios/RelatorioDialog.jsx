@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Tv2, Check, AlertTriangle, Clock3, FileBarChart, FileDown, X } from "lucide-react";
 import { formatBRL } from "../../lib/validators.js";
-import { formatDateBR, todayISO, addDaysISO, MONTHS, formatWeekdays, countOcorrenciasNoPeriodo, WEEKDAY_KEYS_BY_INDEX } from "../../lib/dates.js";
+import { noArNoDia, insercoesNoPeriodo, modoDoItem, descreverVeiculacao, MODO_DATAS } from "../../lib/opec.js";
+import { formatDateBR, todayISO, addDaysISO, MONTHS, countOcorrenciasNoPeriodo } from "../../lib/dates.js";
 import { clientDisplayName } from "../../lib/financeiro.js";
 import { CLIENTE_STATUS } from "../../lib/constants.js";
 import { Badge } from "../../components/common/Badge.jsx";
@@ -126,6 +127,8 @@ export function RelatorioDialog({ tipo, items: itensDaPagina, onClose }) {
       // depois do começo do período, não conta os dias antes disso (senão
       // um VT criado ontem apareceria como se já estivesse no ar há meses).
       // Itens antigos sem "início" cadastrado continuam sem esse limite.
+      // Datas específicas (P.I.) contam só as datas marcadas — ver lib/opec.js.
+      if (modoDoItem(b) === MODO_DATAS) return { ...b, ocorrencias: insercoesNoPeriodo(b, ini, fim) };
       let inicioEfetivo = ini;
       if (b.inicio && b.inicio > inicioEfetivo) inicioEfetivo = b.inicio;
       let fimEfetivo = fim;
@@ -155,12 +158,9 @@ export function RelatorioDialog({ tipo, items: itensDaPagina, onClose }) {
     const dias = [];
     let total = 0;
     for (let d = ini, guarda = 0; d <= fim && guarda < 1100; d = addDaysISO(d, 1), guarda++) {
-      const chave = WEEKDAY_KEYS_BY_INDEX[new Date(d + "T00:00:00").getDay()];
       let n = 0;
       for (const b of fonte) {
-        if (!(b.diasSemana || []).includes(chave)) continue;
-        if (b.inicio && b.inicio > d) continue;
-        if (!b.naoVence && b.vencimento && b.vencimento < d) continue;
+        if (!noArNoDia(b, d)) continue;
         n += Number(b.quantidade) || 1;
       }
       if (n > 0) { dias.push({ data: d, dia: DIAS_ABREV[new Date(d + "T00:00:00").getDay()], n }); total += n; }
@@ -265,7 +265,7 @@ export function RelatorioDialog({ tipo, items: itensDaPagina, onClose }) {
                   <th>VT</th>
                   <th>Programa</th>
                   <th>Cliente</th>
-                  <th>Dias da semana</th>
+                  <th>Quando vai ao ar</th>
                   <th className="mono-col">Qtd/break</th>
                   <th className="mono-col">Inserções</th>
                   <th>Início</th>
@@ -279,7 +279,7 @@ export function RelatorioDialog({ tipo, items: itensDaPagina, onClose }) {
                     <td className="title-cell">{b.nomeVT}</td>
                     <td>{b.programa}</td>
                     <td>{b.cliente}</td>
-                    <td>{formatWeekdays(b.diasSemana)}</td>
+                    <td>{descreverVeiculacao(b)}</td>
                     <td className="mono-col mono">{Number(b.quantidade) || 1}x</td>
                     <td className="mono-col mono">{b.ocorrencias}</td>
                     <td>{b.inicio ? formatDateBR(b.inicio) : "—"}</td>

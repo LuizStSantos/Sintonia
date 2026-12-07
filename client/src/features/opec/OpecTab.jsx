@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { RelatorioBotao } from "../relatorios/RelatorioBotao.jsx";
-import { Tv2, Trash2, Pencil, Clock3, Eye, CalendarX, Repeat } from "lucide-react";
+import { Tv2, Trash2, Pencil, Clock3, Eye, CalendarX, Repeat, FileSpreadsheet, CalendarDays } from "lucide-react";
 import { uid } from "../../lib/validators.js";
 import { formatDateBR, todayISO, isOverdue, WEEKDAYS, WEEKDAY_KEYS_BY_INDEX, diaSemanaExtenso, formatWeekdays } from "../../lib/dates.js";
 import { clientDisplayName } from "../../lib/financeiro.js";
@@ -8,7 +8,11 @@ import { StatCard } from "../../components/common/StatCard.jsx";
 import { Toolbar } from "../../components/common/Toolbar.jsx";
 import { EmptyRow } from "../../components/common/EmptyRow.jsx";
 import { Drawer } from "../../components/common/Drawer.jsx";
-import { noArNoDia } from "../../lib/opec.js";
+import { noArNoDia, modoDoItem, datasDoItem, diasSemanaDoItem, descreverVeiculacao, normalizarInsercao, MODO_DATAS, MODO_SEMANA } from "../../lib/opec.js";
+import { corDaSigla } from "../../lib/programas.js";
+import { DatasPicker } from "../../components/common/DatasPicker.jsx";
+import { SiglaBadge } from "../../components/common/SiglaBadge.jsx";
+import { LancarPIModal } from "./LancarPIModal.jsx";
 import { useAvisoNaoSalvo } from "../../components/common/useAvisoNaoSalvo.jsx";
 import { Field } from "../../components/common/Field.jsx";
 import { IntegerInput } from "../../components/common/MaskedInputs.jsx";
@@ -27,7 +31,8 @@ const SORT_ACESSORES = {
   nome: (i) => i.nomeVT,
   programa: (i) => i.programa,
   cliente: (i) => i.cliente,
-  dias: (i) => { const n = WEEKDAYS.findIndex((d) => (i.diasSemana || []).includes(d.key)); return n < 0 ? null : n; },
+  // Datas específicas vêm depois dos dias da semana (7 = depois de sábado).
+  dias: (i) => { if (modoDoItem(i) === MODO_DATAS) return 7; const n = WEEKDAYS.findIndex((d) => (i.diasSemana || []).includes(d.key)); return n < 0 ? null : n; },
   duracao: (i) => Number(i.duracao) || null,
   quantidade: (i) => Number(i.quantidade) || 1,
   vencimento: { get: (i) => (i.naoVence ? null : i.vencimento), cmp: comparaVencimento },
@@ -49,25 +54,28 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
   const [form, setForm] = useState({});
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [viewTarget, setViewTarget] = useState(null);
+  const [piAberto, setPiAberto] = useState(false);
 
   const { pedirFechar, aviso: avisoNaoSalvo } = useAvisoNaoSalvo({ aberto: drawerOpen, valores: form, fechar: () => setDrawerOpen(false) });
 
   const openNew = () => {
     setEditing(null);
-    setForm({ nomeVT: "", programa: "", cliente: "", diasSemana: [], duracao: "30", quantidade: 1, inicio: todayISO(), vencimento: "", naoVence: false });
+    setForm({ nomeVT: "", programa: "", cliente: "", modoVeiculacao: MODO_SEMANA, diasSemana: [], datas: [], duracao: "30", quantidade: 1, inicio: todayISO(), vencimento: "", naoVence: false });
     setDrawerOpen(true);
   };
   const openEdit = (item) => {
     setEditing(item.id);
-    setForm(item);
+    setForm({ ...item, modoVeiculacao: modoDoItem(item), datas: datasDoItem(item) });
     setDrawerOpen(true);
   };
   const save = async () => {
     if (!form.nomeVT?.trim() || !form.programa?.trim() || !form.cliente?.trim()) return;
+    if (modoDoItem(form) === MODO_DATAS && datasDoItem(form).length === 0) return;
+    const registro = normalizarInsercao(form);
     if (editing) {
-      await onUpdate({ ...form, id: editing });
+      await onUpdate({ ...registro, id: editing });
     } else {
-      await onCreate({ ...form, id: uid() });
+      await onCreate({ ...registro, id: uid() });
     }
     setDrawerOpen(false);
   };
@@ -78,7 +86,7 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
     if (!diaRef) return [];
     const chave = WEEKDAY_KEYS_BY_INDEX[new Date(diaRef + "T00:00:00").getDay()];
     return items
-      .filter((i) => !i.naoVence && i.vencimento && i.vencimento < diaRef && i.vencimento >= todayISO() && (i.diasSemana || []).includes(chave))
+      .filter((i) => modoDoItem(i) === MODO_SEMANA && !i.naoVence && i.vencimento && i.vencimento < diaRef && i.vencimento >= todayISO() && (i.diasSemana || []).includes(chave))
       .filter((i) => !programaFilter || i.programa === programaFilter)
       .sort((a, b) => a.vencimento.localeCompare(b.vencimento));
   }, [items, diaRef, programaFilter]);
@@ -97,7 +105,7 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
     return items
       .filter((i) => {
         const matchSearch = `${i.nomeVT || ""} ${i.programa} ${i.cliente}`.toLowerCase().includes(search.toLowerCase());
-        const matchWeekday = !weekdayFilter || (i.diasSemana || []).includes(weekdayFilter);
+        const matchWeekday = !weekdayFilter || diasSemanaDoItem(i).includes(weekdayFilter);
         const matchPrograma = !programaFilter || i.programa === programaFilter;
         const matchVencido = mostrarVencidos || !isExpired(i);
         if (diaRef) return matchSearch && matchPrograma && noArNoDia(i, diaRef);
@@ -125,7 +133,16 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
       <Toolbar
         search={search} setSearch={setSearch}
         placeholder="Buscar por nome do VT, programa ou cliente..."
-        extraActions={<RelatorioBotao tipo="break" items={items} />}
+        extraActions={
+          <>
+            {canEdit && (
+              <button type="button" className="btn-ghost" onClick={() => setPiAberto(true)} title="Copiar a grade de uma P.I. (pedido de inserção): cada peça nas datas exatas">
+                <FileSpreadsheet size={16} /> Lançar P.I.
+              </button>
+            )}
+            <RelatorioBotao tipo="break" items={items} />
+          </>
+        }
         extraFilter={
           <>
             <Select className="select-filter" value={weekdayFilter} onChange={(e) => setWeekdayFilter(e.target.value)}>
@@ -179,7 +196,7 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
               <SortTh sort={sort} k="nome">Nome do VT</SortTh>
               <SortTh sort={sort} k="programa">Programa</SortTh>
               <SortTh sort={sort} k="cliente">Cliente</SortTh>
-              <SortTh sort={sort} k="dias">Dias da semana</SortTh>
+              <SortTh sort={sort} k="dias">Quando vai ao ar</SortTh>
               <SortTh sort={sort} k="duracao" className="mono-col">Duração</SortTh>
               <SortTh sort={sort} k="quantidade" className="mono-col">Qtd/break</SortTh>
               <SortTh sort={sort} k="vencimento">Vencimento</SortTh>
@@ -193,10 +210,14 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
                 <td className="title-cell">
                   {i.nomeVT || "—"}
                   {Number(i.quantidade) > 1 && <span className="fixa-badge" title="Repete várias vezes dentro do mesmo break"><Repeat size={11} /> {i.quantidade}x</span>}
+                  {i.pi && <span className="opec-pi-tag" title={`P.I. ${i.pi}${i.campanha ? ` — ${i.campanha}` : ""}`}>P.I. {i.pi}{i.peca ? ` · ${i.peca}` : ""}</span>}
                 </td>
-                <td>{i.programa}</td>
+                <td><SiglaBadge sigla={i.programa} cor={corDaSigla(programasItems, i.programa)} /></td>
                 <td>{i.cliente}</td>
-                <td>{formatWeekdays(i.diasSemana)}</td>
+                <td>
+                  {modoDoItem(i) === MODO_DATAS && <CalendarDays size={13} style={{ verticalAlign: "-2px", marginRight: 4, color: "var(--blue)" }} aria-label="Datas específicas" />}
+                  {descreverVeiculacao(i)}
+                </td>
                 <td className="mono-col mono">{i.duracao}s</td>
                 <td className="mono-col mono">{Number(i.quantidade) || 1}x</td>
                 <td className={!i.naoVence && isOverdue(i.vencimento) ? "overdue" : ""}>
@@ -244,13 +265,33 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
         <Field label="Cliente">
           <input value={form.cliente || ""} onChange={(e) => setForm({ ...form, cliente: e.target.value })} placeholder="Nome do anunciante" />
         </Field>
-        <Field label="Dias da semana">
-          <WeekdayPicker value={form.diasSemana || []} onChange={(v) => setForm({ ...form, diasSemana: v })} />
-        </Field>
-        <Field label="Início da veiculação">
-          <DateInput value={form.inicio || ""} onChange={(e) => setForm({ ...form, inicio: e.target.value })} />
-        </Field>
-        <p className="field-hint">Usado nos relatórios — pra não contar dias antes de o VT começar a rodar.</p>
+        <div className="field">
+          <span className="field-label">Quando vai ao ar</span>
+          <div className="modo-veiculacao" role="radiogroup" aria-label="Quando vai ao ar">
+            <button type="button" role="radio" aria-checked={modoDoItem(form) === MODO_SEMANA} className={modoDoItem(form) === MODO_SEMANA ? "ativo" : ""} onClick={() => setForm({ ...form, modoVeiculacao: MODO_SEMANA })}>
+              <strong>Dias da semana</strong><small>Toda semana nos dias marcados, até o vencimento.</small>
+            </button>
+            <button type="button" role="radio" aria-checked={modoDoItem(form) === MODO_DATAS} className={modoDoItem(form) === MODO_DATAS ? "ativo" : ""} onClick={() => setForm({ ...form, modoVeiculacao: MODO_DATAS })}>
+              <strong>Datas específicas</strong><small>Só nos dias escolhidos no calendário (como na P.I.).</small>
+            </button>
+          </div>
+        </div>
+        {modoDoItem(form) === MODO_DATAS ? (
+          <>
+            <DatasPicker value={form.datas || []} onChange={(v) => setForm({ ...form, datas: v })} />
+            {(form.datas || []).length === 0 && <p className="field-hint">Marque pelo menos uma data. O início e o vencimento passam a ser a primeira e a última data marcada.</p>}
+          </>
+        ) : (
+          <>
+            <Field label="Dias da semana">
+              <WeekdayPicker value={form.diasSemana || []} onChange={(v) => setForm({ ...form, diasSemana: v })} />
+            </Field>
+            <Field label="Início da veiculação">
+              <DateInput value={form.inicio || ""} onChange={(e) => setForm({ ...form, inicio: e.target.value })} />
+            </Field>
+            <p className="field-hint">Usado nos relatórios — pra não contar dias antes de o VT começar a rodar.</p>
+          </>
+        )}
         <Field label="Duração (segundos)">
           <IntegerInput className="mono" max={5} value={form.duracao || ""} onChange={(v) => setForm({ ...form, duracao: v })} placeholder="30" />
         </Field>
@@ -258,26 +299,37 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
           <IntegerInput className="mono" max={3} value={form.quantidade ?? 1} onChange={(v) => setForm({ ...form, quantidade: v })} placeholder="1" />
         </Field>
         <p className="field-hint">Ex: se o VT da farmácia precisa ir 3 vezes dentro do mesmo break, coloque 3 — sem precisar cadastrar 3 lançamentos separados.</p>
-        <Field label="Vencimento">
-          <DateInput
-           
-            value={form.vencimento || ""}
-            disabled={!!form.naoVence}
-            onChange={(e) => setForm({ ...form, vencimento: e.target.value })}
-          />
-        </Field>
-        <ToggleField
-          checked={!!form.naoVence}
-          onChange={(e) => setForm({ ...form, naoVence: e.target.checked, vencimento: e.target.checked ? "" : form.vencimento })}
-          title="Este VT não vence"
-          desc="Sem data de expiração — não será apagado automaticamente"
-        />
+        {modoDoItem(form) === MODO_SEMANA && (
+          <>
+            <Field label="Vencimento">
+              <DateInput
+                value={form.vencimento || ""}
+                disabled={!!form.naoVence}
+                onChange={(e) => setForm({ ...form, vencimento: e.target.value })}
+              />
+            </Field>
+            <ToggleField
+              checked={!!form.naoVence}
+              onChange={(e) => setForm({ ...form, naoVence: e.target.checked, vencimento: e.target.checked ? "" : form.vencimento })}
+              title="Este VT não vence"
+              desc="Sem data de expiração — não será apagado automaticamente"
+            />
+          </>
+        )}
         <div className="drawer-actions">
           <button className="btn-ghost" onClick={pedirFechar}>Cancelar</button>
-          <button className="btn-primary" onClick={save}>Salvar inserção</button>
+          <button className="btn-primary" onClick={save} disabled={modoDoItem(form) === MODO_DATAS && (form.datas || []).length === 0}>Salvar inserção</button>
         </div>
       </Drawer>
       {avisoNaoSalvo}
+
+      <LancarPIModal
+        open={piAberto}
+        onClose={() => setPiAberto(false)}
+        programasItems={programasItems}
+        clientesCadastroItems={clientesCadastroItems}
+        onSalvar={async (lista) => { for (const ins of lista) await onCreate(ins); }}
+      />
 
       <ConfirmDialog
         open={!!deleteTarget}
@@ -293,7 +345,8 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
         fields={viewTarget ? [
           { label: "Programa", value: viewTarget.programa },
           { label: "Cliente", value: viewTarget.cliente },
-          { label: "Dias da semana", value: formatWeekdays(viewTarget.diasSemana) },
+          { label: modoDoItem(viewTarget) === MODO_DATAS ? "Datas específicas" : "Dias da semana", value: modoDoItem(viewTarget) === MODO_DATAS ? datasDoItem(viewTarget).map(formatDateBR).join(", ") : formatWeekdays(viewTarget.diasSemana) },
+          ...(viewTarget.pi ? [{ label: "P.I.", value: `${viewTarget.pi}${viewTarget.peca ? ` — peça ${viewTarget.peca}` : ""}${viewTarget.campanha ? ` (${viewTarget.campanha})` : ""}` }] : []),
           { label: "Início da veiculação", value: viewTarget.inicio ? formatDateBR(viewTarget.inicio) : "—" },
           { label: "Duração", value: viewTarget.duracao ? `${viewTarget.duracao}s` : "" },
           { label: "Quantas vezes por break", value: `${Number(viewTarget.quantidade) || 1}x` },

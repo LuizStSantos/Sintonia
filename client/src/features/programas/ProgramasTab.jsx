@@ -2,7 +2,9 @@ import { useMemo, useState } from "react";
 import { Trash2, Pencil, AlertTriangle, Clock3, Eye, Clapperboard } from "lucide-react";
 import { uid } from "../../lib/validators.js";
 import { WEEKDAYS, formatWeekdays } from "../../lib/dates.js";
-import { getHorarios, formatHorarios } from "../../lib/programas.js";
+import { getHorarios, formatHorarios, corValida } from "../../lib/programas.js";
+import { SiglaBadge } from "../../components/common/SiglaBadge.jsx";
+import { CorProgramaPicker } from "../../components/pickers/CorProgramaPicker.jsx";
 import { StatCard } from "../../components/common/StatCard.jsx";
 import { Toolbar } from "../../components/common/Toolbar.jsx";
 import { EmptyRow } from "../../components/common/EmptyRow.jsx";
@@ -37,7 +39,7 @@ export function ProgramasTab({ items, onCreate, onUpdate, onDelete, canEdit = tr
 
   const openNew = () => {
     setEditing(null);
-    setForm({ nome: "", sigla: "", descricao: "", diasSemana: [], horarios: [] });
+    setForm({ nome: "", sigla: "", cor: "", descricao: "", diasSemana: [], horarios: [] });
     setDrawerOpen(true);
   };
   const openEdit = (item) => {
@@ -69,10 +71,11 @@ export function ProgramasTab({ items, onCreate, onUpdate, onDelete, canEdit = tr
   const save = async () => {
     if (!form.nome?.trim()) return;
     if (duplicate) return;
+    const registro = { ...form, cor: corValida(form.cor) };
     if (editing) {
-      await onUpdate({ ...form, id: editing });
+      await onUpdate({ ...registro, id: editing });
     } else {
-      await onCreate({ ...form, id: uid() });
+      await onCreate({ ...registro, id: uid() });
     }
     setDrawerOpen(false);
   };
@@ -123,7 +126,7 @@ export function ProgramasTab({ items, onCreate, onUpdate, onDelete, canEdit = tr
             {rows.map((i) => (
               <tr key={i.id}>
                 <td className="title-cell">{i.nome}</td>
-                <td className="mono">{i.sigla || "—"}</td>
+                <td>{i.sigla ? <SiglaBadge sigla={i.sigla} cor={i.cor} /> : "—"}</td>
                 <td>{formatWeekdays(i.diasSemana)}</td>
                 <td className="mono-col mono">{formatHorarios(i)}</td>
                 <td className="actions-col">
@@ -148,6 +151,11 @@ export function ProgramasTab({ items, onCreate, onUpdate, onDelete, canEdit = tr
         <Field label="Sigla / Nomenclatura">
           <input className="mono" value={form.sigla || ""} onChange={(e) => setForm({ ...form, sigla: e.target.value.toUpperCase() })} placeholder="Ex: SUCA" />
         </Field>
+        <div className="field">
+          <span className="field-label">Cor da sigla</span>
+          <CorProgramaPicker value={form.cor} sigla={form.sigla} onChange={(v) => setForm({ ...form, cor: v })} />
+        </div>
+        <p className="field-hint">É a cor do selo da sigla no Espelho, na OPEC e no Sintonia Teleprompter.</p>
         {duplicate && (
           <p className="duplicate-warning">
             <AlertTriangle size={15} />
@@ -191,7 +199,7 @@ export function ProgramasTab({ items, onCreate, onUpdate, onDelete, canEdit = tr
         title={viewTarget?.nome}
         onClose={() => setViewTarget(null)}
         fields={viewTarget ? [
-          { label: "Sigla", value: viewTarget.sigla },
+          { label: "Sigla", value: viewTarget.sigla ? <SiglaBadge sigla={viewTarget.sigla} cor={viewTarget.cor} /> : "" },
           { label: "Descrição", value: viewTarget.descricao },
           { label: "Dias da semana", value: formatWeekdays(viewTarget.diasSemana) },
           { label: "Horário(s)", value: formatHorarios(viewTarget) },
