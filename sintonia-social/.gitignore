@@ -1,7 +1,0 @@
-/target
-*.db
-*.db-shm
-*.db-wal
-.env
-/soak-saida/
-/web/node_modules/
