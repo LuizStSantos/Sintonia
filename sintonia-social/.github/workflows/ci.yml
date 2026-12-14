@@ -4,8 +4,10 @@
 # - painel:    testes e verificações do painel em Node.js 24;
 # - testes:    build + todos os testes (unidade, integração com as plataformas
 #              simuladas e soak curto sem MediaMTX) em Linux, Windows e macOS;
-# - binarios:  build de release para Linux (x64/arm64), Windows (x64) e
-#              macOS (Apple Silicon/Intel), publicados como artefatos;
+# - pacotes:   app com janela + servidor, prontos para abrir:
+#              Linux (x64/arm64) .tar.gz com .desktop e instalar.sh,
+#              Windows (x64) .zip com "Sintonia Social.exe" e
+#              macOS universal (Apple Silicon + Intel) "Sintonia Social.app";
 # - soak:      soak de 3 min com MediaMTX + ffmpeg de verdade (Linux).
 #
 # Este arquivo vale quando o sintonia-social é a raiz do repositório. Dentro
@@ -28,6 +30,8 @@ env:
   RUST_TOOLCHAIN: "1.97.0"
   NODE_VERSION: "24"
   MEDIAMTX_VERSION: "1.21.4"
+  # Para compilar a janela (egui/winit) no Linux.
+  LIBS_LINUX: libxkbcommon-dev libwayland-dev libgl1-mesa-dev libx11-dev
 
 jobs:
   qualidade:
@@ -40,6 +44,8 @@ jobs:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
+      - name: Bibliotecas da janela (egui)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ${{ env.LIBS_LINUX }}
       - name: Formatação
         run: cargo fmt --all --check
       - name: Lint
@@ -89,50 +95,124 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.nome }}
+      - name: Bibliotecas da janela (egui)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ${{ env.LIBS_LINUX }}
       - name: Build
         run: cargo build --all-targets --all-features --locked
       # --no-fail-fast: uma falha não esconde as dos outros binários de teste.
       - name: Testes (unidade + integração + soak curto)
         run: cargo test --all-features --locked --no-fail-fast
+      - name: Build e testes sem a janela (servidor puro)
+        run: cargo test --no-default-features --locked --no-fail-fast
       - name: Painel (Node.js 24)
         working-directory: web
         run: npm test
 
-  binarios:
-    name: Binário (${{ matrix.alvo }})
+  pacotes-linux:
+    name: Pacote Linux (${{ matrix.arq }})
     needs: [qualidade, testes]
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-24.04, alvo: x86_64-unknown-linux-gnu, exe: sintonia-social }
-          - { os: ubuntu-24.04-arm, alvo: aarch64-unknown-linux-gnu, exe: sintonia-social }
-          - { os: windows-latest, alvo: x86_64-pc-windows-msvc, exe: sintonia-social.exe }
-          - { os: macos-latest, alvo: aarch64-apple-darwin, exe: sintonia-social }
-          - { os: macos-latest, alvo: x86_64-apple-darwin, exe: sintonia-social }
+          - { os: ubuntu-24.04, arq: x86_64 }
+          - { os: ubuntu-24.04-arm, arq: aarch64 }
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
-          targets: ${{ matrix.alvo }}
       - uses: Swatinem/rust-cache@v2
         with:
-          key: release-${{ matrix.alvo }}
-      - name: Build de release
-        run: cargo build --release --locked --target ${{ matrix.alvo }}
+          key: release-linux-${{ matrix.arq }}
+      - name: Bibliotecas da janela (egui)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ${{ env.LIBS_LINUX }}
+      - name: Build de release (app + servidor)
+        run: cargo build --release --locked --bins
       - name: Funciona?
-        if: matrix.alvo != 'x86_64-apple-darwin'
-        shell: bash
-        run: ./target/${{ matrix.alvo }}/release/${{ matrix.exe }} --version
+        run: ./target/release/sintonia-social-servidor --version
+      - name: Monta o tar.gz
+        run: |
+          P=sintonia-social-linux-${{ matrix.arq }}
+          mkdir -p "$P"
+          cp target/release/sintonia-social target/release/sintonia-social-servidor "$P/"
+          cp packaging/linux/sintonia-social.desktop packaging/linux/instalar.sh "$P/"
+          cp assets/icones/icone-256.png .env.example README.md "$P/"
+          chmod +x "$P/instalar.sh"
+          tar -czf "$P.tar.gz" "$P"
       - uses: actions/upload-artifact@v7
         with:
-          name: sintonia-social-${{ matrix.alvo }}
-          path: |
-            target/${{ matrix.alvo }}/release/${{ matrix.exe }}
-            .env.example
-            README.md
+          name: sintonia-social-linux-${{ matrix.arq }}
+          path: sintonia-social-linux-${{ matrix.arq }}.tar.gz
+          if-no-files-found: error
+
+  pacote-windows:
+    name: Pacote Windows (x64)
+    needs: [qualidade, testes]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-windows
+      - name: Build de release (app + servidor; ícone e versão embutidos)
+        run: cargo build --release --locked --bins
+      - name: Funciona?
+        run: ./target/release/sintonia-social-servidor.exe --version
+      - name: Monta o zip
+        shell: pwsh
+        run: |
+          $P = "sintonia-social-windows-x64"
+          New-Item -ItemType Directory -Force $P | Out-Null
+          Copy-Item target/release/sintonia-social.exe "$P/Sintonia Social.exe"
+          Copy-Item target/release/sintonia-social-servidor.exe "$P/"
+          Copy-Item packaging/windows/LEIA-ME.txt, .env.example, README.md "$P/"
+          Compress-Archive -Path $P -DestinationPath "$P.zip" -Force
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sintonia-social-windows-x64
+          path: sintonia-social-windows-x64.zip
+          if-no-files-found: error
+
+  pacote-macos:
+    name: Pacote macOS (universal)
+    needs: [qualidade, testes]
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-macos
+      - name: Build de release (Apple Silicon e Intel)
+        run: |
+          cargo build --release --locked --bins --target aarch64-apple-darwin
+          cargo build --release --locked --bins --target x86_64-apple-darwin
+      - name: Binários universais
+        run: |
+          for b in sintonia-social sintonia-social-servidor; do
+            lipo -create -output "$b" \
+              "target/aarch64-apple-darwin/release/$b" \
+              "target/x86_64-apple-darwin/release/$b"
+          done
+          lipo -info sintonia-social
+          ./sintonia-social-servidor --version
+      - name: Monta o .app e o zip
+        run: |
+          ./packaging/macos/criar-app.sh ./sintonia-social ./sintonia-social-servidor
+          ditto -c -k --sequesterRsrc --keepParent "Sintonia Social.app" sintonia-social-macos-universal.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sintonia-social-macos-universal
+          path: sintonia-social-macos-universal.zip
           if-no-files-found: error
 
   soak:
@@ -154,7 +234,8 @@ jobs:
         run: ./soak/mediamtx.sh "$RUNNER_TEMP/mediamtx" "$MEDIAMTX_VERSION"
       - name: Soak (3 min)
         run: >
-          cargo run --release --locked --features soak -- soak
+          cargo run --release --locked --no-default-features --features soak
+          --bin sintonia-social-servidor -- soak
           --minutos 3 --concorrencia 4 --pollers 4 --ffmpeg
           --derrubar-rtmp-s 30 --saida soak-saida
       - name: Resumo

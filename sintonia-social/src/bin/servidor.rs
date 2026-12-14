@@ -7,7 +7,7 @@ use sintonia_social::{AppState, Config, db, servir};
 
 #[derive(Debug, Parser)]
 #[command(
-    name = "sintonia-social",
+    name = "sintonia-social-servidor",
     version,
     about = "Sintonia Social — controle de transmissões ao vivo"
 )]

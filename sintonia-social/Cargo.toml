@@ -7,9 +7,23 @@ description = "Sintonia Social — controle de transmissões ao vivo (YouTube, F
 license = "LicenseRef-Proprietary"
 publish = false
 default-run = "sintonia-social"
+build = "build.rs"
+
+# App com janela (dois cliques e abre). Precisa da feature `desktop`.
+[[bin]]
+name = "sintonia-social"
+path = "src/bin/app.rs"
+required-features = ["desktop"]
+
+# Sem janela: servidor, gerar-chaves, simulador e soak.
+[[bin]]
+name = "sintonia-social-servidor"
+path = "src/bin/servidor.rs"
 
 [features]
-default = []
+default = ["desktop"]
+# Interface nativa (egui) para Windows, macOS e Linux.
+desktop = ["dep:eframe", "dep:egui", "dep:directories"]
 # Teste soak de longa duração (usa o MediaMTX como alvo de ingestão).
 # Fica FORA do build de produção: `cargo run --release --features soak -- soak`.
 soak = ["dep:hdrhistogram", "dep:sysinfo"]
@@ -36,9 +50,25 @@ tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
 url = "2.5.9"
 uuid = { version = "1.29.3", features = ["v4", "serde"] }
 
+# Só no app com janela
+eframe = { version = "0.38", default-features = false, optional = true, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "links",
+    "glow",
+    "wayland",
+    "x11",
+] }
+egui = { version = "0.38", optional = true }
+directories = { version = "6", optional = true }
+
 # Só no soak
 hdrhistogram = { version = "7.6.0", default-features = false, optional = true }
 sysinfo = { version = "0.40.5", default-features = false, features = ["system"], optional = true }
+
+[build-dependencies]
+embed-resource = "3.0.12"
 
 [dev-dependencies]
 http-body-util = "0.1.5"

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sintonia Social
+Comment=Lives no YouTube, Facebook e Instagram e destinos para o encoder
+Exec=sintonia-social
+Icon=sintonia-social
+Terminal=false
+Categories=AudioVideo;Video;Network;
+StartupWMClass=sintonia-social

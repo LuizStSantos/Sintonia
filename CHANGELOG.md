@@ -12,6 +12,8 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   YouTube, no Facebook e no Instagram e entrega URL e Stream Key ao software
   estilo vMix. Tem CI próprio (`.github/workflows/sintonia-social.yml`), que só
   roda quando a pasta muda. Detalhes em `sintonia-social/README.md`.
+  Tem também um app com janela para Windows, macOS e Linux, com a marca padrão
+  do Sintonia e três modelos de tela em avaliação.
 
 ## [1.48.0] — 2026-12-07
 

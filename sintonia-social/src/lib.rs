@@ -10,6 +10,8 @@ pub mod agents;
 pub mod api;
 pub mod config;
 pub mod db;
+#[cfg(feature = "desktop")]
+pub mod desktop;
 pub mod error;
 pub mod models;
 pub mod platforms;

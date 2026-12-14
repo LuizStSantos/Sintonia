@@ -59,7 +59,8 @@ jobs:
       - name: Soak
         shell: bash
         run: >
-          cargo run --release --locked --features soak -- soak
+          cargo run --release --locked --no-default-features --features soak
+          --bin sintonia-social-servidor -- soak
           --minutos "$MINUTOS" --taxa-falha "$TAXA_FALHA"
           --concorrencia 6 --pollers 8 ${{ runner.os == 'Linux' && '--ffmpeg' || '' }}
           --saida soak-saida

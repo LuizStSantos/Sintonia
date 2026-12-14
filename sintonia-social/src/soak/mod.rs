@@ -596,8 +596,9 @@ pub async fn executar(args: SoakArgs) -> anyhow::Result<Relatorio> {
     tracing::info!(?duracao, "soak: iniciando ({})", run_id);
 
     // Plataformas simuladas → URLs de ingestão no MediaMTX.
+    // Falhas injetadas só depois de conectar as contas (o preparo não é o teste).
     let sim = Simulador::new(SimConfig {
-        taxa_falha: args.taxa_falha,
+        taxa_falha: 0.0,
         latencia_ms: (args.latencia_min_ms, args.latencia_max_ms),
         rtmp_base: args.mediamtx_rtmp.clone(),
         token_expira_em_s: 30,
@@ -666,6 +667,10 @@ pub async fn executar(args: SoakArgs) -> anyhow::Result<Relatorio> {
         fim: Instant::now() + duracao,
     };
     conectar_plataformas(&ag).await?;
+    sim.definir_falhas(
+        args.taxa_falha,
+        (args.latencia_min_ms, args.latencia_max_ms),
+    );
 
     sqlx::query(
         "INSERT INTO soak_runs (id, started_at, status, config_json) VALUES (?, ?, 'running', ?)",

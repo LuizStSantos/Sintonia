@@ -11,8 +11,21 @@ use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePoolOptions, S
 /// `sqlite::memory:` usa uma conexão só (cada conexão em memória seria um
 /// banco diferente) — é o que os testes usam.
 pub async fn conectar(url: &str) -> anyhow::Result<SqlitePool> {
-    let memoria = url.contains(":memory:");
-    let mut opcoes = SqliteConnectOptions::from_str(url)?
+    abrir(
+        SqliteConnectOptions::from_str(url)?,
+        url.contains(":memory:"),
+    )
+    .await
+}
+
+/// Igual a [`conectar`], mas com o caminho do arquivo (aceita espaços e
+/// acentos no caminho — ex.: `C:\Users\Maria Silva\...` no app desktop).
+pub async fn conectar_arquivo(caminho: &std::path::Path) -> anyhow::Result<SqlitePool> {
+    abrir(SqliteConnectOptions::new().filename(caminho), false).await
+}
+
+async fn abrir(opcoes: SqliteConnectOptions, memoria: bool) -> anyhow::Result<SqlitePool> {
+    let mut opcoes = opcoes
         .create_if_missing(true)
         .foreign_keys(true)
         .busy_timeout(Duration::from_secs(10));

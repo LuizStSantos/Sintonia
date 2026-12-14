@@ -2,18 +2,38 @@
 
 O Sintonia Social controla as transmissões ao vivo (Multi-Stream Control Plane
 + Encoder Target API) do ecossistema Sintonia. É feito em Rust, para uso
-próprio (single-tenant), e roda em **Windows, macOS e Linux** como um único
-executável que já traz o painel web e o banco SQLite.
+próprio (single-tenant), e roda em **Windows, macOS e Linux**. São dois
+executáveis:
+
+- **`Sintonia Social`** (`sintonia-social`): o app com janela. Dois cliques e
+  abre, sem instalar nada. Ele já sobe a API do encoder e os agentes; fechou a
+  janela, tudo para.
+- **`sintonia-social-servidor`**: sem janela, para rodar num servidor. Traz o
+  painel web, o simulador e o soak.
 
 O fluxo é este: você digita o título e a descrição, o login do YouTube e do
 Facebook fica salvo, você libera a transmissão no horário ou por API, e o
 software estilo vMix consulta sozinho a URL e a Stream Key em
 `GET /api/encoder/active-targets`.
 
+### App com janela: 3 modelos em avaliação
+
+O app usa a marca padrão do Sintonia, igual ao Teleprompter e ao Stream:
+"Sintonia" em Space Grotesk e "Social" embaixo. Fora a marca, a tela é a mais
+simples possível. Os três modelos abaixo são o mesmo app; a faixa "Prévia"
+no topo troca entre eles. Depois da escolha, os outros dois saem do código.
+
+| 1. Lista simples | 2. Passo a passo | 3. Estúdio |
+| --- | --- | --- |
+| ![Modelo 1](docs/images/modelos/modelo-1-lista-simples.png) | ![Modelo 2](docs/images/modelos/modelo-2-passo-3-no-ar.png) | ![Modelo 3](docs/images/modelos/modelo-3-estudio.png) |
+| Tudo numa tela: botão **Nova live**, o que está **no ar** e as **próximas**. | Três passos numerados: 1 conectar contas, 2 criar a live, 3 entrar no ar. | Uma live por vez, com o **NO AR** grande no topo, como um tally. |
+
+### Painel web (servidor)
+
 ![Lives (tema escuro)](docs/images/painel-lives-escuro.png)
 ![Contas (tema claro)](docs/images/painel-contas-claro.png)
 
-A identidade visual é a mesma do Sintonia, do Sintonia Stream e do Sintonia
+A identidade visual segue o Sintonia, o Sintonia Stream e o Sintonia
 Teleprompter. O levantamento está em [docs/IDENTIDADE-VISUAL.md](docs/IDENTIDADE-VISUAL.md).
 
 ## Plataformas
@@ -46,7 +66,9 @@ sintonia-social/
 ├── .env.example
 ├── migrations/001_init.sql      tokens, stream fixo, Instagram, lives, destinos, eventos, soak
 ├── src/
-│   ├── main.rs                  CLI: servir | gerar-chaves | simulador | soak
+│   ├── bin/app.rs               app com janela (Windows/macOS/Linux)
+│   ├── bin/servidor.rs          CLI: servir | gerar-chaves | simulador | soak
+│   ├── desktop/                 janela (egui): tema, configuração local, os 3 modelos
 │   ├── lib.rs  config.rs  db.rs  error.rs  models.rs  repo.rs  state.rs  util.rs
 │   ├── agents/                  AuthToken, StreamMetadata, SchedulerGoLive
 │   ├── api/                     rotas REST + painel embutido
@@ -56,41 +78,71 @@ sintonia-social/
 ├── web/                         painel (HTML/CSS/JS sem build) + testes Node.js 24
 ├── tests/                       integração (api.rs) e soak curto (soak_curto.rs)
 ├── soak/                        mediamtx.yml + scripts (SÓ para o soak)
+├── assets/                      ícones e fontes do Sintonia (Space Grotesk, IBM Plex)
+├── packaging/                   Windows (LEIA-ME), macOS (.app), Linux (.desktop, instalar.sh)
 ├── docs/                        API.md, IDENTIDADE-VISUAL.md, images/
 └── .github/workflows/           ci.yml, soak.yml
 ```
 
-## Rodar
+## Baixar e abrir (app com janela)
 
-É preciso ter o Rust (via [rustup](https://rustup.rs); a versão vem do `rust-toolchain.toml`).
-Nada mais precisa ser instalado: o SQLite e o TLS (rustls) vêm compilados junto.
+O CI gera os pacotes a cada push (aba **Actions** → execução → **Artifacts**):
+
+| Sistema | Pacote | Como abrir |
+| --- | --- | --- |
+| Windows (x64) | `sintonia-social-windows-x64.zip` | descompacte e dê dois cliques em **Sintonia Social.exe** (veja o `LEIA-ME.txt`) |
+| macOS (Apple Silicon e Intel) | `sintonia-social-macos-universal.zip` | descompacte e arraste **Sintonia Social.app** para Aplicativos. Na primeira vez: botão direito → Abrir |
+| Linux (x64 e arm64) | `sintonia-social-linux-<arq>.tar.gz` | descompacte e rode `./instalar.sh` (fica no menu de aplicativos). Precisa de `libxkbcommon-x11-0` e `libgl1` |
+
+No primeiro uso, o app cria sozinho a configuração e as chaves:
+
+| Sistema | Pasta |
+| --- | --- |
+| Windows | `%APPDATA%\Sintonia\Sintonia-Social\` |
+| macOS | `~/Library/Application Support/br.Sintonia.Sintonia-Social/` |
+| Linux | `~/.config/sintonia-social/` (configuração) e `~/.local/share/sintonia-social/` (banco e log) |
+
+Depois é só seguir a tela: **Ajustes** (credenciais do Google e da Meta),
+**Contas** (conectar), **Nova live** e **Entrar no ar**. Em **Dados para o
+encoder** estão o endereço e a chave para o software estilo vMix.
+
+## Rodar a partir do código
+
+É preciso ter o Rust (via [rustup](https://rustup.rs); a versão vem do
+`rust-toolchain.toml`). O SQLite e o TLS (rustls) vêm compilados junto. No
+Linux, a janela precisa de `libxkbcommon-dev libwayland-dev libgl1-mesa-dev`
+para compilar.
+
+```bash
+cargo run --release
+```
+
+Esse comando abre o app com janela. Para o servidor sem janela, copie o
+`.env.example` para `.env`:
 
 ```bash
 cp .env.example .env
 ```
 
 ```bash
-cargo run --release -- gerar-chaves
+cargo run --release --bin sintonia-social-servidor -- gerar-chaves
 ```
 
 Cole o `ADMIN_TOKEN` e a `ENCODER_API_KEY` gerados no `.env`, preencha as
 credenciais do Google e da Meta e suba o servidor:
 
 ```bash
-cargo run --release
+cargo run --release --bin sintonia-social-servidor
 ```
 
 Abra o painel em `http://127.0.0.1:8787`, entre com o `ADMIN_TOKEN` e conecte
-as contas na aba **Contas**.
-
-O executável fica em `target/release/sintonia-social` (`.exe` no Windows). O CI
-publica os binários de Linux (x64/arm64), Windows (x64) e macOS (Apple
-Silicon/Intel) como artefatos.
+as contas na aba **Contas**. Para compilar só o servidor, sem as bibliotecas
+da janela, use `--no-default-features`.
 
 ### Testar o painel sem contas reais
 
 ```bash
-cargo run -- simulador --porta 8790
+cargo run --bin sintonia-social-servidor -- simulador --porta 8790
 ```
 
 O comando imprime as variáveis que apontam o servidor para as plataformas
@@ -165,7 +217,7 @@ depende dele.
 No Windows (PowerShell), use `.\soak\mediamtx.ps1`. Depois rode o soak:
 
 ```bash
-cargo run --release --features soak -- soak --minutos 60 --ffmpeg
+cargo run --release --no-default-features --features soak --bin sintonia-social-servidor -- soak --minutos 60 --ffmpeg
 ```
 
 O soak sobe a API e os agentes num banco descartável (`soak-saida/soak.db`),

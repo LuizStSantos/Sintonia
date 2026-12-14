@@ -1,0 +1,22 @@
+SINTONIA SOCIAL - Windows
+
+1. Descompacte esta pasta e de dois cliques em "Sintonia Social.exe".
+   Nao precisa instalar nada.
+2. Se o Windows mostrar "O Windows protegeu o computador" (o programa ainda
+   nao e assinado), clique em "Mais informacoes" > "Executar assim mesmo".
+   Se o Firewall perguntar, permita em "Redes privadas" (o encoder consulta
+   a API do app pela rede).
+3. Aba Configuracoes: preencha as credenciais do Google (YouTube) e da Meta
+   (Facebook), salve, feche e abra o app de novo.
+4. Aba Contas: clique em Conectar no YouTube e no Facebook (abre o
+   navegador). O login fica salvo e o token e renovado sozinho.
+   Instagram: so com conta PROFISSIONAL (Criador de Conteudo ou Comercial)
+   com a Live liberada. A URL e a chave vem do Instagram Live Producer.
+5. Aba Lives: crie a live (titulo, descricao, horario). Libere na hora ou
+   deixe "Liberar sozinho no horario".
+6. Aba Encoder: endereco e chave (X-API-Key) para o software estilo vMix.
+
+Com a janela fechada a API para. Para rodar sem janela (servidor), use
+"sintonia-social-servidor.exe" pelo Prompt de Comando.
+
+Configuracao, banco e log ficam em %APPDATA%\Sintonia\Sintonia-Social.
