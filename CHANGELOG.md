@@ -6,6 +6,9 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado
+- Matérias: tipo **NV** no formulário.
+
 ## [1.48.0] — 2026-12-07
 
 Cliente 1.48.0 · servidor 1.27.0
