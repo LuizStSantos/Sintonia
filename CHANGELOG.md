@@ -6,6 +6,10 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+## [1.49.0] — 2026-12-14
+
+Cliente 1.49.0 · servidor 1.27.0
+
 ### Adicionado
 - Matérias: tipo **NV** no formulário.
 
