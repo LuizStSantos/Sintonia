@@ -6,6 +6,7 @@
 
 mod app;
 pub mod config_local;
+pub mod navegador;
 pub mod tema;
 
 use std::sync::{Arc, Mutex};

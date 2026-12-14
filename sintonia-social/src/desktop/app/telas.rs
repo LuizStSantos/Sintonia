@@ -5,6 +5,84 @@ use egui::{Color32, CornerRadius, Frame, Margin, RichText, Stroke};
 use super::*;
 
 impl SocialApp {
+    /// Faixa no topo, em qualquer passo: lembra o clique do Instagram, que o
+    /// app não pode dar. Quando uma live entra no ar esperando o Instagram, a
+    /// janela também pisca na barra de tarefas (ou no Dock).
+    pub(super) fn faixa_instagram(&mut self, ui: &mut egui::Ui) {
+        let p = self.p();
+        let (lives, _) = self.lives();
+        let agora = Utc::now();
+        let tem_ig = |l: &LiveView| l.targets.iter().any(|t| t.platform == Platform::Instagram);
+        let mut avisos: Vec<(LiveView, bool)> = Vec::new();
+        for l in lives {
+            if self.ig_feito.contains(&l.id) || !tem_ig(&l) {
+                continue;
+            }
+            let no_ar = matches!(l.status, LiveStatus::Live | LiveStatus::Starting)
+                && l.targets
+                    .iter()
+                    .any(|t| t.platform == Platform::Instagram && t.status == TargetStatus::Manual);
+            let em_breve = matches!(l.status, LiveStatus::Scheduled | LiveStatus::Ready)
+                && l.scheduled_at.is_some_and(|h| {
+                    let falta = h - agora;
+                    falta <= chrono::Duration::minutes(15) && falta > -chrono::Duration::minutes(5)
+                });
+            if no_ar || em_breve {
+                avisos.push((l, no_ar));
+            }
+        }
+        if avisos.is_empty() {
+            return;
+        }
+        for (l, no_ar) in &avisos {
+            if *no_ar && self.ig_alertado.insert(l.id.clone()) {
+                ui.ctx()
+                    .send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(
+                        egui::UserAttentionType::Critical,
+                    ));
+            }
+        }
+        let mut abrir = false;
+        egui::Panel::top("faixa-instagram")
+            .frame(
+                Frame::new()
+                    .fill(misturar(p.painel, p.ambar, 0.2))
+                    .stroke(Stroke::new(1.0, p.ambar))
+                    .inner_margin(Margin::symmetric(16, 8)),
+            )
+            .show(ui, |ui| {
+                for (l, no_ar) in &avisos {
+                    ui.horizontal(|ui| {
+                        bolinha(ui, p.ambar, 6.0);
+                        let texto = if *no_ar {
+                            format!(
+                                "Instagram: falta apertar \"Transmitir ao vivo\" em “{}”",
+                                l.title
+                            )
+                        } else {
+                            format!(
+                                "“{}” entra no ar {}: deixe o Instagram aberto, com a live criada lá",
+                                l.title,
+                                l.scheduled_at.map(quando_texto).unwrap_or_default()
+                            )
+                        };
+                        ui.label(RichText::new(texto).font(tema::forte(14.0)).color(p.texto));
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if *no_ar && ui.button("Já apertei").clicked() {
+                                self.ig_feito.insert(l.id.clone());
+                            }
+                            if ui.button("Abrir o Instagram").clicked() {
+                                abrir = true;
+                            }
+                        });
+                    });
+                }
+            });
+        if abrir {
+            self.abrir_instagram(ui.ctx());
+        }
+    }
+
     pub(super) fn tela_passos(&mut self, ui: &mut egui::Ui) {
         let p = self.p();
         let contas_ok = self.conectada(Platform::Youtube) || self.conectada(Platform::Facebook);
@@ -255,7 +333,7 @@ impl SocialApp {
                         self.botoes_live(ui, l);
                     });
                 });
-                if instagram_manual {
+                if instagram_manual && !self.ig_feito.contains(&l.id) {
                     ui.add_space(8.0);
                     Frame::new()
                         .fill(p.ambar.gamma_multiply(0.14))
@@ -269,14 +347,19 @@ impl SocialApp {
                                     .color(p.ambar),
                             );
                             ui.label(
-                                "Com o encoder transmitindo, abra o Instagram no navegador e aperte \
-                                 \"Transmitir ao vivo\". O Instagram não deixa nenhum programa de fora \
-                                 apertar esse botão: só o YouTube e o Facebook entram sozinhos.",
+                                "Com o encoder transmitindo, aperte \"Transmitir ao vivo\" no Instagram. \
+                                 O Instagram não deixa nenhum programa de fora apertar esse botão: só o \
+                                 YouTube e o Facebook entram sozinhos.",
                             );
-                            if ui.button("Abrir o Instagram").clicked() {
-                                ui.ctx()
-                                    .open_url(egui::OpenUrl::new_tab("https://www.instagram.com/"));
-                            }
+                            ui.horizontal(|ui| {
+                                if ui.button("Abrir o Instagram").clicked() {
+                                    let ctx = ui.ctx().clone();
+                                    self.abrir_instagram(&ctx);
+                                }
+                                if ui.button("Já apertei").clicked() {
+                                    self.ig_feito.insert(l.id.clone());
+                                }
+                            });
                         });
                 }
             });
@@ -393,4 +476,10 @@ impl SocialApp {
             });
         ui.add_space(8.0);
     }
+}
+
+/// Cor sólida entre `a` e `b` (`t` = 0 é `a`, 1 é `b`).
+fn misturar(a: Color32, b: Color32, t: f32) -> Color32 {
+    let m = |x: u8, y: u8| (x as f32 + (y as f32 - x as f32) * t).round() as u8;
+    Color32::from_rgb(m(a.r(), b.r()), m(a.g(), b.g()), m(a.b(), b.b()))
 }

@@ -40,8 +40,20 @@ numerados: **1 Conectar contas**, **2 Criar a live**, **3 Entrar no ar**.
   hora de entrar no ar o app **reaplica essa visibilidade** antes de ligar a
   transmissão. Assim a live não fica privada mesmo que o YouTube Studio a
   tenha deixado assim (ex.: "deixar privado ao terminar").
-- **Instagram:** fica um aviso "Falta 1 clique no Instagram". Veja por quê em
-  [Plataformas](#plataformas).
+- **Instagram:** o app não pode apertar "Transmitir ao vivo" (veja por quê em
+  [Plataformas](#plataformas)), mas deixa o clique rápido:
+  - **Janela própria do Instagram:** o botão "Abrir o Instagram" abre o
+    Chrome ou o Edge já instalado, numa janela só do Sintonia Social (perfil
+    separado em `navegador-instagram/`, na pasta de dados). Você entra uma vez
+    e o login fica salvo nessa janela. O app só abre a janela; nada é clicado
+    sozinho. Sem Chrome/Edge, abre no navegador padrão. Para escolher outro
+    navegador (Chromium/Brave), use `NAVEGADOR_INSTAGRAM` em Ajustes.
+  - **Colar URL e chave juntas:** cole as duas de uma vez (ou a URL completa
+    com a chave no fim) no primeiro campo; o app separa sozinho.
+  - **Aviso no topo**, em qualquer passo: 15 minutos antes de uma live com
+    Instagram e, quando ela entra no ar, "falta apertar Transmitir ao vivo".
+    A janela pisca na barra de tarefas (Dock no macOS). "Já apertei" tira o
+    aviso.
 
 ### Painel web (servidor)
 

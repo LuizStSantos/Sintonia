@@ -15,7 +15,9 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   Tem também um app com janela para Windows, macOS e Linux, com a marca padrão
   do Sintonia e telas em passo a passo. Inclui programa semanal (dias + hora,
   reaproveitando a live e trocando só título e descrição) e visibilidade do
-  YouTube reaplicada na hora de entrar no ar.
+  YouTube reaplicada na hora de entrar no ar. O Instagram abre numa janela
+  própria com login salvo, aceita colar a URL e a chave juntas e tem aviso no
+  topo (o clique de "Transmitir ao vivo" continua sendo do operador).
 
 ## [1.48.0] — 2026-12-07
 

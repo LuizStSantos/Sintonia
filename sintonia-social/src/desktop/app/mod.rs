@@ -6,6 +6,7 @@
 
 mod telas;
 
+use std::collections::HashSet;
 use std::future::Future;
 use std::net::SocketAddr;
 use std::sync::{Arc, Mutex, MutexGuard};
@@ -274,7 +275,7 @@ struct FormInstagram {
 }
 
 /// Campos editáveis do arquivo de configuração.
-const CAMPOS_CONFIG: [(&str, &str, bool); 7] = [
+const CAMPOS_CONFIG: [(&str, &str, bool); 8] = [
     ("GOOGLE_CLIENT_ID", "Google: Client ID", false),
     ("GOOGLE_CLIENT_SECRET", "Google: Client secret", true),
     ("META_APP_ID", "Meta: App ID", false),
@@ -282,6 +283,11 @@ const CAMPOS_CONFIG: [(&str, &str, bool); 7] = [
     ("FACEBOOK_PAGE_ID", "Facebook: ID da Página", false),
     ("BIND_ADDR", "Endereço da API (ex.: 127.0.0.1:8787)", false),
     ("PUBLIC_BASE_URL", "Endereço público (para o login)", false),
+    (
+        crate::desktop::navegador::VARIAVEL,
+        "Navegador do Instagram (opcional; vazio = acha o Chrome/Edge)",
+        false,
+    ),
 ];
 
 pub struct SocialApp {
@@ -300,6 +306,10 @@ pub struct SocialApp {
     /// Passo aberto (1, 2 ou 3).
     passo: u8,
     edicao: FormEdicao,
+    /// Lives em que o operador já apertou "Transmitir ao vivo" no Instagram.
+    ig_feito: HashSet<String>,
+    /// Lives que já piscaram a janela pedindo o clique do Instagram.
+    ig_alertado: HashSet<String>,
 }
 
 impl SocialApp {
@@ -347,6 +357,8 @@ impl SocialApp {
             mostrar_chave_encoder: false,
             passo: 1,
             edicao: FormEdicao::default(),
+            ig_feito: HashSet::new(),
+            ig_alertado: HashSet::new(),
         }
     }
 
@@ -386,6 +398,34 @@ impl SocialApp {
         self.contas()
             .iter()
             .any(|c| c.platform == p && c.conectado && !c.precisa_reconectar)
+    }
+
+    /// Abre o Instagram na janela própria do app (Chrome/Edge com perfil
+    /// separado e login salvo). Sem Chrome/Edge, abre no navegador padrão.
+    fn abrir_instagram(&self, ctx: &egui::Context) {
+        let perfil = self.pastas.perfil_instagram();
+        match crate::desktop::navegador::abrir(&perfil, crate::desktop::navegador::INSTAGRAM) {
+            Ok(true) => self.avisar(
+                "Instagram aberto na janela do Sintonia Social (o login fica salvo nela).",
+                true,
+            ),
+            Ok(false) => {
+                ctx.open_url(egui::OpenUrl::new_tab(crate::desktop::navegador::INSTAGRAM));
+                self.avisar(
+                    "Não achei o Chrome nem o Edge: abri no navegador padrão (o login não fica separado).",
+                    false,
+                );
+            }
+            Err(e) => {
+                ctx.open_url(egui::OpenUrl::new_tab(crate::desktop::navegador::INSTAGRAM));
+                self.avisar(
+                    format!(
+                        "Não deu para abrir a janela do Instagram ({e}); abri no navegador padrão."
+                    ),
+                    false,
+                );
+            }
+        }
     }
 
     fn avisar(&self, texto: impl Into<String>, ok: bool) {
@@ -701,6 +741,79 @@ fn etiqueta(ui: &mut egui::Ui, texto: &str, cor: Color32, cheia: bool) {
 }
 
 /// Botão cheio (ação principal).
+/// Tira a URL do servidor e a chave do que foi colado do Instagram. Aceita
+/// os dois juntos (em linhas separadas ou com espaço) ou a URL completa com a
+/// chave no fim (`rtmps://...:443/rtmp/<chave>`).
+fn separar_instagram(texto: &str) -> Option<(String, String)> {
+    let partes: Vec<&str> = texto
+        .split(|c: char| c.is_whitespace() || c == ',' || c == ';')
+        .map(|p| p.trim_matches(|c: char| c == '"' || c == '\''))
+        .filter(|p| !p.is_empty())
+        .collect();
+    let url = *partes.iter().find(|p| p.starts_with("rtmp"))?;
+    if let Some(chave) = partes.iter().find(|p| !p.starts_with("rtmp")) {
+        return Some((url.to_string(), chave.to_string()));
+    }
+    let i = url.find("/rtmp/")? + "/rtmp/".len();
+    let (base, chave) = url.split_at(i);
+    (!chave.is_empty()).then(|| (base.to_string(), chave.to_string()))
+}
+
+/// Campos "URL do servidor" e "Chave" do Instagram. Colar tudo junto em
+/// qualquer um dos dois já separa sozinho.
+/// `true` = o operador pediu para abrir o Instagram.
+fn campos_instagram(ui: &mut egui::Ui, p: Paleta, url: &mut String, chave: &mut String) -> bool {
+    explicacao(
+        ui,
+        p,
+        "No Instagram: Criar (+) > Vídeo ao vivo. Dê o título e avance: copie a URL e a \
+         chave (pode colar as duas juntas no primeiro campo). A chave muda a cada live.",
+    );
+    let abrir = ui.button("Abrir o Instagram para copiar").clicked();
+    // Só separa quando o texto entrou de uma vez (colado): quem digita a URL
+    // letra por letra não tem a chave "roubada" no meio.
+    let (antes_url, antes_chave) = (url.chars().count(), chave.chars().count());
+    ui.add(
+        egui::TextEdit::singleline(url)
+            .hint_text("URL do servidor (rtmps://...) ou URL e chave juntas")
+            .desired_width(f32::INFINITY),
+    );
+    ui.add(
+        egui::TextEdit::singleline(chave)
+            .hint_text("Chave de transmissão")
+            .password(true)
+            .desired_width(f32::INFINITY),
+    );
+    let colado = |texto: &str, antes: usize| texto.chars().count() > antes + 1;
+    let candidato = if colado(url, antes_url) {
+        Some(url.clone())
+    } else if colado(chave, antes_chave) {
+        Some(chave.clone())
+    } else {
+        None
+    };
+    if let Some((u, c)) = candidato.as_deref().and_then(separar_instagram) {
+        *url = u;
+        *chave = c;
+    }
+    if !url.trim().is_empty() && !chave.trim().is_empty() {
+        let fim: String = chave
+            .chars()
+            .rev()
+            .take(4)
+            .collect::<Vec<_>>()
+            .into_iter()
+            .rev()
+            .collect();
+        ui.label(
+            RichText::new(format!("Pronto: servidor e chave (…{fim}) preenchidos."))
+                .color(p.verde)
+                .size(12.5),
+        );
+    }
+    abrir
+}
+
 /// Público / Não listado / Privado no YouTube. O app reaplica essa escolha na
 /// hora de entrar no ar.
 fn seletor_privacidade(ui: &mut egui::Ui, p: Paleta, privacidade: &mut String) {
@@ -875,6 +988,7 @@ impl eframe::App for SocialApp {
             )
             .show(ui, |ui| self.rodape(ui));
 
+        self.faixa_instagram(ui);
         self.tela_passos(ui);
 
         self.dialogos(&ctx);
@@ -1066,6 +1180,7 @@ impl SocialApp {
         };
         let com_instagram = l.targets.iter().any(|t| t.platform == Platform::Instagram);
         let com_youtube = l.targets.iter().any(|t| t.platform == Platform::Youtube);
+        let mut abrir_ig = false;
         explicacao(
             ui,
             p,
@@ -1093,23 +1208,7 @@ impl SocialApp {
                 "Instagram (opcional: cole aqui para passar lá também)"
             };
             ui.label(RichText::new(rotulo).font(tema::forte(14.0)));
-            explicacao(
-                ui,
-                p,
-                "Copie do Instagram: instagram.com > Criar > Live > Software de transmissão. \
-                 A chave muda a cada live.",
-            );
-            ui.add(
-                egui::TextEdit::singleline(&mut e.ig_url)
-                    .hint_text("URL do servidor (rtmps://...)")
-                    .desired_width(f32::INFINITY),
-            );
-            ui.add(
-                egui::TextEdit::singleline(&mut e.ig_chave)
-                    .hint_text("Chave de transmissão")
-                    .password(true)
-                    .desired_width(f32::INFINITY),
-            );
+            abrir_ig |= campos_instagram(ui, p, &mut e.ig_url, &mut e.ig_chave);
         }
         if com_youtube {
             ui.add_space(6.0);
@@ -1124,6 +1223,9 @@ impl SocialApp {
                 salvou = true;
             }
         });
+        if abrir_ig {
+            self.abrir_instagram(ui.ctx());
+        }
         salvou
     }
 
@@ -1179,6 +1281,7 @@ impl SocialApp {
     /// Formulário de nova live. Devolve `true` quando criou.
     fn conteudo_nova_live(&mut self, ui: &mut egui::Ui) -> bool {
         let p = self.p();
+        let mut abrir_ig = false;
         let conectado = [
             self.conectada(Platform::Youtube),
             self.conectada(Platform::Facebook),
@@ -1281,23 +1384,7 @@ impl SocialApp {
         }
         if f.instagram {
             ui.indent("ig", |ui| {
-                explicacao(
-                    ui,
-                    p,
-                    "No Instagram (instagram.com > Criar > Live > Software de transmissão), \
-                     copie os dois campos abaixo:",
-                );
-                ui.add(
-                    egui::TextEdit::singleline(&mut f.ig_url)
-                        .hint_text("URL do servidor (começa com rtmps://)")
-                        .desired_width(f32::INFINITY),
-                );
-                ui.add(
-                    egui::TextEdit::singleline(&mut f.ig_chave)
-                        .hint_text("Chave de transmissão")
-                        .password(true)
-                        .desired_width(f32::INFINITY),
-                );
+                abrir_ig = campos_instagram(ui, p, &mut f.ig_url, &mut f.ig_chave);
             });
         }
         if f.youtube {
@@ -1319,6 +1406,9 @@ impl SocialApp {
                 criou = self.criar_live();
             }
         });
+        if abrir_ig {
+            self.abrir_instagram(ui.ctx());
+        }
         if !pode {
             ui.label(
                 RichText::new("Dê um nome e escolha pelo menos uma rede.")
@@ -1461,6 +1551,17 @@ impl SocialApp {
             "Só funciona com conta profissional (Criador de Conteúdo ou Comercial) com a Live \
              liberada. A cada live você copia a URL e a chave do próprio Instagram.",
         );
+        if ui
+            .button("Entrar no Instagram (janela do app)")
+            .on_hover_text(
+                "Abre o Chrome/Edge numa janela só do Sintonia Social. \
+                 Entre uma vez: o login fica salvo nela.",
+            )
+            .clicked()
+        {
+            let ctx = ui.ctx().clone();
+            self.abrir_instagram(&ctx);
+        }
         let f = &mut self.form_ig;
         ui.horizontal(|ui| {
             ui.label("@");
@@ -1709,6 +1810,21 @@ pub fn mostrar_erro_fatal(opcoes: eframe::NativeOptions, msg: String) -> anyhow:
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn separa_url_e_chave_do_instagram() {
+        let url = "rtmps://edgetee-upload-gru1-1.xx.fbcdn.net:443/rtmp/";
+        let chave = "17912345678901234?s_bl=1&s_psm=1&s_sw=0&s_vt=ig&a=AbCd";
+        let esperado = Some((url.to_string(), chave.to_string()));
+        assert_eq!(separar_instagram(&format!("{url}\n{chave}")), esperado);
+        assert_eq!(separar_instagram(&format!("  {url}  {chave} ")), esperado);
+        assert_eq!(separar_instagram(&format!("{url}{chave}")), esperado);
+        assert_eq!(separar_instagram(&format!("{chave}\n{url}")), esperado);
+        // Só a URL, ou só a chave: não há o que separar.
+        assert_eq!(separar_instagram(url), None);
+        assert_eq!(separar_instagram(chave), None);
+        assert_eq!(separar_instagram(""), None);
+    }
 
     #[test]
     fn horario_vazio_e_invalido() {

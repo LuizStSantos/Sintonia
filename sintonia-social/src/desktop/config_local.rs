@@ -58,6 +58,10 @@ impl Pastas {
     pub fn log(&self) -> PathBuf {
         self.dados.join(ARQUIVO_LOG)
     }
+    /// Perfil do navegador próprio do Instagram (login salvo).
+    pub fn perfil_instagram(&self) -> PathBuf {
+        self.dados.join("navegador-instagram")
+    }
 }
 
 /// Chave aleatória de 64 caracteres hexadecimais.

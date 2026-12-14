@@ -153,7 +153,12 @@ impl SchedulerGoLiveAgent {
                     // Garante a visibilidade escolhida antes de ir ao ar: uma
                     // transmissão pode ter ficado privada no YouTube Studio.
                     if let Err(e) = yt.definir_privacidade(&tok, ext, privacy).await {
-                        let msg = format!("não deu para deixar a live {privacy} no YouTube: {e}");
+                        let nome = match privacy {
+                            "public" => "pública",
+                            "unlisted" => "não listada",
+                            _ => "privada",
+                        };
+                        let msg = format!("não deu para deixar a live {nome} no YouTube: {e}");
                         tracing::warn!(live_id = %t.live_id, "{msg}");
                         repo::evento(&self.db, &t.live_id, "aviso_privacidade", Some(&msg)).await;
                     }

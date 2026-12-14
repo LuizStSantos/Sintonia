@@ -40,6 +40,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   a tenha deixado assim ("deixar privado ao terminar").
 - Aviso "Falta 1 clique no Instagram", com explicação: a Meta não deixa
   programa de fora iniciar a live do Instagram.
+- Instagram mais rápido no app, sem automação:
+  - "Abrir o Instagram" abre o Chrome/Edge numa janela própria do Sintonia
+    Social, com perfil separado e login salvo (`NAVEGADOR_INSTAGRAM` escolhe
+    outro navegador);
+  - colar a URL e a chave juntas separa as duas sozinho;
+  - faixa no topo 15 min antes e quando a live entra no ar, com a janela
+    piscando na barra de tarefas, e o botão "Já apertei".
 - Pacotes no CI: Windows `.zip` com `Sintonia Social.exe` (ícone embutido),
   macOS `Sintonia Social.app` universal (Apple Silicon + Intel) e Linux
   `.tar.gz` com `.desktop` e `instalar.sh` (x64 e arm64).
