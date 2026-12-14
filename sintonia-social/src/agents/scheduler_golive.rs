@@ -114,6 +114,7 @@ impl SchedulerGoLiveAgent {
 
     /// Tenta liberar os destinos ainda não no ar e consolida o estado da live.
     async fn liberar_destinos(&self, live_id: &str) -> AppResult<()> {
+        let privacy = repo::live(&self.db, live_id).await?.privacy;
         let alvos = repo::targets(&self.db, live_id).await?;
         for t in &alvos {
             if !matches!(
@@ -122,7 +123,7 @@ impl SchedulerGoLiveAgent {
             ) {
                 continue;
             }
-            let r = self.liberar_um(t).await;
+            let r = self.liberar_um(t, &privacy).await;
             let (estado, erro) = match &r {
                 Resultado::NoAr => (TargetStatus::Live, None),
                 Resultado::Manual => (TargetStatus::Manual, None),
@@ -137,7 +138,7 @@ impl SchedulerGoLiveAgent {
         self.consolidar(live_id).await
     }
 
-    async fn liberar_um(&self, t: &TargetRow) -> Resultado {
+    async fn liberar_um(&self, t: &TargetRow, privacy: &str) -> Resultado {
         let Some(ext) = t.external_id.as_deref() else {
             return match t.plataforma() {
                 Platform::Instagram => Resultado::Manual,
@@ -147,12 +148,19 @@ impl SchedulerGoLiveAgent {
         let r: AppResult<()> = match t.plataforma() {
             Platform::Instagram => return Resultado::Manual,
             Platform::Youtube => match self.auth.token_youtube().await {
-                Ok(tok) => self
-                    .metadados
-                    .youtube()
-                    .transicionar(&tok, ext, "live")
-                    .await
-                    .map_err(|e| AppError::plataforma(Platform::Youtube, e)),
+                Ok(tok) => {
+                    let yt = self.metadados.youtube();
+                    // Garante a visibilidade escolhida antes de ir ao ar: uma
+                    // transmissão pode ter ficado privada no YouTube Studio.
+                    if let Err(e) = yt.definir_privacidade(&tok, ext, privacy).await {
+                        let msg = format!("não deu para deixar a live {privacy} no YouTube: {e}");
+                        tracing::warn!(live_id = %t.live_id, "{msg}");
+                        repo::evento(&self.db, &t.live_id, "aviso_privacidade", Some(&msg)).await;
+                    }
+                    yt.transicionar(&tok, ext, "live")
+                        .await
+                        .map_err(|e| AppError::plataforma(Platform::Youtube, e))
+                }
                 Err(e) => Err(e),
             },
             Platform::Facebook => match (self.auth.token_facebook().await, self.auth.meta()) {
@@ -246,6 +254,10 @@ impl SchedulerGoLiveAgent {
     /// Uma rodada do agente: liberações automáticas vencidas e novas
     /// tentativas dos destinos aguardando sinal. Devolve quantas lives tratou.
     pub async fn rodada(&self) -> AppResult<usize> {
+        // Programas semanais: cria a live da próxima ocorrência com antecedência.
+        if let Err(e) = super::recorrencia::gerar(&self.db, &self.cfg, &self.metadados).await {
+            tracing::warn!(erro = %e, "programas semanais: falha ao gerar ocorrências");
+        }
         let agora = agora();
         let limite = agora + Duration::seconds(self.cfg.golive_lead_secs);
         let vencidas: Vec<(String,)> = sqlx::query_as(

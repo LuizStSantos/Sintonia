@@ -358,7 +358,22 @@ async fn yt_broadcast_alterar(
     Json(c): Json<Value>,
 ) -> Response {
     exigir_token!(s, h);
-    s.contar("yt_broadcast_alterar");
+    match c["status"]["privacyStatus"].as_str() {
+        Some("public") => s.contar("yt_privacidade_public"),
+        Some("unlisted") => s.contar("yt_privacidade_unlisted"),
+        Some("private") => s.contar("yt_privacidade_private"),
+        Some(_) => {
+            return erro_google(
+                StatusCode::BAD_REQUEST,
+                "invalidPrivacyStatus",
+                "privacyStatus inválido",
+            );
+        }
+        None => {}
+    }
+    if c.get("snippet").is_some() {
+        s.contar("yt_broadcast_alterar");
+    }
     Json(c).into_response()
 }
 

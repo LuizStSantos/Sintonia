@@ -2,9 +2,9 @@
 //!
 //! A interface chama os agentes direto (mesmo processo); cada ação roda no
 //! runtime do tokio e devolve um aviso. Os dados são recarregados a cada 3 s
-//! ou logo depois de uma ação. As telas ficam em `modelos.rs`.
+//! ou logo depois de uma ação. As telas (passo a passo) ficam em `telas.rs`.
 
-mod modelos;
+mod telas;
 
 use std::future::Future;
 use std::net::SocketAddr;
@@ -18,10 +18,12 @@ use tokio::sync::Notify;
 use super::config_local::{self, Pastas};
 use super::tema::{self, Paleta};
 use crate::agents::auth_token::StatusConta;
+use crate::agents::recorrencia::{self, AlteracaoRecorrencia, NovaRecorrencia};
 use crate::agents::scheduler_golive::Origem;
+use crate::agents::stream_metadata::AlteracaoLive;
 use crate::agents::stream_metadata::{DestinoInstagram, NovaLive};
 use crate::models::{
-    EncoderLive, InstagramAccount, LiveStatus, LiveView, Platform, TargetStatus, YoutubeStreamRow,
+    InstagramAccount, LiveStatus, LiveView, Platform, RecorrenciaView, TargetStatus,
 };
 use crate::platforms::instagram::{MSG_PRE_REQUISITO, TIPOS_CONTA};
 use crate::repo;
@@ -45,8 +47,7 @@ struct Dados {
     lives: Vec<LiveView>,
     contas: Vec<StatusConta>,
     instagram: Option<InstagramAccount>,
-    stream: Option<YoutubeStreamRow>,
-    encoder: Vec<EncoderLive>,
+    recorrencias: Vec<RecorrenciaView>,
     erro_carga: Option<String>,
     carregado: bool,
     avisos: Vec<Aviso>,
@@ -99,8 +100,7 @@ impl Ponte {
                             d.lives = c.lives;
                             d.contas = c.contas;
                             d.instagram = c.instagram;
-                            d.stream = c.stream;
-                            d.encoder = c.encoder;
+                            d.recorrencias = c.recorrencias;
                             d.erro_carga = None;
                         }
                         Err(e) => d.erro_carga = Some(e),
@@ -151,8 +151,7 @@ struct Carga {
     lives: Vec<LiveView>,
     contas: Vec<StatusConta>,
     instagram: Option<InstagramAccount>,
-    stream: Option<YoutubeStreamRow>,
-    encoder: Vec<EncoderLive>,
+    recorrencias: Vec<RecorrenciaView>,
 }
 
 async fn carregar(s: &AppState) -> Result<Carga, String> {
@@ -167,10 +166,7 @@ async fn carregar(s: &AppState) -> Result<Carga, String> {
         lives,
         contas: s.auth.status().await.map_err(e)?,
         instagram: repo::instagram(&s.db).await.map_err(e)?,
-        stream: repo::youtube_stream(&s.db).await.map_err(e)?,
-        encoder: repo::ativos_para_encoder(&s.db, s.cfg.encoder_lookahead_minutes)
-            .await
-            .map_err(e)?,
+        recorrencias: recorrencia::listar(&s.db).await.map_err(e)?,
     })
 }
 
@@ -178,20 +174,49 @@ async fn carregar(s: &AppState) -> Result<Carga, String> {
 // Estado da janela
 // ---------------------------------------------------------------------------
 
-/// Janelinhas por cima da tela (as mesmas nos três modelos).
+/// Janelinhas por cima da tela.
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Dialogo {
-    NovaLive,
-    Contas,
     Encoder,
     Ajustes,
-    Encerrar { id: String, titulo: String },
+    Encerrar {
+        id: String,
+        titulo: String,
+    },
+    /// Mudar título/descrição (e Instagram) de uma live que ainda não começou.
+    EditarLive {
+        id: String,
+    },
+    /// Mudar um programa semanal.
+    EditarPrograma {
+        id: String,
+    },
+    ApagarPrograma {
+        id: String,
+        titulo: String,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Quando {
     Agora,
     Agendar,
+    /// Toda semana, nos dias marcados.
+    Semanal,
+}
+
+/// Campos do diálogo de edição (live ou programa semanal).
+#[derive(Default)]
+struct FormEdicao {
+    titulo: String,
+    descricao: String,
+    ig_url: String,
+    ig_chave: String,
+    dias: [bool; 7],
+    hora: String,
+    sozinha: bool,
+    /// Visibilidade no YouTube (`public`, `unlisted`, `private`).
+    privacidade: String,
 }
 
 struct FormLive {
@@ -200,12 +225,16 @@ struct FormLive {
     quando: Quando,
     dia: String,
     hora: String,
+    /// Toda semana: seg..dom.
+    dias: [bool; 7],
     sozinha: bool,
     youtube: bool,
     facebook: bool,
     instagram: bool,
     ig_url: String,
     ig_chave: String,
+    /// Visibilidade no YouTube (`public`, `unlisted`, `private`).
+    privacidade: String,
 }
 
 impl FormLive {
@@ -225,12 +254,14 @@ impl FormLive {
             quando: Quando::Agora,
             dia: sugestao.format("%d/%m/%Y").to_string(),
             hora: sugestao.format("%H:%M").to_string(),
+            dias: [true, true, true, true, true, false, false],
             sozinha: true,
             youtube: true,
             facebook: true,
             instagram: false,
             ig_url: String::new(),
             ig_chave: String::new(),
+            privacidade: "public".into(),
         }
     }
 }
@@ -253,19 +284,11 @@ const CAMPOS_CONFIG: [(&str, &str, bool); 7] = [
     ("PUBLIC_BASE_URL", "Endereço público (para o login)", false),
 ];
 
-/// Os três modelos de tela em avaliação.
-pub const MODELOS: [(u8, &str, &str); 3] = [
-    (1, "Lista simples", "Tudo numa tela só, em lista."),
-    (2, "Passo a passo", "1 conectar, 2 criar, 3 entrar no ar."),
-    (3, "Estúdio", "Uma live por vez, com o NO AR em destaque."),
-];
-
 pub struct SocialApp {
     ponte: Ponte,
     servidor: Arc<Mutex<EstadoServidor>>,
     pastas: Pastas,
     escuro: bool,
-    modelo: u8,
     marca: Option<egui::TextureHandle>,
     dialogo: Option<Dialogo>,
     form: FormLive,
@@ -274,10 +297,9 @@ pub struct SocialApp {
     config: Vec<String>,
     config_alterada: bool,
     mostrar_chave_encoder: bool,
-    /// Modelo 2: passo aberto (1, 2 ou 3).
+    /// Passo aberto (1, 2 ou 3).
     passo: u8,
-    /// Modelo 3: live aberta.
-    selecionada: Option<String>,
+    edicao: FormEdicao,
 }
 
 impl SocialApp {
@@ -289,10 +311,6 @@ impl SocialApp {
     ) -> Self {
         let env = config_local::ler_env(&pastas.arquivo_env());
         let escuro = config_local::valor(&env, "APP_TEMA").as_deref() != Some("claro");
-        let modelo = config_local::valor(&env, "APP_MODELO")
-            .and_then(|v| v.parse().ok())
-            .filter(|m| (1..=3).contains(m))
-            .unwrap_or(1);
         cc.egui_ctx.set_fonts(tema::fontes());
         tema::aplicar(&cc.egui_ctx, escuro);
         let marca = eframe::icon_data::from_png_bytes(ICONE_PNG).ok().map(|i| {
@@ -314,7 +332,6 @@ impl SocialApp {
             servidor,
             pastas,
             escuro,
-            modelo,
             marca,
             dialogo: None,
             form: FormLive::novo(),
@@ -329,7 +346,7 @@ impl SocialApp {
             config_alterada: false,
             mostrar_chave_encoder: false,
             passo: 1,
-            selecionada: None,
+            edicao: FormEdicao::default(),
         }
     }
 
@@ -424,16 +441,6 @@ impl SocialApp {
 
     fn criar_live(&mut self) -> bool {
         let f = &self.form;
-        let horario = match f.quando {
-            Quando::Agora => None,
-            Quando::Agendar => match ler_horario(&format!("{} {}", f.dia.trim(), f.hora.trim())) {
-                Ok(h) => h,
-                Err(e) => {
-                    self.avisar(e, false);
-                    return false;
-                }
-            },
-        };
         let mut plataformas = Vec::new();
         if f.youtube {
             plataformas.push(Platform::Youtube);
@@ -441,19 +448,56 @@ impl SocialApp {
         if f.facebook {
             plataformas.push(Platform::Facebook);
         }
+        let s = self.ponte.state.clone();
+        if f.quando == Quando::Semanal {
+            let nova = NovaRecorrencia {
+                title: f.titulo.trim().to_string(),
+                description: f.descricao.trim().to_string(),
+                dias: dias_marcados(&f.dias),
+                hora: f.hora.trim().to_string(),
+                platforms: Some(plataformas),
+                auto_publish: f.sozinha,
+                privacy: Some(f.privacidade.clone()),
+            };
+            self.ponte.acao(async move {
+                let r = recorrencia::criar(&s.db, &s.cfg, nova)
+                    .await
+                    .map_err(erro)?;
+                recorrencia::gerar(&s.db, &s.cfg, &s.metadados)
+                    .await
+                    .map_err(erro)?;
+                Ok(format!(
+                    "Programa “{}” criado: {}.",
+                    r.title,
+                    recorrencia::descrever(&r.dias, &r.hora)
+                ))
+            });
+            self.form = FormLive::novo();
+            return true;
+        }
+        let horario = match f.quando {
+            Quando::Agendar => match ler_horario(&format!("{} {}", f.dia.trim(), f.hora.trim())) {
+                Ok(h) => h,
+                Err(e) => {
+                    self.avisar(e, false);
+                    return false;
+                }
+            },
+            _ => None,
+        };
         let nova = NovaLive {
             title: f.titulo.trim().to_string(),
             description: f.descricao.trim().to_string(),
             scheduled_at: horario,
             auto_publish: f.sozinha && horario.is_some(),
-            privacy: None,
+            privacy: Some(f.privacidade.clone()),
             platforms: Some(plataformas),
             instagram: f.instagram.then(|| DestinoInstagram {
                 rtmp_url: f.ig_url.trim().to_string(),
                 stream_key: f.ig_chave.trim().to_string(),
             }),
+            ocorrencia: None,
         };
-        let s = self.ponte.state.clone();
         self.ponte.acao(async move {
             let v = s.metadados.criar(nova).await.map_err(erro)?;
             Ok(format!("Live “{}” criada.", v.title))
@@ -461,10 +505,150 @@ impl SocialApp {
         self.form = FormLive::novo();
         true
     }
+
+    /// "Usar de novo": copia título, descrição e redes de uma live para o
+    /// formulário (passo 2).
+    fn usar_de_novo(&mut self, l: &LiveView) {
+        let mut f = FormLive::novo();
+        f.titulo = l.title.clone();
+        f.descricao = l.description.clone();
+        let tem = |p: Platform| l.targets.iter().any(|t| t.platform == p);
+        f.youtube = tem(Platform::Youtube);
+        f.facebook = tem(Platform::Facebook);
+        f.instagram = tem(Platform::Instagram);
+        f.privacidade = l.privacy.clone();
+        self.form = f;
+        self.passo = 2;
+    }
+
+    fn abrir_edicao_live(&mut self, l: &LiveView) {
+        let ig = l.targets.iter().find(|t| t.platform == Platform::Instagram);
+        self.edicao = FormEdicao {
+            titulo: l.title.clone(),
+            descricao: l.description.clone(),
+            ig_url: ig.and_then(|t| t.rtmp_url.clone()).unwrap_or_default(),
+            ig_chave: ig.and_then(|t| t.stream_key.clone()).unwrap_or_default(),
+            privacidade: l.privacy.clone(),
+            ..Default::default()
+        };
+        self.dialogo = Some(Dialogo::EditarLive { id: l.id.clone() });
+    }
+
+    fn abrir_edicao_programa(&mut self, r: &RecorrenciaView) {
+        let mut dias = [false; 7];
+        for d in &r.dias {
+            if let Some(x) = dias.get_mut((*d as usize).saturating_sub(1)) {
+                *x = true;
+            }
+        }
+        self.edicao = FormEdicao {
+            titulo: r.title.clone(),
+            descricao: r.description.clone(),
+            dias,
+            hora: r.hora.clone(),
+            sozinha: r.auto_publish,
+            privacidade: r.privacy.clone(),
+            ..Default::default()
+        };
+        self.dialogo = Some(Dialogo::EditarPrograma { id: r.id.clone() });
+    }
+
+    fn salvar_live(&self, id: &str) {
+        let e = &self.edicao;
+        let alteracao = AlteracaoLive {
+            title: Some(e.titulo.trim().to_string()),
+            description: Some(e.descricao.trim().to_string()),
+            privacy: (!e.privacidade.is_empty()).then(|| e.privacidade.clone()),
+            instagram: (!e.ig_url.trim().is_empty()).then(|| DestinoInstagram {
+                rtmp_url: e.ig_url.trim().to_string(),
+                stream_key: e.ig_chave.trim().to_string(),
+            }),
+            ..Default::default()
+        };
+        let s = self.ponte.state.clone();
+        let id = id.to_string();
+        self.ponte.acao(async move {
+            let v = s.metadados.atualizar(&id, alteracao).await.map_err(erro)?;
+            Ok(format!("“{}” atualizada.", v.title))
+        });
+    }
+
+    fn salvar_programa(&self, id: &str) {
+        let e = &self.edicao;
+        let alteracao = AlteracaoRecorrencia {
+            title: Some(e.titulo.trim().to_string()),
+            description: Some(e.descricao.trim().to_string()),
+            dias: Some(dias_marcados(&e.dias)),
+            hora: Some(e.hora.trim().to_string()),
+            auto_publish: Some(e.sozinha),
+            privacy: (!e.privacidade.is_empty()).then(|| e.privacidade.clone()),
+            ..Default::default()
+        };
+        self.alterar_programa(
+            id,
+            alteracao,
+            "Programa atualizado (vale para as próximas lives).",
+        );
+    }
+
+    fn alterar_programa(&self, id: &str, a: AlteracaoRecorrencia, msg: &'static str) {
+        let s = self.ponte.state.clone();
+        let id = id.to_string();
+        self.ponte.acao(async move {
+            recorrencia::alterar(&s.db, &id, a).await.map_err(erro)?;
+            recorrencia::gerar(&s.db, &s.cfg, &s.metadados)
+                .await
+                .map_err(erro)?;
+            Ok(msg.to_string())
+        });
+    }
+
+    fn apagar_programa(&self, id: &str) {
+        let s = self.ponte.state.clone();
+        let id = id.to_string();
+        self.ponte.acao(async move {
+            recorrencia::apagar(&s.db, &id).await.map_err(erro)?;
+            Ok("Programa apagado. As lives já criadas continuam na lista, sem entrar no ar sozinhas.".into())
+        });
+    }
+}
+
+/// Botões seg..dom para marcar os dias da semana.
+fn seletor_dias(ui: &mut egui::Ui, dias: &mut [bool; 7]) {
+    ui.horizontal(|ui| {
+        ui.label("Dias");
+        for (i, nome) in recorrencia::NOMES_DIAS.iter().enumerate() {
+            let r =
+                ui.add(egui::Button::selectable(dias[i], *nome).min_size(egui::vec2(44.0, 28.0)));
+            if r.clicked() {
+                dias[i] = !dias[i];
+            }
+        }
+    });
+    ui.horizontal(|ui| {
+        ui.add_space(36.0);
+        for (rotulo, marcar) in [
+            ("seg a sex", [true, true, true, true, true, false, false]),
+            ("todo dia", [true; 7]),
+            (
+                "fim de semana",
+                [false, false, false, false, false, true, true],
+            ),
+        ] {
+            if ui.small_button(rotulo).clicked() {
+                *dias = marcar;
+            }
+        }
+    });
+}
+
+/// [seg..dom] marcados → [1..7].
+fn dias_marcados(d: &[bool; 7]) -> Vec<u8> {
+    (1..=7u8).filter(|i| d[(*i - 1) as usize]).collect()
 }
 
 // ---------------------------------------------------------------------------
-// Pecinhas visuais (as mesmas nos três modelos)
+// Pecinhas visuais
 // ---------------------------------------------------------------------------
 
 /// No ar primeiro; depois a próxima a entrar; encerradas no fim.
@@ -517,6 +701,27 @@ fn etiqueta(ui: &mut egui::Ui, texto: &str, cor: Color32, cheia: bool) {
 }
 
 /// Botão cheio (ação principal).
+/// Público / Não listado / Privado no YouTube. O app reaplica essa escolha na
+/// hora de entrar no ar.
+fn seletor_privacidade(ui: &mut egui::Ui, p: Paleta, privacidade: &mut String) {
+    ui.label(RichText::new("Visibilidade no YouTube").font(tema::forte(14.0)));
+    ui.horizontal(|ui| {
+        for (valor, nome) in [
+            ("public", "Pública"),
+            ("unlisted", "Não listada"),
+            ("private", "Privada"),
+        ] {
+            ui.radio_value(privacidade, valor.to_string(), nome);
+            ui.add_space(8.0);
+        }
+    });
+    explicacao(
+        ui,
+        p,
+        "Na hora de entrar no ar o app deixa a live assim, mesmo que o YouTube tenha deixado privada.",
+    );
+}
+
 fn botao_principal(ui: &mut egui::Ui, texto: &str, cor: Color32, altura: f32) -> egui::Response {
     ui.add(
         egui::Button::new(
@@ -661,14 +866,6 @@ impl eframe::App for SocialApp {
         }
         let p = self.p();
 
-        egui::Panel::top("modelos")
-            .frame(
-                Frame::new()
-                    .fill(p.painel2)
-                    .inner_margin(Margin::symmetric(14, 5)),
-            )
-            .show(ui, |ui| self.seletor_modelo(ui));
-
         egui::Panel::bottom("avisos")
             .frame(
                 Frame::new()
@@ -678,11 +875,7 @@ impl eframe::App for SocialApp {
             )
             .show(ui, |ui| self.rodape(ui));
 
-        match self.modelo {
-            2 => self.modelo_passos(ui),
-            3 => self.modelo_estudio(ui),
-            _ => self.modelo_lista(ui),
-        }
+        self.tela_passos(ui);
 
         self.dialogos(&ctx);
         ctx.request_repaint_after(Duration::from_secs(1));
@@ -714,36 +907,6 @@ impl SocialApp {
                         .size(tamanho * 0.32)
                         .color(p.texto_mais_fraco),
                 );
-            });
-        });
-    }
-
-    /// Faixa de prévia para escolher o modelo (sai depois da escolha).
-    fn seletor_modelo(&mut self, ui: &mut egui::Ui) {
-        let p = self.p();
-        ui.horizontal(|ui| {
-            ui.label(RichText::new("Prévia: escolha o modelo de tela").color(p.texto_fraco));
-            for (n, nome, dica) in MODELOS {
-                let sel = self.modelo == n;
-                let r = ui
-                    .add(egui::Button::selectable(sel, format!("{n}. {nome}")))
-                    .on_hover_text(dica);
-                if r.clicked() && !sel {
-                    self.modelo = n;
-                    self.salvar_pref("APP_MODELO", &n.to_string());
-                }
-            }
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let rotulo = if self.escuro {
-                    "Tema claro"
-                } else {
-                    "Tema escuro"
-                };
-                if ui.small_button(rotulo).clicked() {
-                    self.escuro = !self.escuro;
-                    tema::aplicar(ui.ctx(), self.escuro);
-                    self.salvar_pref("APP_TEMA", if self.escuro { "escuro" } else { "claro" });
-                }
             });
         });
     }
@@ -782,27 +945,6 @@ impl SocialApp {
                 ui.colored_label(if a.ok { p.verde } else { p.vermelho }, &a.texto);
             }
         });
-    }
-
-    /// Botões de canto: Contas, Encoder, Ajustes.
-    fn botoes_canto(&mut self, ui: &mut egui::Ui) {
-        let p = self.p();
-        let falta_conta =
-            !(self.conectada(Platform::Youtube) || self.conectada(Platform::Facebook));
-        if ui.button("Ajustes").clicked() {
-            self.dialogo = Some(Dialogo::Ajustes);
-        }
-        if ui.button("Dados para o encoder").clicked() {
-            self.dialogo = Some(Dialogo::Encoder);
-        }
-        let contas = ui.add(egui::Button::new(if falta_conta {
-            RichText::new("Conectar contas").color(p.ambar)
-        } else {
-            RichText::new("Contas")
-        }));
-        if contas.clicked() {
-            self.dialogo = Some(Dialogo::Contas);
-        }
     }
 
     /// Linha com as redes da live: bolinha + nome + situação.
@@ -853,11 +995,31 @@ impl SocialApp {
                         }
                     });
                 }
+                Dialogo::ApagarPrograma { id, titulo } => {
+                    ui.label(RichText::new("Apagar o programa?").font(tema::titulo(20.0)));
+                    ui.add_space(4.0);
+                    ui.label(format!("“{titulo}” deixa de criar lives toda semana."));
+                    explicacao(
+                        ui,
+                        p,
+                        "A live que já foi criada continua na lista, mas não entra mais no ar sozinha.",
+                    );
+                    ui.add_space(10.0);
+                    ui.horizontal(|ui| {
+                        if botao_principal(ui, "Sim, apagar", p.vermelho, 34.0).clicked() {
+                            self.apagar_programa(id);
+                            fechar = true;
+                        }
+                        if ui.button("Não").clicked() {
+                            fechar = true;
+                        }
+                    });
+                }
                 outro => {
                     let titulo = match outro {
-                        Dialogo::NovaLive => "Nova live",
-                        Dialogo::Contas => "Contas",
                         Dialogo::Encoder => "Dados para o encoder",
+                        Dialogo::EditarLive { .. } => "Editar a live",
+                        Dialogo::EditarPrograma { .. } => "Editar o programa semanal",
                         _ => "Ajustes",
                     };
                     ui.horizontal(|ui| {
@@ -871,14 +1033,19 @@ impl SocialApp {
                     ui.separator();
                     egui::ScrollArea::vertical()
                         .max_height(altura)
+                        .min_scrolled_height(altura.min(480.0))
                         .show(ui, |ui| match outro {
-                            Dialogo::NovaLive => {
-                                if self.conteudo_nova_live(ui) {
+                            Dialogo::Encoder => self.conteudo_encoder(ui),
+                            Dialogo::EditarLive { id } => {
+                                if self.conteudo_editar_live(ui, id) {
                                     fechar = true;
                                 }
                             }
-                            Dialogo::Contas => self.conteudo_contas(ui),
-                            Dialogo::Encoder => self.conteudo_encoder(ui),
+                            Dialogo::EditarPrograma { id } => {
+                                if self.conteudo_editar_programa(ui, id) {
+                                    fechar = true;
+                                }
+                            }
                             _ => self.conteudo_ajustes(ui),
                         });
                 }
@@ -887,6 +1054,126 @@ impl SocialApp {
         if fechar || r.should_close() {
             self.dialogo = None;
         }
+    }
+
+    /// Editar título/descrição de uma live que ainda não começou. `true` = salvou.
+    fn conteudo_editar_live(&mut self, ui: &mut egui::Ui, id: &str) -> bool {
+        let p = self.p();
+        let (lives, _) = self.lives();
+        let Some(l) = lives.iter().find(|l| l.id == id) else {
+            explicacao(ui, p, "Essa live não existe mais.");
+            return false;
+        };
+        let com_instagram = l.targets.iter().any(|t| t.platform == Platform::Instagram);
+        let com_youtube = l.targets.iter().any(|t| t.platform == Platform::Youtube);
+        explicacao(
+            ui,
+            p,
+            "A mudança vai para o YouTube e o Facebook na hora. O horário continua o mesmo.",
+        );
+        ui.add_space(4.0);
+        let e = &mut self.edicao;
+        ui.label(RichText::new("Nome da live").font(tema::forte(14.0)));
+        ui.add(
+            egui::TextEdit::singleline(&mut e.titulo)
+                .char_limit(100)
+                .desired_width(f32::INFINITY),
+        );
+        ui.label(RichText::new("Descrição").font(tema::forte(14.0)));
+        ui.add(
+            egui::TextEdit::multiline(&mut e.descricao)
+                .desired_rows(3)
+                .desired_width(f32::INFINITY),
+        );
+        {
+            ui.add_space(6.0);
+            let rotulo = if com_instagram {
+                "Instagram (chave nova desta live)"
+            } else {
+                "Instagram (opcional: cole aqui para passar lá também)"
+            };
+            ui.label(RichText::new(rotulo).font(tema::forte(14.0)));
+            explicacao(
+                ui,
+                p,
+                "Copie do Instagram: instagram.com > Criar > Live > Software de transmissão. \
+                 A chave muda a cada live.",
+            );
+            ui.add(
+                egui::TextEdit::singleline(&mut e.ig_url)
+                    .hint_text("URL do servidor (rtmps://...)")
+                    .desired_width(f32::INFINITY),
+            );
+            ui.add(
+                egui::TextEdit::singleline(&mut e.ig_chave)
+                    .hint_text("Chave de transmissão")
+                    .password(true)
+                    .desired_width(f32::INFINITY),
+            );
+        }
+        if com_youtube {
+            ui.add_space(6.0);
+            seletor_privacidade(ui, p, &mut e.privacidade);
+        }
+        ui.add_space(10.0);
+        let pode = !e.titulo.trim().is_empty();
+        let mut salvou = false;
+        ui.add_enabled_ui(pode, |ui| {
+            if botao_principal(ui, "Salvar", p.vermelho, 36.0).clicked() {
+                self.salvar_live(id);
+                salvou = true;
+            }
+        });
+        salvou
+    }
+
+    /// Editar um programa semanal. `true` = salvou.
+    fn conteudo_editar_programa(&mut self, ui: &mut egui::Ui, id: &str) -> bool {
+        let p = self.p();
+        explicacao(
+            ui,
+            p,
+            "Vale para as próximas lives do programa. A live que já foi criada você muda nela mesma (Editar).",
+        );
+        ui.add_space(4.0);
+        let com_youtube = travar(&self.ponte.dados)
+            .recorrencias
+            .iter()
+            .any(|r| r.id == id && r.platforms.contains(&Platform::Youtube));
+        let e = &mut self.edicao;
+        ui.label(RichText::new("Nome padrão").font(tema::forte(14.0)));
+        ui.add(
+            egui::TextEdit::singleline(&mut e.titulo)
+                .char_limit(100)
+                .desired_width(f32::INFINITY),
+        );
+        ui.label(RichText::new("Descrição padrão").font(tema::forte(14.0)));
+        ui.add(
+            egui::TextEdit::multiline(&mut e.descricao)
+                .desired_rows(2)
+                .desired_width(f32::INFINITY),
+        );
+        ui.add_space(6.0);
+        seletor_dias(ui, &mut e.dias);
+        ui.horizontal(|ui| {
+            ui.label("Hora");
+            ui.add(egui::TextEdit::singleline(&mut e.hora).desired_width(80.0));
+        });
+        ui.checkbox(&mut e.sozinha, "Entrar no ar sozinha no horário");
+        if com_youtube {
+            ui.add_space(6.0);
+            seletor_privacidade(ui, p, &mut e.privacidade);
+        }
+        ui.add_space(10.0);
+        let pode = !e.titulo.trim().is_empty() && e.dias.iter().any(|d| *d);
+        let mut salvou = false;
+        ui.add_enabled_ui(pode, |ui| {
+            if botao_principal(ui, "Salvar", p.vermelho, 36.0).clicked() {
+                self.salvar_programa(id);
+                salvou = true;
+            }
+        });
+        salvou
     }
 
     /// Formulário de nova live. Devolve `true` quando criou.
@@ -935,10 +1222,35 @@ impl SocialApp {
                     }
                     ui.add_space(10.0);
                     ui.label("Hora");
-                    ui.add(egui::TextEdit::singleline(&mut f.hora).desired_width(60.0));
+                    ui.add(egui::TextEdit::singleline(&mut f.hora).desired_width(80.0));
                 });
                 ui.checkbox(&mut f.sozinha, "Entrar no ar sozinha nesse horário");
             });
+        }
+        ui.radio_value(
+            &mut f.quando,
+            Quando::Semanal,
+            "Toda semana (ex.: seg a sex às 12:00)",
+        );
+        if f.quando == Quando::Semanal {
+            ui.indent("semanal", |ui| {
+                seletor_dias(ui, &mut f.dias);
+                ui.horizontal(|ui| {
+                    ui.label("Hora");
+                    ui.add(egui::TextEdit::singleline(&mut f.hora).desired_width(80.0));
+                });
+                ui.checkbox(&mut f.sozinha, "Entrar no ar sozinha no horário");
+                explicacao(
+                    ui,
+                    p,
+                    "O app cria cada live um dia antes, com este nome e descrição. \
+                     Aí é só mudar o título e a descrição daquele dia, se quiser.",
+                );
+            });
+        }
+        let semanal = f.quando == Quando::Semanal;
+        if semanal {
+            f.instagram = false;
         }
         ui.add_space(8.0);
         ui.label(RichText::new("Onde vai passar?").font(tema::forte(14.0)));
@@ -948,6 +1260,15 @@ impl SocialApp {
             (&mut f.instagram, "Instagram", conectado[2]),
         ] {
             ui.horizontal(|ui| {
+                if semanal && rede == "Instagram" {
+                    ui.add_enabled(false, egui::Checkbox::new(marcado, rede));
+                    ui.label(
+                        RichText::new("(a chave muda a cada live: cole em Editar, no dia)")
+                            .color(p.texto_mais_fraco)
+                            .size(12.5),
+                    );
+                    return;
+                }
                 ui.checkbox(marcado, rede);
                 if !ok {
                     ui.label(
@@ -979,11 +1300,22 @@ impl SocialApp {
                 );
             });
         }
+        if f.youtube {
+            ui.add_space(8.0);
+            seletor_privacidade(ui, p, &mut f.privacidade);
+        }
         ui.add_space(12.0);
-        let pode = !f.titulo.trim().is_empty() && (f.youtube || f.facebook || f.instagram);
+        let pode = !f.titulo.trim().is_empty()
+            && (f.youtube || f.facebook || f.instagram)
+            && (!semanal || f.dias.iter().any(|d| *d));
+        let rotulo = if semanal {
+            "Criar programa semanal"
+        } else {
+            "Criar live"
+        };
         let mut criou = false;
         ui.add_enabled_ui(pode, |ui| {
-            if botao_principal(ui, "Criar live", p.vermelho, 38.0).clicked() {
+            if botao_principal(ui, rotulo, p.vermelho, 38.0).clicked() {
                 criou = self.criar_live();
             }
         });

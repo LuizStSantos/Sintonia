@@ -9,6 +9,7 @@ mod contas;
 mod encoder;
 mod lives;
 mod painel;
+mod recorrencias;
 mod sistema;
 
 use axum::Router;
@@ -47,6 +48,14 @@ pub fn router(state: AppState) -> Router {
         .route("/lives/{id}/go-live", post(lives::ir_ao_vivo))
         .route("/lives/{id}/end", post(lives::encerrar))
         .route("/lives/{id}/events", get(lives::eventos))
+        .route(
+            "/recorrencias",
+            get(recorrencias::listar).post(recorrencias::criar),
+        )
+        .route(
+            "/recorrencias/{id}",
+            axum::routing::patch(recorrencias::alterar).delete(recorrencias::apagar),
+        )
         .route("/soak/status", get(sistema::soak_status))
         .route_layer(middleware::from_fn_with_state(state.clone(), exigir_admin));
 

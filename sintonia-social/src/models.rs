@@ -130,6 +130,7 @@ pub struct LiveRow {
     pub last_error: Option<String>,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
+    pub recorrencia_id: Option<String>,
 }
 
 #[derive(Debug, Clone, FromRow)]
@@ -245,6 +246,9 @@ pub struct LiveView {
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
     pub targets: Vec<TargetView>,
+    /// Programa semanal que criou a live (`null` = live avulsa).
+    #[serde(default)]
+    pub recorrencia_id: Option<String>,
 }
 
 pub fn live_status(s: &str) -> LiveStatus {
@@ -324,4 +328,44 @@ mod tests {
         }
         assert_eq!(Platform::parse("tiktok"), None);
     }
+}
+
+// ---------------------------------------------------------------------------
+// Programas que se repetem toda semana
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, FromRow)]
+pub struct RecorrenciaRow {
+    pub id: String,
+    pub title: String,
+    pub description: String,
+    pub dias: String,
+    pub hora: String,
+    pub platforms: String,
+    pub auto_publish: bool,
+    pub privacy: String,
+    pub ativo: bool,
+    pub last_error: Option<String>,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RecorrenciaView {
+    pub id: String,
+    pub title: String,
+    pub description: String,
+    /// Dias da semana ISO: 1 = segunda ... 7 = domingo.
+    pub dias: Vec<u8>,
+    /// Hora local "HH:MM".
+    pub hora: String,
+    pub platforms: Vec<Platform>,
+    pub auto_publish: bool,
+    pub privacy: String,
+    pub ativo: bool,
+    pub last_error: Option<String>,
+    /// Próxima ocorrência (UTC), se ativa.
+    pub proxima: Option<DateTime<Utc>>,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
 }

@@ -31,7 +31,7 @@ Uma chave não abre a área da outra.
 | POST | `/api/lives` | Metadados | cria a live e prepara os destinos |
 | GET | `/api/lives?status=&limit=` | — | lista as lives (chaves mascaradas) |
 | GET | `/api/lives/{id}` | — | detalhe |
-| PATCH | `/api/lives/{id}` | Metadados | muda título, descrição, horário ou Instagram e propaga às plataformas |
+| PATCH | `/api/lives/{id}` | Metadados | muda título, descrição, horário, visibilidade (`privacy`) ou Instagram e propaga às plataformas |
 | POST | `/api/lives/{id}/prepare` | Metadados | refaz os destinos que falharam |
 | POST | `/api/lives/{id}/go-live` | Agendamento | libera agora |
 | POST | `/api/lives/{id}/end` | Agendamento | encerra em todas as plataformas |
@@ -45,6 +45,8 @@ Uma chave não abre a área da outra.
 | GET/PUT | `/api/instagram/conta` | — | pré-requisito do Instagram |
 | GET/POST | `/api/youtube/stream` | Metadados | vê ou cria/confere o stream fixo |
 | GET | `/api/soak/status` | Soak | soak em andamento e último resultado |
+| GET/POST | `/api/recorrencias` | Agendamento | lista ou cria um programa semanal |
+| PATCH/DELETE | `/api/recorrencias/{id}` | Agendamento | altera (inclui pausar com `"ativo": false`) ou apaga o programa |
 
 ### `POST /api/lives`
 
@@ -64,9 +66,44 @@ Uma chave não abre a área da outra.
 - `description`: até 5000 caracteres.
 - `auto_publish` exige `scheduled_at`.
 - `platforms` vale por padrão `["youtube","facebook"]`.
+- `privacy` (`public`, `unlisted` ou `private`) vale por padrão
+  `YOUTUBE_PRIVACY`. Na liberação (`go-live` ou horário), o app reaplica essa
+  visibilidade no YouTube antes do `transition → live`. Assim a transmissão não
+  fica privada mesmo que o YouTube Studio tenha mudado. Se essa etapa falhar, a
+  live entra no ar do mesmo jeito e o histórico ganha o evento `aviso_privacidade`.
+- A resposta traz `recorrencia_id` (opcional) quando a live veio de um
+  programa semanal.
 - `instagram` é opcional e exige a conta confirmada em `PUT /api/instagram/conta`
   com `account_type` igual a `creator` ou `business` e `live_enabled: true`. A
   URL precisa começar com `rtmps://`.
+
+### `POST /api/recorrencias` (programa semanal)
+
+```json
+{
+  "title": "Jornal do Meio-Dia",
+  "description": "Notícias da região",
+  "dias": [1, 2, 3, 4, 5],
+  "hora": "12:00",
+  "platforms": ["youtube", "facebook"],
+  "auto_publish": true,
+  "privacy": "public"
+}
+```
+
+- `dias`: 1 = segunda … 7 = domingo (pelo menos um). `hora`: `HH:MM` no fuso
+  do computador/servidor (`TZ`).
+- O agente de agendamento cria a próxima live do programa quando faltam até
+  `RECORRENCIA_ANTECEDENCIA_HORAS` (padrão 24) e nunca duas vezes para o mesmo
+  horário. Depois disso a live é uma live comum: troque o título e a descrição
+  daquele dia com `PATCH /api/lives/{id}`.
+- O Instagram não entra em programa semanal (a chave muda a cada live): é
+  retirado de `platforms`. Adicione na live do dia com `PATCH` e `instagram`.
+- `PATCH` aceita os mesmos campos, todos opcionais, mais `ativo`. Pausar
+  (`"ativo": false`) desliga a entrada automática das lives já criadas e ainda
+  não começadas. Apagar mantém as lives já criadas (ficam sem `recorrencia_id`).
+- Resposta: o programa com `proxima` (próximo horário em UTC, ou `null` se
+  pausado) e `last_error` (por que a última live não pôde ser criada).
 
 ### Estados
 

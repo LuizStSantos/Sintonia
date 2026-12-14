@@ -16,17 +16,32 @@ Facebook fica salvo, você libera a transmissão no horário ou por API, e o
 software estilo vMix consulta sozinho a URL e a Stream Key em
 `GET /api/encoder/active-targets`.
 
-### App com janela: 3 modelos em avaliação
+### App com janela: passo a passo
 
 O app usa a marca padrão do Sintonia, igual ao Teleprompter e ao Stream:
-"Sintonia" em Space Grotesk e "Social" embaixo. Fora a marca, a tela é a mais
-simples possível. Os três modelos abaixo são o mesmo app; a faixa "Prévia"
-no topo troca entre eles. Depois da escolha, os outros dois saem do código.
+"Sintonia" em Space Grotesk e "Social" embaixo. A tela tem três passos
+numerados: **1 Conectar contas**, **2 Criar a live**, **3 Entrar no ar**.
 
-| 1. Lista simples | 2. Passo a passo | 3. Estúdio |
-| --- | --- | --- |
-| ![Modelo 1](docs/images/modelos/modelo-1-lista-simples.png) | ![Modelo 2](docs/images/modelos/modelo-2-passo-3-no-ar.png) | ![Modelo 3](docs/images/modelos/modelo-3-estudio.png) |
-| Tudo numa tela: botão **Nova live**, o que está **no ar** e as **próximas**. | Três passos numerados: 1 conectar contas, 2 criar a live, 3 entrar no ar. | Uma live por vez, com o **NO AR** grande no topo, como um tally. |
+| 2. Criar a live (toda semana) | 3. Entrar no ar |
+| --- | --- |
+| ![Passo 2: criar a live, toda semana](docs/images/app-passo-2-toda-semana.png) | ![Passo 3: no ar](docs/images/app-passo-3-no-ar.png) |
+
+![Passo 3: programas semanais](docs/images/app-passo-3-toda-semana.png)
+
+- **Quando?** Agora (você aperta Entrar no ar), num dia e hora marcados, ou
+  **toda semana** (ex.: seg a sex às 12:00). O programa semanal cria sozinho
+  cada live um dia antes (`RECORRENCIA_ANTECEDENCIA_HORAS`, padrão 24) com o
+  nome e a descrição padrão. No dia, é só apertar **Editar** na live para
+  trocar o título e a descrição daquela edição. Programa dá para **Editar**,
+  **Pausar** e **Apagar**.
+- **Usar de novo:** nas lives encerradas, copia nome, descrição, redes e
+  visibilidade para uma live nova.
+- **Visibilidade no YouTube:** Pública (padrão), Não listada ou Privada. Na
+  hora de entrar no ar o app **reaplica essa visibilidade** antes de ligar a
+  transmissão. Assim a live não fica privada mesmo que o YouTube Studio a
+  tenha deixado assim (ex.: "deixar privado ao terminar").
+- **Instagram:** fica um aviso "Falta 1 clique no Instagram". Veja por quê em
+  [Plataformas](#plataformas).
 
 ### Painel web (servidor)
 
@@ -40,9 +55,9 @@ Teleprompter. O levantamento está em [docs/IDENTIDADE-VISUAL.md](docs/IDENTIDAD
 
 | Plataforma | Como funciona |
 | --- | --- |
-| **YouTube** (Data API v3) | Login OAuth 2.0 com `access_token`, `refresh_token` e `expires_at` salvos e renovados automaticamente. Usa **um `liveStream` fixo e reutilizável** (a mesma URL e chave em todas as lives). Para cada live faz `liveBroadcasts.insert` (título, descrição, horário) e `bind`. A liberação é `transition → live` e o encerramento, `complete`. |
+| **YouTube** (Data API v3) | Login OAuth 2.0 com `access_token`, `refresh_token` e `expires_at` salvos e renovados automaticamente. Usa **um `liveStream` fixo e reutilizável** (a mesma URL e chave em todas as lives). Para cada live faz `liveBroadcasts.insert` (título, descrição, horário, visibilidade) e `bind`. Na liberação, primeiro reaplica a visibilidade escolhida (`liveBroadcasts.update`, parte `status`) e depois faz `transition → live`; o encerramento é `complete`. |
 | **Facebook** (Live Video API) | Login → token de longa duração → **Page Access Token** salvo. Cria o `live_video` na página e separa o `secure_stream_url` em servidor e chave. Liberação: `LIVE_NOW`. Encerramento: `end_live_video`. |
-| **Instagram** (opcional) | Não existe API pública para criar a live: a URL e a Stream Key vêm do **Instagram Live Producer**. **Pré-requisito obrigatório:** conta **profissional** (Criador de Conteúdo ou Comercial) **com a função de Live liberada**. O sistema exige essa confirmação na aba Contas, valida a URL `rtmps://` e recusa o destino sem isso. Quem libera a live do Instagram é o operador, no próprio Live Producer. |
+| **Instagram** (opcional) | Não existe API pública para criar a live: a URL e a Stream Key vêm do **Instagram Live Producer**. **Pré-requisito obrigatório:** conta **profissional** (Criador de Conteúdo ou Comercial) **com a função de Live liberada**. O sistema exige essa confirmação na aba Contas, valida a URL `rtmps://` e recusa o destino sem isso. **Quem libera a live do Instagram é o operador**, apertando "Transmitir ao vivo" no próprio Instagram: a Meta não oferece API pública para um programa de fora iniciar a live do Instagram, e a chave muda a cada transmissão (por isso o programa semanal não leva o Instagram; cole a chave nova em **Editar**, no dia). Só parceiros aprovados pela Meta têm acesso a uma integração de Live; isso não está ao nosso alcance. |
 
 ## Agentes
 
@@ -68,7 +83,7 @@ sintonia-social/
 ├── src/
 │   ├── bin/app.rs               app com janela (Windows/macOS/Linux)
 │   ├── bin/servidor.rs          CLI: servir | gerar-chaves | simulador | soak
-│   ├── desktop/                 janela (egui): tema, configuração local, os 3 modelos
+│   ├── desktop/                 janela (egui): tema, configuração local, telas do passo a passo
 │   ├── lib.rs  config.rs  db.rs  error.rs  models.rs  repo.rs  state.rs  util.rs
 │   ├── agents/                  AuthToken, StreamMetadata, SchedulerGoLive
 │   ├── api/                     rotas REST + painel embutido
@@ -177,6 +192,13 @@ curl -s "$B/health"
 
 ```bash
 curl -s "$B/api/soak/status" -H "Authorization: Bearer $ADMIN_TOKEN"
+```
+
+Programa semanal (seg a sex às 12:00, entra sozinho):
+
+```bash
+curl -s -X POST "$B/api/recorrencias" -H "Authorization: Bearer $ADMIN_TOKEN" -H "Content-Type: application/json" \
+  -d '{"title":"Jornal do Meio-Dia","dias":[1,2,3,4,5],"hora":"12:00","platforms":["youtube","facebook"]}'
 ```
 
 A referência completa está em [docs/API.md](docs/API.md).

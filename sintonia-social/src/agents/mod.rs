@@ -6,13 +6,14 @@
 //! | --- | --- |
 //! | [`AuthTokenAgent`] | login salvo e renovação de tokens |
 //! | [`StreamMetadataAgent`] | lives, stream fixo do YouTube, live do Facebook, destino do Instagram |
-//! | [`SchedulerGoLiveAgent`] | liberação no horário / manual e encerramento |
+//! | [`SchedulerGoLiveAgent`] | liberação no horário / manual e encerramento; cria as lives dos programas semanais ([`recorrencia`]) |
 //! | `SoakTestAgent` (feature `soak`) | teste de longa duração com o MediaMTX |
 //!
 //! O `TestRunnerAgent` é a suíte em `tests/` + os testes de unidade de cada
 //! módulo, rodada pelo GitHub Actions (`cargo test`).
 
 pub mod auth_token;
+pub mod recorrencia;
 pub mod scheduler_golive;
 pub mod stream_metadata;
 

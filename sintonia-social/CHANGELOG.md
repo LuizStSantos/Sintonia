@@ -24,9 +24,22 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   Abre com dois cliques, já sobe a API do encoder e os agentes, e guarda a
   configuração e o banco na pasta do usuário. Usa a marca padrão do Sintonia
   ("Sintonia" em Space Grotesk com "Social" embaixo, igual ao Teleprompter e
-  ao Stream) e frases simples ("Entrar no ar", "Encerrar"). Há três modelos de
-  tela em avaliação (Lista simples, Passo a passo e Estúdio), trocados pela
-  faixa "Prévia".
+  ao Stream) e frases simples ("Entrar no ar", "Encerrar"). A tela escolhida é
+  o **passo a passo** (1 Conectar contas, 2 Criar a live, 3 Entrar no ar).
+- **Programa semanal** (`/api/recorrencias` e "Toda semana" no app): dias da
+  semana + hora. O agente de agendamento cria cada live um dia antes
+  (`RECORRENCIA_ANTECEDENCIA_HORAS`), sem duplicar, e ela entra sozinha no
+  horário. É só trocar o título e a descrição do dia em **Editar**. O programa
+  pode ser editado, pausado e apagado. Lives novas trazem `recorrencia_id`
+  (opcional).
+- No app: **Editar** uma live (título, descrição, visibilidade e a chave do
+  Instagram do dia) e **Usar de novo** uma live encerrada.
+- **Visibilidade no YouTube** (Pública, Não listada, Privada) ao criar e ao
+  editar. Na hora de entrar no ar, o app reaplica essa visibilidade antes do
+  `transition → live`. Assim a live não fica privada mesmo que o YouTube Studio
+  a tenha deixado assim ("deixar privado ao terminar").
+- Aviso "Falta 1 clique no Instagram", com explicação: a Meta não deixa
+  programa de fora iniciar a live do Instagram.
 - Pacotes no CI: Windows `.zip` com `Sintonia Social.exe` (ícone embutido),
   macOS `Sintonia Social.app` universal (Apple Silicon + Intel) e Linux
   `.tar.gz` com `.desktop` e `instalar.sh` (x64 e arm64).

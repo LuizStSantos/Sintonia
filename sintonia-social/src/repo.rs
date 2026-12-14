@@ -11,7 +11,8 @@ use crate::util::agora;
 macro_rules! cols_live {
     () => {
         "id, title, description, status, scheduled_at, auto_publish, privacy, \
-         golive_requested_at, went_live_at, ended_at, last_error, created_at, updated_at"
+         golive_requested_at, went_live_at, ended_at, last_error, created_at, updated_at, \
+         recorrencia_id"
     };
 }
 macro_rules! cols_target {
@@ -61,6 +62,7 @@ pub fn montar_view(l: LiveRow, t: &[TargetRow], revelar: bool) -> LiveView {
         created_at: l.created_at,
         updated_at: l.updated_at,
         targets: t.iter().map(|t| TargetView::de(t, revelar)).collect(),
+        recorrencia_id: l.recorrencia_id,
     }
 }
 
@@ -109,12 +111,14 @@ pub async fn inserir_live(
     auto_publish: bool,
     privacy: &str,
     plataformas: &[Platform],
+    ocorrencia: Option<(&str, DateTime<Utc>)>,
 ) -> AppResult<()> {
     let agora = agora();
     let mut tx = db.begin().await?;
     sqlx::query(
         "INSERT INTO lives (id, title, description, status, scheduled_at, auto_publish, privacy, \
-         created_at, updated_at) VALUES (?, ?, ?, 'ready', ?, ?, ?, ?, ?)",
+         created_at, updated_at, recorrencia_id, ocorrencia_em) \
+         VALUES (?, ?, ?, 'ready', ?, ?, ?, ?, ?, ?, ?)",
     )
     .bind(id)
     .bind(title)
@@ -124,6 +128,8 @@ pub async fn inserir_live(
     .bind(privacy)
     .bind(agora)
     .bind(agora)
+    .bind(ocorrencia.map(|(r, _)| r))
+    .bind(ocorrencia.map(|(_, em)| em))
     .execute(&mut *tx)
     .await?;
     for p in plataformas {
@@ -439,4 +445,115 @@ pub async fn salvar_instagram(
     .execute(db)
     .await?;
     Ok(())
+}
+
+// ---------------------------------------------------------------------------
+// Programas semanais (recorrências)
+// ---------------------------------------------------------------------------
+
+macro_rules! cols_rec {
+    () => {
+        "id, title, description, dias, hora, platforms, auto_publish, privacy, ativo, \
+         last_error, created_at, updated_at"
+    };
+}
+
+pub async fn recorrencias(db: &SqlitePool) -> AppResult<Vec<RecorrenciaRow>> {
+    Ok(sqlx::query_as::<_, RecorrenciaRow>(concat!(
+        "SELECT ",
+        cols_rec!(),
+        " FROM recorrencias ORDER BY hora, created_at"
+    ))
+    .fetch_all(db)
+    .await?)
+}
+
+pub async fn recorrencia(db: &SqlitePool, id: &str) -> AppResult<RecorrenciaRow> {
+    sqlx::query_as::<_, RecorrenciaRow>(concat!(
+        "SELECT ",
+        cols_rec!(),
+        " FROM recorrencias WHERE id = ?"
+    ))
+    .bind(id)
+    .fetch_optional(db)
+    .await?
+    .ok_or_else(|| AppError::NaoEncontrado(format!("programa semanal {id}")))
+}
+
+/// Grava (insere ou substitui) um programa semanal.
+pub async fn salvar_recorrencia(db: &SqlitePool, r: &RecorrenciaRow) -> AppResult<()> {
+    sqlx::query(
+        "INSERT INTO recorrencias (id, title, description, dias, hora, platforms, auto_publish, \
+         privacy, ativo, last_error, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) \
+         ON CONFLICT(id) DO UPDATE SET title = excluded.title, description = excluded.description, \
+         dias = excluded.dias, hora = excluded.hora, platforms = excluded.platforms, \
+         auto_publish = excluded.auto_publish, privacy = excluded.privacy, ativo = excluded.ativo, \
+         last_error = excluded.last_error, updated_at = excluded.updated_at",
+    )
+    .bind(&r.id)
+    .bind(&r.title)
+    .bind(&r.description)
+    .bind(&r.dias)
+    .bind(&r.hora)
+    .bind(&r.platforms)
+    .bind(r.auto_publish)
+    .bind(&r.privacy)
+    .bind(r.ativo)
+    .bind(&r.last_error)
+    .bind(r.created_at)
+    .bind(r.updated_at)
+    .execute(db)
+    .await?;
+    Ok(())
+}
+
+pub async fn marcar_erro_recorrencia(db: &SqlitePool, id: &str, erro: Option<&str>) {
+    let r = sqlx::query("UPDATE recorrencias SET last_error = ? WHERE id = ?")
+        .bind(erro)
+        .bind(id)
+        .execute(db)
+        .await;
+    if let Err(e) = r {
+        tracing::warn!(erro = %e, id, "não consegui gravar o erro do programa semanal");
+    }
+}
+
+pub async fn apagar_recorrencia(db: &SqlitePool, id: &str) -> AppResult<()> {
+    let r = sqlx::query("DELETE FROM recorrencias WHERE id = ?")
+        .bind(id)
+        .execute(db)
+        .await?;
+    if r.rows_affected() == 0 {
+        return Err(AppError::NaoEncontrado(format!("programa semanal {id}")));
+    }
+    Ok(())
+}
+
+/// Já existe live para esta ocorrência?
+pub async fn ocorrencia_existe(
+    db: &SqlitePool,
+    rec_id: &str,
+    em: DateTime<Utc>,
+) -> AppResult<bool> {
+    let n: (i64,) =
+        sqlx::query_as("SELECT COUNT(*) FROM lives WHERE recorrencia_id = ? AND ocorrencia_em = ?")
+            .bind(rec_id)
+            .bind(em)
+            .fetch_one(db)
+            .await?;
+    Ok(n.0 > 0)
+}
+
+/// Pausou ou apagou o programa: as ocorrências que ainda não começaram deixam
+/// de entrar no ar sozinhas (ficam na lista para o operador decidir).
+pub async fn desligar_ocorrencias_futuras(db: &SqlitePool, rec_id: &str) -> AppResult<u64> {
+    let r = sqlx::query(
+        "UPDATE lives SET auto_publish = 0, updated_at = ? WHERE recorrencia_id = ? \
+         AND status IN ('scheduled', 'ready') AND auto_publish = 1",
+    )
+    .bind(agora())
+    .bind(rec_id)
+    .execute(db)
+    .await?;
+    Ok(r.rows_affected())
 }

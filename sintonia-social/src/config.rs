@@ -53,6 +53,8 @@ pub struct Config {
     pub token_refresh_margin_secs: i64,
     /// `active-targets` inclui lives agendadas até este tempo à frente.
     pub encoder_lookahead_minutes: i64,
+    /// Com quanta antecedência criar a live de um programa semanal.
+    pub recorrencia_antecedencia_horas: i64,
 }
 
 fn var(nome: &str) -> Option<String> {
@@ -114,6 +116,7 @@ impl Config {
             token_refresh_interval_secs: 60,
             token_refresh_margin_secs: 600,
             encoder_lookahead_minutes: 120,
+            recorrencia_antecedencia_horas: 24,
         }
     }
 
@@ -153,6 +156,10 @@ impl Config {
             var_num("TOKEN_REFRESH_MARGIN_SECS", c.token_refresh_margin_secs)?;
         c.encoder_lookahead_minutes =
             var_num("ENCODER_LOOKAHEAD_MINUTES", c.encoder_lookahead_minutes)?;
+        c.recorrencia_antecedencia_horas = var_num(
+            "RECORRENCIA_ANTECEDENCIA_HORAS",
+            c.recorrencia_antecedencia_horas,
+        )?;
         c.validar()?;
         Ok(c)
     }

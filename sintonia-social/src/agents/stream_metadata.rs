@@ -31,7 +31,7 @@ pub struct DestinoInstagram {
 }
 
 /// Corpo de `POST /api/lives`.
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize)]
 pub struct NovaLive {
     pub title: String,
     #[serde(default)]
@@ -48,6 +48,9 @@ pub struct NovaLive {
     /// Destino opcional do Instagram (Live Producer).
     #[serde(default)]
     pub instagram: Option<DestinoInstagram>,
+    /// Programa semanal + horário oficial da ocorrência (só uso interno).
+    #[serde(skip)]
+    pub ocorrencia: Option<(String, DateTime<Utc>)>,
 }
 
 /// Corpo de `PATCH /api/lives/{id}`.
@@ -59,6 +62,9 @@ pub struct AlteracaoLive {
     pub scheduled_at: Option<DateTime<Utc>>,
     pub auto_publish: Option<bool>,
     pub instagram: Option<DestinoInstagram>,
+    /// Visibilidade no YouTube: `public`, `unlisted` ou `private`.
+    #[serde(default)]
+    pub privacy: Option<String>,
 }
 
 #[derive(Clone)]
@@ -181,6 +187,7 @@ impl StreamMetadataAgent {
             n.auto_publish,
             &privacy,
             &plataformas,
+            n.ocorrencia.as_ref().map(|(r, em)| (r.as_str(), *em)),
         )
         .await?;
         repo::evento(&self.db, &id, "criada", None).await;
@@ -426,6 +433,12 @@ impl StreamMetadataAgent {
         validar_texto(&title, &description)?;
         let scheduled_at = a.scheduled_at.map(trunc).or(atual.scheduled_at);
         let auto_publish = a.auto_publish.unwrap_or(atual.auto_publish);
+        let privacy = a.privacy.unwrap_or(atual.privacy.clone());
+        if !PRIVACIDADES.contains(&privacy.as_str()) {
+            return Err(AppError::Validacao(
+                "privacy deve ser public, unlisted ou private".into(),
+            ));
+        }
         if auto_publish && scheduled_at.is_none() {
             return Err(AppError::Validacao(
                 "auto_publish precisa de scheduled_at".into(),
@@ -437,12 +450,13 @@ impl StreamMetadataAgent {
         };
         sqlx::query(
             "UPDATE lives SET title = ?, description = ?, scheduled_at = ?, auto_publish = ?, \
-             updated_at = ? WHERE id = ?",
+             privacy = ?, updated_at = ? WHERE id = ?",
         )
         .bind(&title)
         .bind(&description)
         .bind(scheduled_at)
         .bind(auto_publish)
+        .bind(&privacy)
         .bind(agora())
         .bind(live_id)
         .execute(&self.db)
@@ -460,8 +474,9 @@ impl StreamMetadataAgent {
         }
         let mudou_texto = title != atual.title || description != atual.description;
         let mudou_hora = scheduled_at != atual.scheduled_at;
-        if mudou_texto || mudou_hora {
-            self.propagar(live_id, &title, &description, scheduled_at, &atual.privacy)
+        let mudou_privacidade = privacy != atual.privacy;
+        if mudou_texto || mudou_hora || mudou_privacidade {
+            self.propagar(live_id, &title, &description, scheduled_at, &privacy)
                 .await;
         }
         // Reavalia agendada × pronta se o horário mudou antes de liberar.

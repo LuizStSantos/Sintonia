@@ -156,12 +156,38 @@ impl YouTubeClient {
                 "description": d.description,
                 "scheduledStartTime": rfc3339(d.scheduled_at),
             },
+            "status": { "privacyStatus": d.privacy, "selfDeclaredMadeForKids": false },
         });
         let _: Value = enviar(
             self.http
                 .put(self.url("liveBroadcasts"))
                 .bearer_auth(token)
-                .query(&[("part", "snippet")])
+                .query(&[("part", "snippet,status")])
+                .json(&corpo),
+            3,
+        )
+        .await?;
+        Ok(())
+    }
+
+    /// Só a visibilidade (`public`, `unlisted`, `private`). Usado na hora de
+    /// entrar no ar: o YouTube Studio pode ter deixado a transmissão privada
+    /// (ex.: "deixar privado ao terminar" numa live reaproveitada).
+    pub async fn definir_privacidade(
+        &self,
+        token: &str,
+        id: &str,
+        privacy: &str,
+    ) -> Result<(), PlatformError> {
+        let corpo = json!({
+            "id": id,
+            "status": { "privacyStatus": privacy, "selfDeclaredMadeForKids": false },
+        });
+        let _: Value = enviar(
+            self.http
+                .put(self.url("liveBroadcasts"))
+                .bearer_auth(token)
+                .query(&[("part", "status")])
                 .json(&corpo),
             3,
         )

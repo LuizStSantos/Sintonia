@@ -356,6 +356,55 @@ async fn atualiza_titulo_e_propaga() {
     assert_eq!(c.sim.contador("fb_live_alterar"), 1);
 }
 
+#[tokio::test]
+async fn visibilidade_do_youtube_e_reaplicada_ao_entrar_no_ar() {
+    let c = Ctx::conectado().await;
+    // Padrão: pública.
+    let (_, v) = c
+        .admin(Method::POST, "/api/lives", Some(nova("Jornal")))
+        .await;
+    assert_eq!(v["privacy"], "public");
+    let id = v["id"].as_str().unwrap().to_string();
+
+    // Trocar para "não listada" chega ao YouTube.
+    let (s, v) = c
+        .admin(
+            Method::PATCH,
+            &format!("/api/lives/{id}"),
+            Some(json!({"privacy": "unlisted"})),
+        )
+        .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(v["privacy"], "unlisted");
+    assert_eq!(c.sim.contador("yt_privacidade_unlisted"), 1);
+
+    // Valor inválido: 422 e nada muda.
+    let (s, _) = c
+        .admin(
+            Method::PATCH,
+            &format!("/api/lives/{id}"),
+            Some(json!({"privacy": "aberta"})),
+        )
+        .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+
+    // De volta para pública; ao entrar no ar o app reaplica a visibilidade
+    // antes da transição (a live pode ter ficado privada no YouTube Studio).
+    c.admin(
+        Method::PATCH,
+        &format!("/api/lives/{id}"),
+        Some(json!({"privacy": "public"})),
+    )
+    .await;
+    let antes = c.sim.contador("yt_privacidade_public");
+    let (s, v) = c
+        .admin(Method::POST, &format!("/api/lives/{id}/go-live"), None)
+        .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(alvo(&v, "youtube")["status"], "live");
+    assert_eq!(c.sim.contador("yt_privacidade_public"), antes + 1);
+}
+
 // ----------------------------------------------------------- instagram ----
 
 #[tokio::test]
@@ -694,4 +743,129 @@ async fn soak_status_sem_execucao() {
 async fn migracoes_podem_rodar_de_novo() {
     let c = Ctx::novo().await;
     sintonia_social::db::migrar(&c.state.db).await.unwrap();
+}
+
+// ---------------------------------------------------------------------------
+// Programas semanais (recorrências)
+// ---------------------------------------------------------------------------
+
+#[tokio::test]
+async fn programa_semanal_cria_a_proxima_live_uma_vez_so() {
+    // Janela de 8 dias: a próxima ocorrência sempre cabe.
+    let c = Ctx::com(SimConfig::default(), |cfg| {
+        cfg.recorrencia_antecedencia_horas = 24 * 8
+    })
+    .await;
+    c.conectar().await;
+    let (st, r) = c
+        .admin(
+            Method::POST,
+            "/api/recorrencias",
+            Some(json!({
+                "title": "Jornal da Manhã",
+                "description": "Ao vivo",
+                "dias": [1, 2, 3, 4, 5, 6, 7],
+                "hora": "7:30",
+            })),
+        )
+        .await;
+    assert_eq!(st, StatusCode::CREATED, "{r}");
+    assert_eq!(r["hora"], "07:30");
+    assert_eq!(r["ativo"], true);
+    assert!(r["proxima"].is_string());
+    let rec_id = r["id"].as_str().unwrap().to_string();
+
+    // A criação já gerou a live da próxima ocorrência.
+    let (_, lives) = c.admin(Method::GET, "/api/lives", None).await;
+    let lives = lives.as_array().unwrap();
+    assert_eq!(lives.len(), 1);
+    let live = &lives[0];
+    assert_eq!(live["recorrencia_id"], rec_id.as_str());
+    assert_eq!(live["title"], "Jornal da Manhã");
+    assert_eq!(live["auto_publish"], true);
+    assert_eq!(live["scheduled_at"], r["proxima"]);
+    assert_eq!(alvo(live, "youtube")["status"], "ready");
+
+    // Rodadas seguintes não duplicam.
+    c.state.agendador.rodada().await.unwrap();
+    c.state.agendador.rodada().await.unwrap();
+    let (_, lives) = c.admin(Method::GET, "/api/lives", None).await;
+    assert_eq!(lives.as_array().unwrap().len(), 1);
+
+    // Mudar só o título daquela live não cria outra.
+    let uri = format!("/api/lives/{}", live["id"].as_str().unwrap());
+    let (st, _) = c
+        .admin(
+            Method::PATCH,
+            &uri,
+            Some(json!({"title": "Jornal da Manhã — especial"})),
+        )
+        .await;
+    assert_eq!(st, StatusCode::OK);
+    c.state.agendador.rodada().await.unwrap();
+    let (_, lives) = c.admin(Method::GET, "/api/lives", None).await;
+    assert_eq!(lives.as_array().unwrap().len(), 1);
+
+    // Pausar: a live futura deixa de entrar no ar sozinha.
+    let (st, r) = c
+        .admin(
+            Method::PATCH,
+            &format!("/api/recorrencias/{rec_id}"),
+            Some(json!({"ativo": false})),
+        )
+        .await;
+    assert_eq!(st, StatusCode::OK);
+    assert!(r["proxima"].is_null());
+    let (_, l) = c.admin(Method::GET, &uri, None).await;
+    assert_eq!(l["auto_publish"], false);
+
+    // Apagar: a live continua, sem o vínculo.
+    let (st, _) = c
+        .admin(Method::DELETE, &format!("/api/recorrencias/{rec_id}"), None)
+        .await;
+    assert_eq!(st, StatusCode::NO_CONTENT);
+    let (_, l) = c.admin(Method::GET, &uri, None).await;
+    assert!(l["recorrencia_id"].is_null());
+    let (_, todas) = c.admin(Method::GET, "/api/recorrencias", None).await;
+    assert_eq!(todas.as_array().unwrap().len(), 0);
+}
+
+#[tokio::test]
+async fn programa_semanal_fora_da_janela_ainda_nao_cria_live() {
+    // Antecedência de 0 h: nada entra na janela.
+    let c = Ctx::com(SimConfig::default(), |cfg| {
+        cfg.recorrencia_antecedencia_horas = 0
+    })
+    .await;
+    c.conectar().await;
+    let (st, _) = c
+        .admin(
+            Method::POST,
+            "/api/recorrencias",
+            Some(json!({"title": "Esporte", "dias": [6], "hora": "15:00"})),
+        )
+        .await;
+    assert_eq!(st, StatusCode::CREATED);
+    c.state.agendador.rodada().await.unwrap();
+    let (_, lives) = c.admin(Method::GET, "/api/lives", None).await;
+    assert_eq!(lives.as_array().unwrap().len(), 0);
+}
+
+#[tokio::test]
+async fn programa_semanal_valida_dias_hora_e_redes() {
+    let c = Ctx::conectado().await;
+    for corpo in [
+        json!({"title": "X", "dias": [], "hora": "10:00"}),
+        json!({"title": "X", "dias": [9], "hora": "10:00"}),
+        json!({"title": "X", "dias": [1], "hora": "25:00"}),
+        json!({"title": "X", "dias": [1], "hora": "10:00", "platforms": ["instagram"]}),
+        json!({"title": "", "dias": [1], "hora": "10:00"}),
+    ] {
+        let (st, r) = c
+            .admin(Method::POST, "/api/recorrencias", Some(corpo.clone()))
+            .await;
+        assert_eq!(st, StatusCode::UNPROCESSABLE_ENTITY, "{corpo} → {r}");
+    }
+    let (st, _) = c.req(Method::GET, "/api/recorrencias", None, None).await;
+    assert_eq!(st, StatusCode::UNAUTHORIZED);
 }
