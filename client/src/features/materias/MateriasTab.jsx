@@ -199,6 +199,7 @@ export function MateriasTab({ items, onCreate, onUpdate, onDelete, canEdit = tru
             <option value="Stand Up">Stand Up</option>
             <option value="Sonora">Sonora</option>
             <option value="NC">NC</option>
+            <option value="NV">NV</option>
             <option value="PG">PG</option>
           </Select>
         </Field>

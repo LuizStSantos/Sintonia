@@ -15,7 +15,7 @@ aba, não esse comportamento comum.
 ## Matérias
 Cadastro das matérias/VTs que entram no jornal: retranca (título), cabeça
 (texto lido pelo apresentador antes do VT), repórter, tipo (VT, VT Completo,
-Stand Up, Sonora, NC, PG), duração e status (Redação → Edição → Pronto).
+Stand Up, Sonora, NC, NV, PG), duração e status (Redação → Edição → Pronto).
 
 **Campos só com números**: todo campo numérico do sistema recusa letras e
 símbolos (inclusive ao colar) e formata sozinho enquanto você digita:
