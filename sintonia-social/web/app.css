@@ -1,0 +1,156 @@
+/* Sintonia Social — painel.
+   Identidade visual do ecossistema Sintonia (mesmos tokens de
+   Sintonia/client/src/styles/index.css, Sintonia Stream e Teleprompter):
+   tema escuro padrão + tema claro (data-theme="claro"), fontes Space Grotesk
+   (títulos), IBM Plex Sans (texto) e IBM Plex Mono (horários/chaves).
+   Regra: cor SÓ por variável — os valores ficam nos blocos :root abaixo
+   (conferido por web/scripts/verificar-css.mjs no CI). */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg:#14161A;
+  --panel:#1B1E24;
+  --panel-2:#21252C;
+  --border:#2A2E37;
+  --text:#F0F1F3;
+  --text-dim:#9096A1;
+  --text-dimmer:#5D636F;
+  --red:#E4372B;
+  --red-hover:#C62F24;
+  --amber:#E8A93A;
+  --green:#4CAF6D;
+  --blue:#4C8BE8;
+  --on-accent:#FFFFFF;
+  /* Badges (iguais aos .badge-* do Sintonia) */
+  --badge-green-bg:#173125; --badge-green-fg:#5FD394; --badge-green-bd:#25502F;
+  --badge-amber-bg:#33260F; --badge-amber-fg:#E8A93A; --badge-amber-bd:#5A4419;
+  --badge-red-bg:#341715;   --badge-red-fg:#F2685F;   --badge-red-bd:#5C2320;
+  --badge-blue-bg:#132A3E;  --badge-blue-fg:#5FA8E8;  --badge-blue-bd:#1E4463;
+  --badge-purple-bg:#2A1F3F;--badge-purple-fg:#B79BF0;--badge-purple-bd:#443465;
+  --badge-gray-bg:#22262E;  --badge-gray-fg:#9096A1;  --badge-gray-bd:#2E333D;
+  color-scheme:dark;
+}
+:root[data-theme="claro"]{
+  --bg:#F4F5F7;
+  --panel:#FFFFFF;
+  --panel-2:#ECEEF1;
+  --border:#C7CBD1;
+  --text:#15171B;
+  --text-dim:#464B54;
+  --text-dimmer:#6B7078;
+  --red:#C22A1F;
+  --red-hover:#A8241A;
+  --amber:#96650E;
+  --green:#1E7A45;
+  --blue:#1D5FC2;
+  --badge-green-bg:#DDF3E5; --badge-green-fg:#1E7A45; --badge-green-bd:#9ED3B2;
+  --badge-amber-bg:#FBEFD3; --badge-amber-fg:#8A5A06; --badge-amber-bd:#E3C27E;
+  --badge-red-bg:#FBE0DD;   --badge-red-fg:#B3261E;   --badge-red-bd:#EBA9A3;
+  --badge-blue-bg:#DCEBFA;  --badge-blue-fg:#1B5FA8;  --badge-blue-bd:#9CC3EA;
+  --badge-purple-bg:#EBE4FA;--badge-purple-fg:#5B3DB0;--badge-purple-bd:#C4B3EA;
+  --badge-gray-bg:#ECEEF2;  --badge-gray-fg:#555B66;  --badge-gray-bd:#CDD1D9;
+  color-scheme:light;
+}
+
+*, *::before, *::after{ box-sizing:border-box; }
+html, body{ margin:0; padding:0; }
+body{ font-family:'IBM Plex Sans', system-ui, sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
+*{ scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+[hidden]{ display:none !important; }
+
+/* Estrutura (igual ao Sintonia: sidebar 236px + conteúdo) */
+.app-shell{ display:flex; min-height:100vh; }
+.sidebar{ width:236px; flex-shrink:0; background:var(--panel); border-right:1px solid var(--border); display:flex; flex-direction:column; padding:20px 16px; height:100vh; position:sticky; top:0; }
+.brand{ display:flex; align-items:center; gap:10px; padding:0 4px 22px; border-bottom:1px solid var(--border); margin-bottom:18px; }
+.brand-icon{ flex-shrink:0; display:block; }
+.brand-title{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:14.5px; line-height:1.2; }
+.brand-sub{ font-size:11.5px; color:var(--text-dimmer); margin-top:2px; }
+.nav{ display:flex; flex-direction:column; gap:2px; flex:1; }
+.nav-item{ display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:7px; background:transparent; border:none; color:var(--text-dim); font-size:13.5px; font-family:inherit; cursor:pointer; text-align:left; border-left:2px solid transparent; }
+.nav-item:hover{ background:var(--panel-2); color:var(--text); }
+.nav-item.active{ background:var(--panel-2); color:var(--text); border-left:2px solid var(--red); }
+.nav-item svg{ width:17px; height:17px; }
+.sidebar-foot{ border-top:1px solid var(--border); padding-top:14px; display:flex; flex-direction:column; gap:8px; }
+.clock{ font-family:'IBM Plex Mono', monospace; font-size:20px; color:var(--text); }
+.clock small{ display:block; font-family:'IBM Plex Sans', sans-serif; font-size:11.5px; color:var(--text-dimmer); }
+
+.main{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.topbar{ display:flex; align-items:center; gap:12px; padding:22px 32px 4px; }
+.topbar h1{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:22px; margin:0; }
+.topbar .spacer{ flex:1; }
+.content{ padding:16px 32px 40px; display:flex; flex-direction:column; gap:18px; }
+
+/* Cartões e grade */
+.card{ background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px 20px; }
+.card h2{ font-family:'Space Grotesk', sans-serif; font-size:15px; font-weight:600; margin:0 0 12px; display:flex; align-items:center; gap:8px; }
+.card p{ color:var(--text-dim); margin:6px 0; line-height:1.5; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
+.stat-label{ font-size:12px; color:var(--text-dimmer); }
+.stat-value{ font-family:'Space Grotesk', sans-serif; font-size:24px; font-weight:600; }
+
+/* Formulários */
+label{ display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--text-dim); }
+input, textarea, select{ background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:9px 12px; color:var(--text); font-family:inherit; font-size:13.5px; }
+:root[data-theme="claro"] input, :root[data-theme="claro"] textarea, :root[data-theme="claro"] select{ border-width:1.5px; }
+input:focus, textarea:focus, select:focus{ outline:none; border-color:var(--blue); }
+textarea{ min-height:90px; resize:vertical; }
+.form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.form-grid .full{ grid-column:1 / -1; }
+.check{ flex-direction:row; align-items:center; gap:8px; color:var(--text); font-size:13.5px; }
+.check input{ accent-color:var(--red); width:16px; height:16px; }
+.row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.contador{ align-self:flex-end; font-size:11.5px; color:var(--text-dimmer); font-family:'IBM Plex Mono', monospace; }
+.mono{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; }
+
+/* Botões (iguais ao Sintonia) */
+.btn-primary{ display:inline-flex; align-items:center; gap:6px; background:var(--red); color:var(--on-accent); border:none; border-radius:8px; padding:9px 15px; font-family:inherit; font-size:13.5px; font-weight:500; cursor:pointer; white-space:nowrap; text-decoration:none; }
+.btn-primary:hover{ background:var(--red-hover); }
+.btn-ghost{ display:inline-flex; align-items:center; gap:6px; background:transparent; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:9px 15px; font-family:inherit; font-size:13.5px; cursor:pointer; white-space:nowrap; }
+.btn-ghost:hover{ background:var(--panel-2); }
+.btn-ghost.danger{ color:var(--red); border-color:var(--red); }
+.btn-sm{ padding:6px 11px; font-size:12.5px; }
+button:disabled{ opacity:.5; cursor:not-allowed; }
+
+/* Badges de status (mesmas classes do Sintonia) */
+.badge{ padding:3px 10px; border-radius:20px; font-size:12.5px; font-weight:500; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; border:1px solid transparent; }
+.badge svg{ width:13px; height:13px; }
+.badge-green{ background:var(--badge-green-bg); color:var(--badge-green-fg); border-color:var(--badge-green-bd); }
+.badge-amber{ background:var(--badge-amber-bg); color:var(--badge-amber-fg); border-color:var(--badge-amber-bd); }
+.badge-red{ background:var(--badge-red-bg); color:var(--badge-red-fg); border-color:var(--badge-red-bd); }
+.badge-blue{ background:var(--badge-blue-bg); color:var(--badge-blue-fg); border-color:var(--badge-blue-bd); }
+.badge-purple{ background:var(--badge-purple-bg); color:var(--badge-purple-fg); border-color:var(--badge-purple-bd); }
+.badge-gray{ background:var(--badge-gray-bg); color:var(--badge-gray-fg); border-color:var(--badge-gray-bd); }
+/* Tally "no ar": vermelho cheio, como o Program do Sintonia Stream */
+.badge-live{ background:var(--red); color:var(--on-accent); border-color:var(--red); font-weight:600; letter-spacing:.02em; }
+.badge-live::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--on-accent); animation:pulsar 1.2s ease-in-out infinite; }
+@keyframes pulsar{ 50%{ opacity:.3; } }
+
+/* Tabela */
+.table-wrap{ background:var(--panel); border:1px solid var(--border); border-radius:10px; overflow-x:auto; }
+table{ width:100%; border-collapse:collapse; }
+th{ text-align:left; font-size:12px; font-weight:500; color:var(--text-dimmer); padding:11px 14px; border-bottom:1px solid var(--border); white-space:nowrap; }
+td{ padding:11px 14px; border-bottom:1px solid var(--border); vertical-align:middle; font-size:13.5px; }
+tr:last-child td{ border-bottom:none; }
+.title-cell{ font-weight:500; }
+.title-cell small{ display:block; color:var(--text-dimmer); font-weight:400; margin-top:2px; }
+.destinos{ display:flex; gap:6px; flex-wrap:wrap; }
+.vazio{ text-align:center; color:var(--text-dimmer); padding:28px; }
+
+/* Avisos */
+.aviso{ border:1px solid var(--badge-amber-bd); background:var(--badge-amber-bg); color:var(--badge-amber-fg); border-radius:8px; padding:10px 12px; font-size:13px; line-height:1.45; }
+.erro{ border:1px solid var(--badge-red-bd); background:var(--badge-red-bg); color:var(--badge-red-fg); border-radius:8px; padding:10px 12px; font-size:13px; }
+.toast{ position:fixed; right:22px; bottom:22px; background:var(--panel-2); border:1px solid var(--border); border-left:3px solid var(--green); border-radius:8px; padding:12px 16px; max-width:420px; box-shadow:0 8px 24px var(--bg); }
+.toast.falha{ border-left-color:var(--red); }
+pre{ background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px; overflow-x:auto; font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--text); }
+
+/* Login e página de retorno do OAuth */
+.tela-login, body.retorno{ min-height:100vh; display:flex; align-items:center; justify-content:center; }
+.tela-login .card, body.retorno .card{ width:min(420px, 92vw); display:flex; flex-direction:column; gap:14px; }
+
+@media (max-width: 860px){
+  .app-shell{ flex-direction:column; }
+  .sidebar{ width:100%; height:auto; position:static; }
+  .nav{ flex-direction:row; flex-wrap:wrap; }
+  .form-grid{ grid-template-columns:1fr; }
+  .topbar, .content{ padding-left:16px; padding-right:16px; }
+}

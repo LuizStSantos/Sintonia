@@ -6,6 +6,13 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado
+- **Sintonia Social** (`sintonia-social/`): projeto novo, em Rust, separado do
+  servidor Node e do cliente React. Controla as transmissões ao vivo no
+  YouTube, no Facebook e no Instagram e entrega URL e Stream Key ao software
+  estilo vMix. Tem CI próprio (`.github/workflows/sintonia-social.yml`), que só
+  roda quando a pasta muda. Detalhes em `sintonia-social/README.md`.
+
 ## [1.48.0] — 2026-12-07
 
 Cliente 1.48.0 · servidor 1.27.0

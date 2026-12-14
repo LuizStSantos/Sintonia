@@ -1,0 +1,77 @@
+# Soak de longa duração do Sintonia Social com MediaMTX.
+# Roda todo domingo e sob demanda (Actions → Soak → Run workflow).
+# O MediaMTX só existe aqui: a produção não depende dele.
+name: Soak
+
+on:
+  schedule:
+    # Domingo 05:41 UTC (02:41 em Brasília).
+    - cron: "41 5 * * 0"
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: Duração do soak (minutos)
+        default: "60"
+      taxa_falha:
+        description: Falhas injetadas nas plataformas simuladas (0 a 1)
+        default: "0.05"
+      sistemas:
+        description: Onde rodar
+        type: choice
+        options: [linux, todos]
+        default: linux
+
+concurrency:
+  group: soak
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_TOOLCHAIN: "1.97.0"
+  MEDIAMTX_VERSION: "1.21.4"
+  MINUTOS: ${{ inputs.minutos || '60' }}
+  TAXA_FALHA: ${{ inputs.taxa_falha || '0.05' }}
+
+jobs:
+  soak:
+    name: Soak (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        # Linux sempre; Windows e macOS quando pedir "todos".
+        os: ${{ fromJSON(inputs.sistemas == 'todos' && '["ubuntu-24.04","windows-latest","macos-latest"]' || '["ubuntu-24.04"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: soak-${{ matrix.os }}
+      - name: ffmpeg
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: MediaMTX
+        shell: bash
+        run: ./soak/mediamtx.sh "$RUNNER_TEMP/mediamtx" "$MEDIAMTX_VERSION"
+      - name: Soak
+        shell: bash
+        run: >
+          cargo run --release --locked --features soak -- soak
+          --minutos "$MINUTOS" --taxa-falha "$TAXA_FALHA"
+          --concorrencia 6 --pollers 8 ${{ runner.os == 'Linux' && '--ffmpeg' || '' }}
+          --saida soak-saida
+      - name: Resumo
+        if: always()
+        shell: bash
+        run: cat soak-saida/relatorio.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: soak-${{ matrix.os }}
+          path: |
+            soak-saida/relatorio.*
+            soak-saida/soak.db
+            ${{ runner.temp }}/mediamtx/mediamtx.log

@@ -1,0 +1,59 @@
+[package]
+name = "sintonia-social"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Sintonia Social — controle de transmissões ao vivo (YouTube, Facebook e Instagram) e API de destinos para o encoder"
+license = "LicenseRef-Proprietary"
+publish = false
+default-run = "sintonia-social"
+
+[features]
+default = []
+# Teste soak de longa duração (usa o MediaMTX como alvo de ingestão).
+# Fica FORA do build de produção: `cargo run --release --features soak -- soak`.
+soak = ["dep:hdrhistogram", "dep:sysinfo"]
+
+[dependencies]
+anyhow = "1.0.105"
+axum = "0.8.9"
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "std", "serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+dotenvy = "0.15.7"
+fastrand = "2"
+# TLS só em Rust (rustls), igual em Windows, macOS e Linux. No reqwest 0.13 a
+# antiga feature `rustls-tls` passou a se chamar `rustls`.
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "form", "query", "rustls", "http2"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+# SQLite embutido (compilado junto): nada para instalar em nenhum sistema.
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "sqlite", "chrono", "migrate", "macros", "derive"] }
+thiserror = "2.0.21"
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "net", "time", "signal", "sync", "process"] }
+tower-http = { version = "0.7.1", features = ["trace"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+url = "2.5.9"
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+
+# Só no soak
+hdrhistogram = { version = "7.6.0", default-features = false, optional = true }
+sysinfo = { version = "0.40.5", default-features = false, features = ["system"], optional = true }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+tower = { version = "0.5.3", features = ["util"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = "debuginfo"

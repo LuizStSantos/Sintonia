@@ -1,0 +1,55 @@
+# MediaMTX SÓ para o teste soak do Sintonia Social (nunca em produção).
+# Faz o papel de "YouTube/Facebook/Instagram" do lado da ingestão: o encoder
+# de teste (ffmpeg) publica na URL + Stream Key que a API entregou, e o
+# SoakTestAgent confere pela Control API que o caminho ficou "ready".
+#
+# Versão testada: 1.21.x (variável MEDIAMTX_VERSION nos scripts/workflows).
+
+logLevel: info
+logDestinations: [stdout]
+
+# Control API (saúde, caminhos, conexões, kick) — só no próprio computador.
+api: yes
+apiAddress: 127.0.0.1:9997
+
+# Métricas Prometheus (opcional, útil para acompanhar soaks longos).
+metrics: yes
+metricsAddress: 127.0.0.1:9998
+
+# Protocolos de ingestão/leitura usados no soak.
+rtmp: yes
+rtmpAddress: :1935
+rtsp: yes
+rtspAddress: :8554
+srt: yes
+srtAddress: :8890
+
+# O soak não usa estes.
+hls: no
+webrtc: no
+
+# Sem senha (só 127.0.0.1 no CI/soak).
+authMethod: internal
+authInternalUsers:
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: publish
+      - action: read
+      - action: playback
+  - user: any
+    pass:
+    ips: ['127.0.0.1', '::1']
+    permissions:
+      - action: api
+      - action: metrics
+
+pathDefaults:
+  # Um novo publicador no mesmo caminho derruba o antigo (o stream fixo do
+  # YouTube usa a mesma chave em todas as lives).
+  overridePublisher: yes
+
+paths:
+  # Qualquer caminho: youtube/<chave>, rtmp/<chave do Facebook>, instagram/<chave>...
+  all_others:

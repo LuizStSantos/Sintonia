@@ -1,0 +1,13 @@
+{
+  "name": "sintonia-social-web",
+  "private": true,
+  "description": "Painel do Sintonia Social (HTML/CSS/JS sem build) — testes e verificações em Node.js 24",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "verificar": "node scripts/verificar-css.mjs && node scripts/verificar-api.mjs"
+  }
+}

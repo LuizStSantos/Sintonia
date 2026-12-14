@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sintonia Social</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script>
+    // Tema antes de desenhar (mesma chave do Sintonia: "sintonia:theme").
+    try { if (localStorage.getItem("sintonia:theme") === "claro") document.documentElement.setAttribute("data-theme", "claro"); } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Login: token do painel (ADMIN_TOKEN do .env) -->
+  <div class="tela-login" id="tela-login" hidden>
+    <form class="card" id="form-login">
+      <div class="brand" style="border:none;margin:0;padding:0">
+        <img class="brand-icon" src="/favicon.svg" width="36" height="36" alt="">
+        <div><div class="brand-title">Sintonia Social</div><div class="brand-sub">Transmissões ao vivo</div></div>
+      </div>
+      <label>Token do painel (ADMIN_TOKEN)
+        <input type="password" id="login-token" autocomplete="current-password" required>
+      </label>
+      <div class="erro" id="login-erro" hidden></div>
+      <button class="btn-primary" type="submit">Entrar</button>
+    </form>
+  </div>
+
+  <div class="app-shell" id="app" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-icon" src="/favicon.svg" width="36" height="36" alt="">
+        <div><div class="brand-title">Sintonia Social</div><div class="brand-sub">Transmissões ao vivo</div></div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-aba="lives">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+          Lives
+        </button>
+        <button class="nav-item" data-aba="contas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Contas
+        </button>
+        <button class="nav-item" data-aba="encoder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          Encoder (vMix)
+        </button>
+        <button class="nav-item" data-aba="soak">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Teste soak
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="clock"><span id="relogio">--:--:--</span><small id="data-hoje"></small></div>
+        <button class="btn-ghost btn-sm" id="btn-tema" type="button">Tema claro</button>
+        <button class="btn-ghost btn-sm" id="btn-sair" type="button">Sair</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- ============================ LIVES ============================ -->
+      <section data-painel="lives">
+        <div class="topbar"><h1>Lives</h1><div class="spacer"></div>
+          <button class="btn-primary" id="btn-nova" type="button">+ Nova live</button></div>
+        <div class="content">
+          <form class="card" id="form-live" hidden>
+            <h2>Nova live</h2>
+            <div class="form-grid">
+              <label class="full">Título
+                <input id="f-title" maxlength="100" required placeholder="Ex.: Jornal do Meio-Dia — edição de hoje">
+                <span class="contador" id="c-title">0/100</span>
+              </label>
+              <label class="full">Descrição
+                <textarea id="f-description" maxlength="5000" placeholder="Texto que aparece no YouTube e no Facebook"></textarea>
+                <span class="contador" id="c-description">0/5000</span>
+              </label>
+              <label>Data e hora (opcional)
+                <input type="datetime-local" id="f-scheduled">
+              </label>
+              <label>Privacidade no YouTube
+                <select id="f-privacy">
+                  <option value="">Padrão do servidor</option>
+                  <option value="public">Pública</option>
+                  <option value="unlisted">Não listada</option>
+                  <option value="private">Privada</option>
+                </select>
+              </label>
+              <label class="check full"><input type="checkbox" id="f-auto"> Liberar automaticamente no horário</label>
+              <div class="full row">
+                <label class="check"><input type="checkbox" id="f-youtube" checked> YouTube</label>
+                <label class="check"><input type="checkbox" id="f-facebook" checked> Facebook</label>
+                <label class="check"><input type="checkbox" id="f-instagram"> Instagram</label>
+              </div>
+              <div class="full" id="bloco-instagram" hidden>
+                <div class="aviso" id="aviso-instagram"></div>
+                <div class="form-grid" style="margin-top:12px">
+                  <label>URL do servidor (Live Producer)
+                    <input id="f-ig-url" placeholder="rtmps://edgetee-upload-...fbcdn.net:443/rtmp/">
+                  </label>
+                  <label>Stream Key (Live Producer)
+                    <input id="f-ig-key" type="password" autocomplete="off">
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="erro" id="form-erros" hidden style="margin-top:12px"></div>
+            <div class="row" style="margin-top:14px">
+              <button class="btn-primary" type="submit">Criar live</button>
+              <button class="btn-ghost" type="button" id="btn-cancelar">Cancelar</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Título</th><th>Horário</th><th>Status</th><th>Destinos</th><th></th></tr></thead>
+              <tbody id="lista-lives"><tr><td colspan="5" class="vazio">Carregando…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ CONTAS ============================ -->
+      <section data-painel="contas" hidden>
+        <div class="topbar"><h1>Contas</h1></div>
+        <div class="content">
+          <div class="grid">
+            <div class="card" id="card-youtube"></div>
+            <div class="card" id="card-facebook"></div>
+          </div>
+          <form class="card" id="form-instagram">
+            <h2>Instagram</h2>
+            <div class="aviso" id="aviso-ig-conta"></div>
+            <div class="form-grid" style="margin-top:12px">
+              <label>Conta (@)
+                <input id="ig-username" placeholder="@emissora" required>
+              </label>
+              <label>Tipo de conta profissional
+                <select id="ig-tipo">
+                  <option value="creator">Criador de Conteúdo</option>
+                  <option value="business">Comercial</option>
+                </select>
+              </label>
+              <label class="check full"><input type="checkbox" id="ig-live"> Confirmo que a conta é profissional e tem a função de Live liberada</label>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <button class="btn-primary" type="submit">Salvar conta</button>
+              <span id="ig-status"></span>
+            </div>
+          </form>
+          <div class="card" id="card-stream"></div>
+        </div>
+      </section>
+
+      <!-- ============================ ENCODER =========================== -->
+      <section data-painel="encoder" hidden>
+        <div class="topbar"><h1>Encoder (software estilo vMix)</h1></div>
+        <div class="content">
+          <div class="card">
+            <h2>Como o encoder busca URL e Stream Key</h2>
+            <p>Consulte a rota abaixo a cada poucos segundos com o cabeçalho <span class="mono">X-API-Key</span>
+              (o valor de <span class="mono">ENCODER_API_KEY</span> no .env do servidor). Ela devolve as lives no ar,
+              liberando e as prontas/agendadas para as próximas horas, cada uma com os destinos completos.</p>
+            <pre id="exemplo-curl"></pre>
+            <p>Resposta (exemplo):</p>
+            <pre>{
+  "generated_at": "2026-12-14T15:00:00Z",
+  "lives": [{
+    "live_id": "6f1c…", "title": "Jornal do Meio-Dia", "description": "…",
+    "status": "live", "scheduled_at": "2026-12-14T15:00:00Z",
+    "targets": [
+      { "platform": "youtube",  "rtmp_url": "rtmps://a.rtmps.youtube.com/live2", "stream_key": "abcd-…", "status": "live" },
+      { "platform": "facebook", "rtmp_url": "rtmps://live-api-s.facebook.com:443/rtmp/", "stream_key": "FB-…", "status": "live" }
+    ]
+  }]
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ SOAK ============================== -->
+      <section data-painel="soak" hidden>
+        <div class="topbar"><h1>Teste soak</h1></div>
+        <div class="content">
+          <div class="card"><p>O soak roda fora da produção (<span class="mono">cargo run --release --features soak -- soak</span>),
+            com o MediaMTX como alvo de ingestão. Aqui aparece o último resultado gravado neste banco.</p></div>
+          <div class="grid" id="soak-cards"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

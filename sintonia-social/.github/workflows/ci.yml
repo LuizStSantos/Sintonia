@@ -1,0 +1,169 @@
+# CI do Sintonia Social — roda a cada push/PR.
+#
+# - qualidade: rustfmt + clippy (-D warnings), Linux;
+# - painel:    testes e verificações do painel em Node.js 24;
+# - testes:    build + todos os testes (unidade, integração com as plataformas
+#              simuladas e soak curto sem MediaMTX) em Linux, Windows e macOS;
+# - binarios:  build de release para Linux (x64/arm64), Windows (x64) e
+#              macOS (Apple Silicon/Intel), publicados como artefatos;
+# - soak:      soak de 3 min com MediaMTX + ffmpeg de verdade (Linux).
+#
+# Este arquivo vale quando o sintonia-social é a raiz do repositório. Dentro
+# do monorepo Sintonia, o equivalente é .github/workflows/sintonia-social.yml.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Mantenha igual ao rust-toolchain.toml.
+  RUST_TOOLCHAIN: "1.97.0"
+  NODE_VERSION: "24"
+  MEDIAMTX_VERSION: "1.21.4"
+
+jobs:
+  qualidade:
+    name: Formatação e lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Formatação
+        run: cargo fmt --all --check
+      - name: Lint
+        run: cargo clippy --all-targets --all-features --locked -- -D warnings
+
+  painel:
+    name: Painel (Node.js ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: ["24"]
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --version
+      - name: Testes da lógica do painel
+        run: npm test
+      - name: Cores só por variáveis CSS e rotas existentes
+        run: npm run verificar
+
+  testes:
+    name: Testes (${{ matrix.nome }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nome: Linux
+            os: ubuntu-24.04
+          - nome: Windows
+            os: windows-latest
+          - nome: macOS
+            os: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.nome }}
+      - name: Build
+        run: cargo build --all-targets --all-features --locked
+      # --no-fail-fast: uma falha não esconde as dos outros binários de teste.
+      - name: Testes (unidade + integração + soak curto)
+        run: cargo test --all-features --locked --no-fail-fast
+      - name: Painel (Node.js 24)
+        working-directory: web
+        run: npm test
+
+  binarios:
+    name: Binário (${{ matrix.alvo }})
+    needs: [qualidade, testes]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, alvo: x86_64-unknown-linux-gnu, exe: sintonia-social }
+          - { os: ubuntu-24.04-arm, alvo: aarch64-unknown-linux-gnu, exe: sintonia-social }
+          - { os: windows-latest, alvo: x86_64-pc-windows-msvc, exe: sintonia-social.exe }
+          - { os: macos-latest, alvo: aarch64-apple-darwin, exe: sintonia-social }
+          - { os: macos-latest, alvo: x86_64-apple-darwin, exe: sintonia-social }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          targets: ${{ matrix.alvo }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-${{ matrix.alvo }}
+      - name: Build de release
+        run: cargo build --release --locked --target ${{ matrix.alvo }}
+      - name: Funciona?
+        if: matrix.alvo != 'x86_64-apple-darwin'
+        shell: bash
+        run: ./target/${{ matrix.alvo }}/release/${{ matrix.exe }} --version
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sintonia-social-${{ matrix.alvo }}
+          path: |
+            target/${{ matrix.alvo }}/release/${{ matrix.exe }}
+            .env.example
+            README.md
+          if-no-files-found: error
+
+  soak:
+    name: Soak curto com MediaMTX (Linux)
+    needs: testes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: soak
+      - name: ffmpeg (encoder de teste)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: MediaMTX (só para o soak)
+        run: ./soak/mediamtx.sh "$RUNNER_TEMP/mediamtx" "$MEDIAMTX_VERSION"
+      - name: Soak (3 min)
+        run: >
+          cargo run --release --locked --features soak -- soak
+          --minutos 3 --concorrencia 4 --pollers 4 --ffmpeg
+          --derrubar-rtmp-s 30 --saida soak-saida
+      - name: Resumo
+        if: always()
+        run: cat soak-saida/relatorio.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: soak-curto
+          path: |
+            soak-saida/relatorio.*
+            ${{ runner.temp }}/mediamtx/mediamtx.log
