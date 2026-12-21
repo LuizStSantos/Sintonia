@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { X, AlertTriangle } from "lucide-react";
 import { MONTHS, formatDateBR } from "../../lib/dates.js";
 import { VIDEO_STATUS } from "../../lib/constants.js";
 import { Badge } from "../../components/common/Badge.jsx";
+import { foiVeiculada, ordenarMaisRecentes } from "../../lib/veiculacao.js";
 import { ConfirmDialog } from "../../components/common/ConfirmDialog.jsx";
 import { Select } from "../../components/common/Select.jsx";
 
@@ -36,7 +37,12 @@ export function EspelhoMateriasModal({ open, onClose, videosItems, idsJaAdiciona
       .sort();
   };
 
-  const disponiveis = useMemo(() => (videosItems || []).filter((v) => !idsJaAdicionados.has(v.id)), [videosItems, idsJaAdicionados]);
+  // Ordem: primeiro as que ainda não foram ao ar, depois as já veiculadas;
+  // em cada grupo, da mais recente para a mais antiga.
+  const disponiveis = useMemo(() => {
+    const lista = ordenarMaisRecentes((videosItems || []).filter((v) => !idsJaAdicionados.has(v.id)));
+    return [...lista.filter((v) => !foiVeiculada(v)), ...lista.filter((v) => foiVeiculada(v))];
+  }, [videosItems, idsJaAdicionados]);
 
   const yearOptions = useMemo(() => {
     const years = new Set(disponiveis.map((v) => (v.entrada || "").slice(0, 4)).filter(Boolean));
@@ -109,10 +115,18 @@ export function EspelhoMateriasModal({ open, onClose, videosItems, idsJaAdiciona
         </div>
         <div className="espelho-modal-list">
           {filtradas.length === 0 && <p className="empty-row">Nenhuma matéria encontrada.</p>}
-          {filtradas.map((v) => {
+          {filtradas.map((v, idx) => {
             const repeticoes = veiculacoesNoPrograma(v);
+            const veiculada = foiVeiculada(v);
+            const novoGrupo = idx === 0 || foiVeiculada(filtradas[idx - 1]) !== veiculada;
             return (
-              <label key={v.id} className="espelho-modal-row">
+              <Fragment key={v.id}>
+              {novoGrupo && (
+                <div className="espelho-modal-grupo">
+                  {veiculada ? "Já veiculadas" : "Ainda não veiculadas"} ({filtradas.filter((f) => foiVeiculada(f) === veiculada).length})
+                </div>
+              )}
+              <label className="espelho-modal-row">
                 <input type="checkbox" className="app-checkbox" checked={selecionadas.has(v.id)} onChange={() => toggleSelecao(v.id)} />
                 <span className="espelho-modal-row-titulo">
                   {v.titulo}
@@ -125,6 +139,7 @@ export function EspelhoMateriasModal({ open, onClose, videosItems, idsJaAdiciona
                 <Badge label={v.status} tone={VIDEO_STATUS[v.status] || "gray"} />
                 <span className="espelho-modal-row-duracao">{v.duracao || "—"}</span>
               </label>
+              </Fragment>
             );
           })}
         </div>

@@ -6,7 +6,7 @@
 
 - `(root)/`: 7 arquivos
 - `.claude/`: 11 arquivos
-- `.github/`: 2 arquivos
+- `.github/`: 3 arquivos
 - `client/`: 135 arquivos
 - `docs/`: 5 arquivos
 - `qa/`: 1 arquivos
@@ -17,8 +17,8 @@
 - JavaScript: 144
 - Markdown: 16
 - JSON: 5
+- YAML: 4
 - Other: 3
-- YAML: 3
 - Python: 2
 - Build: 1
 - HTML: 1
