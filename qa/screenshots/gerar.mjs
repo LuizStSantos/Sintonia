@@ -136,7 +136,7 @@ async function semear() {
     { titulo: "Colheita da soja começa na região", reporter: "Ana Beatriz", tipo: "VT Completo", duracao: "2:10", status: "Pronto", entrada: somarDias(-9), datasVeiculacao: [{ data: somarDias(-8), local: "SC" }] },
     { titulo: "Feira do produtor no fim de semana", reporter: "Rodrigo Lima", tipo: "NC", duracao: "0:40", status: "Pronto", entrada: somarDias(-6), datasVeiculacao: [] },
     { titulo: "Preço do leite sobe no estado", reporter: "Carla Souza", tipo: "VT", duracao: "1:30", status: "Pronto", entrada: somarDias(-4), datasVeiculacao: [{ data: somarDias(-3), local: "SUCA" }] },
-    { titulo: "Vacinação do rebanho contra aftosa", reporter: "Ana Beatriz", tipo: "NV", duracao: "0:50", status: "Edição", entrada: somarDias(-2), datasVeiculacao: [] },
+    { titulo: "Vacinação do rebanho contra aftosa", reporter: "Ana Beatriz", tipo: "NV", duracao: "0:50", status: "Edição", entrada: somarDias(-2), datasVeiculacao: [{ data: somarDias(7), local: "SUCA" }] },
     { titulo: "Chuva forte alerta produtores", reporter: "Rodrigo Lima", tipo: "Stand Up", duracao: "1:00", status: "Pronto", entrada: somarDias(-1), datasVeiculacao: [{ data: somarDias(-1), local: "SC" }] },
     { titulo: "Cooperativa inaugura armazém", reporter: "Carla Souza", tipo: "VT Completo", duracao: "2:30", status: "Redação", entrada: hojeISO, datasVeiculacao: [] },
   ];

@@ -6,6 +6,11 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Corrigido
+- Espelho → **Escolher matérias**: matéria já vinculada a um espelho com data
+  futura (em qualquer programa) aparecia em "Ainda não veiculadas"; agora vai
+  para "Já veiculadas".
+
 ## [1.50.0] — 2026-12-21
 
 Cliente 1.50.0 · servidor 1.27.0
