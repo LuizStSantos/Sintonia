@@ -37,12 +37,13 @@ export function EspelhoMateriasModal({ open, onClose, videosItems, idsJaAdiciona
       .sort();
   };
 
-  // Ordem: primeiro as que ainda não foram ao ar, depois as já veiculadas;
+  // Ordem: primeiro as que ainda não foram ao ar NESTE programa, depois as já
+  // veiculadas nele (veiculação em outro programa não conta);
   // em cada grupo, da mais recente para a mais antiga.
   const disponiveis = useMemo(() => {
     const lista = ordenarMaisRecentes((videosItems || []).filter((v) => !idsJaAdicionados.has(v.id)));
-    return [...lista.filter((v) => !foiVeiculada(v)), ...lista.filter((v) => foiVeiculada(v))];
-  }, [videosItems, idsJaAdicionados]);
+    return [...lista.filter((v) => !foiVeiculada(v, programaSigla)), ...lista.filter((v) => foiVeiculada(v, programaSigla))];
+  }, [videosItems, idsJaAdicionados, programaSigla]);
 
   const yearOptions = useMemo(() => {
     const years = new Set(disponiveis.map((v) => (v.entrada || "").slice(0, 4)).filter(Boolean));
@@ -117,13 +118,13 @@ export function EspelhoMateriasModal({ open, onClose, videosItems, idsJaAdiciona
           {filtradas.length === 0 && <p className="empty-row">Nenhuma matéria encontrada.</p>}
           {filtradas.map((v, idx) => {
             const repeticoes = veiculacoesNoPrograma(v);
-            const veiculada = foiVeiculada(v);
-            const novoGrupo = idx === 0 || foiVeiculada(filtradas[idx - 1]) !== veiculada;
+            const veiculada = foiVeiculada(v, programaSigla);
+            const novoGrupo = idx === 0 || foiVeiculada(filtradas[idx - 1], programaSigla) !== veiculada;
             return (
               <Fragment key={v.id}>
               {novoGrupo && (
                 <div className="espelho-modal-grupo">
-                  {veiculada ? "Já veiculadas" : "Ainda não veiculadas"} ({filtradas.filter((f) => foiVeiculada(f) === veiculada).length})
+                  {veiculada ? `Já veiculadas${programaSigla ? ` no ${programaSigla}` : ""}` : `Ainda não veiculadas${programaSigla ? ` no ${programaSigla}` : ""}`} ({filtradas.filter((f) => foiVeiculada(f, programaSigla) === veiculada).length})
                 </div>
               )}
               <label className="espelho-modal-row">
