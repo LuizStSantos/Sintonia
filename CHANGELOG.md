@@ -6,6 +6,10 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+## [1.51.1] — 2026-12-21
+
+Cliente 1.51.1 · servidor 1.27.0
+
 ### Corrigido
 - Espelho → **Escolher matérias**: "Já veiculadas" passa a considerar só o
   programa do espelho. Matéria que foi ao ar (ou está marcada) apenas em outro
