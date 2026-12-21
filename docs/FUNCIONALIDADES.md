@@ -16,7 +16,8 @@ aba, não esse comportamento comum.
 Cadastro das matérias/VTs que entram no jornal: retranca (título), cabeça
 (texto lido pelo apresentador antes do VT), repórter, tipo (VT, VT Completo,
 Stand Up, Sonora, NC, NV, PG), duração e status (Redação → Edição → Pronto).
-A lista abre da mais recente para a mais antiga (data de entrada).
+A lista abre por status — Redação, depois Edição, depois Pronto — e, em
+cada status, da mais recente para a mais antiga (data de entrada).
 
 **Campos só com números**: todo campo numérico do sistema recusa letras e
 símbolos (inclusive ao colar) e formata sozinho enquanto você digita:
