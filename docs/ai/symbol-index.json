@@ -127,10 +127,16 @@
       "bytes": 117,
       "symbols": []
     },
-    ".github/workflows/release.yml": {
-      "sha256": "117eea73ec75b38f8178162d2e2d45774e5574791d66b935769c6b05c3e68ab2",
+    ".github/workflows/docker.yml": {
+      "sha256": "ebba6212f3b18e635ab9017968bac801c8445821b897a8bc5b0f54d495fa235a",
       "language": "YAML",
-      "bytes": 1530,
+      "bytes": 3471,
+      "symbols": []
+    },
+    ".github/workflows/release.yml": {
+      "sha256": "672199b30c3410a334f9953022bf74062bb4e48aeedaa531ee4acb6fada7d242",
+      "language": "YAML",
+      "bytes": 1894,
       "symbols": []
     },
     ".github/workflows/validar.yml": {
@@ -146,9 +152,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "349eb06648156f90c384757e1fd654a6716b363ada9a01080446a613875c8ad4",
+      "sha256": "6ee79901067bbaf4e779ea660d135c05295a9c4c39631b690ec24b0be199501f",
       "language": "Markdown",
-      "bytes": 2999,
+      "bytes": 4052,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -164,9 +170,9 @@
       "symbols": []
     },
     "README.md": {
-      "sha256": "3668a668431955ab0f3c825b37b2111fd26e22e162c7fe1719a252c82b400873",
+      "sha256": "f2afaa5989e4c92e1a0ac00becb87cdaa51e4619a0324dc89b1f6ef0997b72b4",
       "language": "Markdown",
-      "bytes": 6424,
+      "bytes": 7063,
       "symbols": []
     },
     "client/index.html": {
@@ -176,13 +182,13 @@
       "symbols": []
     },
     "client/package-lock.json": {
-      "sha256": "2b60d5d2063791e3f4d9b126e53525ca217fe4ea1cd431e8d40a02555a9a728a",
+      "sha256": "58f126eb153ffbf2a05ced734ef7195a7fc70a7c19aa2a2b40061b832895bd3d",
       "language": "JSON",
       "bytes": 60792,
       "symbols": []
     },
     "client/package.json": {
-      "sha256": "44ec56a993a7925f81b22dae2e69d9100f658115d12141151acc5e2a3986a6ea",
+      "sha256": "7aa8f9f661633ae4fe3a4967c1652d36066d1e37f585ee03a3d2c2eff7d03f55",
       "language": "JSON",
       "bytes": 508,
       "symbols": []
@@ -2257,29 +2263,29 @@
       ]
     },
     "client/src/features/espelho/EspelhoMateriasModal.jsx": {
-      "sha256": "389a754ff8c2b9c367ca810481875a96c60bdd1cc0c35e0c7e34e354deb70c04",
+      "sha256": "ba9f0b33bc94e5b20a034b9d4131b5d26758f5a033a4ed49d9f75247d058ac64",
       "language": "JavaScript",
-      "bytes": 7247,
+      "bytes": 8069,
       "symbols": [
         {
           "name": "EspelhoMateriasModal",
-          "line": 9
+          "line": 10
         },
         {
           "name": "veiculacoesNoPrograma",
-          "line": 31
+          "line": 32
         },
         {
           "name": "toggleSelecao",
-          "line": 57
+          "line": 63
         },
         {
           "name": "executarConfirmacao",
-          "line": 66
+          "line": 72
         },
         {
           "name": "confirmar",
-          "line": 71
+          "line": 77
         }
       ]
     },
@@ -2730,9 +2736,9 @@
       ]
     },
     "client/src/features/materias/MateriasTab.jsx": {
-      "sha256": "103fd7cc000191ef29e44a2d054384896e4d9f61bd419e79b42dd3aadd99b793",
+      "sha256": "4b03421933dff9ff2cf0dbd6be8dc0e9dc154bafa70bee463c3a7533e6958c3c",
       "language": "JavaScript",
-      "bytes": 13021,
+      "bytes": 13183,
       "symbols": [
         {
           "name": "MateriasTab",
@@ -2816,9 +2822,9 @@
       ]
     },
     "client/src/features/opec/OpecTab.jsx": {
-      "sha256": "f7ef76dc41ead95f3b5acaa34e378beb65f966c4ba814308a0516cabe3605b14",
+      "sha256": "9f53c020d67e3305d92e18eb835649c28a39b31e97c227abdca19cf86fbb8885",
       "language": "JavaScript",
-      "bytes": 20877,
+      "bytes": 20393,
       "symbols": [
         {
           "name": "OpecTab",
@@ -2826,19 +2832,19 @@
         },
         {
           "name": "openNew",
-          "line": 63
+          "line": 62
         },
         {
           "name": "openEdit",
-          "line": 68
+          "line": 67
         },
         {
           "name": "save",
-          "line": 73
+          "line": 72
         },
         {
           "name": "isExpired",
-          "line": 104
+          "line": 103
         }
       ]
     },
@@ -3584,9 +3590,9 @@
       ]
     },
     "client/src/lib/veiculacao.js": {
-      "sha256": "62e51f9605833618d278d43fddef324eac5f4bba0b20a132d25d29dde41802ee",
+      "sha256": "e4e8ddb367fdd9dae8e50ae56a24be3e45d3e50e40a87c5353386d71b43b3b7e",
       "language": "JavaScript",
-      "bytes": 1408,
+      "bytes": 2091,
       "symbols": [
         {
           "name": "normalizeVeiculacao",
@@ -3603,6 +3609,10 @@
         {
           "name": "formatVeiculacaoFull",
           "line": 24
+        },
+        {
+          "name": "ordenarMaisRecentes",
+          "line": 42
         }
       ]
     },
@@ -3613,9 +3623,9 @@
       "symbols": []
     },
     "client/src/styles/index.css": {
-      "sha256": "da3813a63a4fff5a727fd1c85b2e4c9c588c4457421e26864f6618f046fd4777",
+      "sha256": "efccb1fe06d5a66bcfa6b8f1f13dc65dab57ed844f6f7fcc62b9b267dbb2869b",
       "language": "CSS",
-      "bytes": 165176,
+      "bytes": 165334,
       "symbols": []
     },
     "client/vite.config.js": {
@@ -3625,15 +3635,15 @@
       "symbols": []
     },
     "docker-compose.yml": {
-      "sha256": "fc0c4f701b5870c26f805e88d5f57f4c7af6a957beb37554e527e3c84a5c2388",
+      "sha256": "b4b6a512f0c1f31865248f860d242baeaae5cf70540d4c22274df15985337dab",
       "language": "YAML",
-      "bytes": 670,
+      "bytes": 938,
       "symbols": []
     },
     "docs/API.md": {
-      "sha256": "ecf800b2a985127e55d6271915b7e88cd1fbfed7558a3b868a94ef66d1c505d6",
+      "sha256": "ecb9eaf194049940dc62c66161818ab7aa32fc8f4c816a0ae681d36f5929530d",
       "language": "Markdown",
-      "bytes": 31251,
+      "bytes": 31268,
       "symbols": []
     },
     "docs/ARQUITETURA.md": {
@@ -3649,21 +3659,21 @@
       "symbols": []
     },
     "docs/DEPLOY.md": {
-      "sha256": "dabbd0d4d4ac115c118ee0d2525c0a2f552beb337f996eee4352826bf8947022",
+      "sha256": "78e61159f44e577e01c76d3026953ca1544893d54600d0dfcc3dbab928fafabc",
       "language": "Markdown",
-      "bytes": 14043,
+      "bytes": 15085,
       "symbols": []
     },
     "docs/FUNCIONALIDADES.md": {
-      "sha256": "f0d8053178de4da5e720705ff847d4a87fdbfedd84182cf15cf9347ccd424cc3",
+      "sha256": "e69eb72e76b01c9b9ad6fcb75a305ac153987a01d33f90fd912d45f967930d32",
       "language": "Markdown",
-      "bytes": 74748,
+      "bytes": 75009,
       "symbols": []
     },
     "qa/screenshots/gerar.mjs": {
-      "sha256": "4f7205f27a92df1ff805df844358ba56be495940872b2abf7bc09b0a749f2738",
+      "sha256": "203574fec8e520004ad8e5bb40d69cee1ee3555e10af10979da52b791c2e48bb",
       "language": "Other",
-      "bytes": 14481,
+      "bytes": 16467,
       "symbols": []
     },
     "server/auth.js": {

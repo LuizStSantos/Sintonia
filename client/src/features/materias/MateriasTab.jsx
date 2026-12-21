@@ -3,7 +3,7 @@ import { Video, Trash2, Pencil, Check, Clock3, Eye } from "lucide-react";
 import { uid } from "../../lib/validators.js";
 import { formatDateBR, todayISO, MONTHS } from "../../lib/dates.js";
 import { formatDuracaoAspas } from "../../lib/duration.js";
-import { formatVeiculacaoSummary, formatVeiculacaoFull } from "../../lib/veiculacao.js";
+import { formatVeiculacaoSummary, formatVeiculacaoFull, ordenarMaisRecentes } from "../../lib/veiculacao.js";
 import { TONE, FLAG_META, VIDEO_STATUS } from "../../lib/constants.js";
 import { Badge } from "../../components/common/Badge.jsx";
 import { StatCard } from "../../components/common/StatCard.jsx";
@@ -75,7 +75,8 @@ export function MateriasTab({ items, onCreate, onUpdate, onDelete, canEdit = tru
   }, [items]);
 
   const filtered = useMemo(() => {
-    return items.filter((i) => {
+    // Padrão: mais recente primeiro (clicar no cabeçalho ainda reordena).
+    return ordenarMaisRecentes(items).filter((i) => {
       const flagLabels = (i.sinalizadores || []).map((key) => FLAG_META.find((f) => f.key === key)?.label || "").join(" ");
       const matchSearch = `${i.titulo} ${i.tipo} ${i.reporter || ""} ${flagLabels}`.toLowerCase().includes(search.toLowerCase());
       const matchStatus = !statusFilter || i.status === statusFilter;

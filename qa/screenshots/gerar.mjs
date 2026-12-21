@@ -95,7 +95,7 @@ async function limpar(colecao) {
 
 async function semear() {
   await api("POST", "/api/auth/login", { username: "admin", password: "admin123" });
-  for (const c of ["programas", "opec", "espelho"]) await limpar(c);
+  for (const c of ["programas", "opec", "espelho", "materias"]) await limpar(c);
 
   const programas = [
     { id: "p-jmd", nome: "Jornal do Meio-Dia", sigla: "JMD", cor: "#E4372B", descricao: "Telejornal local", diasSemana: ["seg", "ter", "qua", "qui", "sex"], horarios: ["12:00"] },
@@ -129,6 +129,18 @@ async function semear() {
     { nomeVT: "Agropecuária Vale — Sementes 30s", programa: "CAFO", cliente: "Agropecuária Vale", diasSemana: ["seg", "ter", "qua", "qui", "sex", "sab"], duracao: "30", quantidade: 1, inicio: somarDias(-5), vencimento: somarDias(2) },
   ];
   for (const s of semanais) await api("POST", "/api/opec", { modoVeiculacao: "semana", naoVence: false, ...s });
+
+  // Matérias com datas de entrada diferentes: algumas já foram ao ar, outras
+  // ainda não (para a ordem da aba Matérias e do pop-up do Espelho).
+  const materias = [
+    { titulo: "Colheita da soja começa na região", reporter: "Ana Beatriz", tipo: "VT Completo", duracao: "2:10", status: "Pronto", entrada: somarDias(-9), datasVeiculacao: [{ data: somarDias(-8), local: "SC" }] },
+    { titulo: "Feira do produtor no fim de semana", reporter: "Rodrigo Lima", tipo: "NC", duracao: "0:40", status: "Pronto", entrada: somarDias(-6), datasVeiculacao: [] },
+    { titulo: "Preço do leite sobe no estado", reporter: "Carla Souza", tipo: "VT", duracao: "1:30", status: "Pronto", entrada: somarDias(-4), datasVeiculacao: [{ data: somarDias(-3), local: "SUCA" }] },
+    { titulo: "Vacinação do rebanho contra aftosa", reporter: "Ana Beatriz", tipo: "NV", duracao: "0:50", status: "Edição", entrada: somarDias(-2), datasVeiculacao: [] },
+    { titulo: "Chuva forte alerta produtores", reporter: "Rodrigo Lima", tipo: "Stand Up", duracao: "1:00", status: "Pronto", entrada: somarDias(-1), datasVeiculacao: [{ data: somarDias(-1), local: "SC" }] },
+    { titulo: "Cooperativa inaugura armazém", reporter: "Carla Souza", tipo: "VT Completo", duracao: "2:30", status: "Redação", entrada: hojeISO, datasVeiculacao: [] },
+  ];
+  for (const m of materias) await api("POST", "/api/materias", { cabeca: "", publicacoes: [], sinalizadores: [], ...m });
 
   const roteiro = [
     { id: "i1", tipo: "custom", retranca: "ABERTURA", duracao: "0:30", texto: "Bom dia! Começa agora o Campo em Foco, com as principais notícias do agronegócio da região." },
@@ -207,6 +219,17 @@ tela("programas-cor", async (page) => {
   await abrirAba(page, "Programas");
   await page.locator("tr", { hasText: "Campo em Foco" }).getByRole("button", { name: "Editar" }).click();
   await page.waitForSelector(".cor-picker");
+});
+tela("materias", async (page) => {
+  await abrirAba(page, "Matérias");
+});
+// Pop-up "Escolher matérias" do Espelho: primeiro as que ainda não foram ao
+// ar, depois as já veiculadas, cada grupo da mais recente para a mais antiga.
+tela("espelho-materias", async (page) => {
+  await abrirAba(page, "Espelho");
+  await page.locator(".espelho-linha", { hasText: "CAMPO EM FOCO" }).click();
+  await page.getByRole("button", { name: "Escolher matérias" }).click();
+  await page.waitForSelector(".espelho-modal-grupo");
 });
 tela("espelho", async (page) => {
   await abrirAba(page, "Espelho");

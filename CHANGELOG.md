@@ -6,6 +6,14 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Alterado
+- Matérias: a lista abre da mais recente para a mais antiga (pela data de
+  entrada; no mesmo dia, a cadastrada por último primeiro). Clicar no
+  cabeçalho continua reordenando.
+- Espelho → **Escolher matérias**: o pop-up mostra primeiro as que **ainda não
+  foram veiculadas** e depois as **já veiculadas**, cada grupo da mais recente
+  para a mais antiga, com o título de cada grupo.
+
 ## [1.49.0] — 2026-12-14
 
 Cliente 1.49.0 · servidor 1.27.0
