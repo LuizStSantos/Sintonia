@@ -177,8 +177,9 @@ para um dia específico, na ordem em que os itens vão ao ar.
   pra quem salvou avisar um administrador em vez de achar que deu tudo
   certo silenciosamente.
 - **Ordem no popup "Escolher matérias"**: primeiro as que ainda não foram
-  veiculadas, depois as já veiculadas (qualquer data de veiculação, em
-  qualquer programa, inclusive futura), cada grupo da
+  veiculadas **no programa do espelho**, depois as já veiculadas nele
+  (qualquer data, inclusive futura; veiculação em outro programa não conta),
+  cada grupo da
   mais recente para a mais antiga.
 - **Aviso de repetição**: no popup "Escolher matérias", uma matéria que já
   foi veiculada antes **nesse mesmo programa** (em qualquer dia, não só

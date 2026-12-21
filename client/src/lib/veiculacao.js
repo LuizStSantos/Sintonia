@@ -29,10 +29,14 @@ const formatVeiculacaoFull = (arr) => {
 // Caixa alta com acentuação em português preservada (ç, ã, é...) — usado no
 // PDF e no .txt do espelho, que devem sair tudo em maiúscula pro teleprompter.
 
-// Matéria já veiculada (ou já vinculada a um espelho): tem alguma data de
-// veiculação, em qualquer programa — inclusive datas futuras.
-const foiVeiculada = (materia) =>
-  (materia?.datasVeiculacao || []).some((v) => normalizeVeiculacao(v).data);
+// Matéria já veiculada (ou já vinculada a um espelho) NESTE programa: tem
+// alguma data de veiculação com essa sigla, inclusive datas futuras.
+// Veiculação em outro programa não conta. Sem sigla, vale qualquer programa.
+const foiVeiculada = (materia, programaSigla = "") =>
+  (materia?.datasVeiculacao || []).some((v) => {
+    const n = normalizeVeiculacao(v);
+    return n.data && (!programaSigla || n.local === programaSigla);
+  });
 
 // Mais recente primeiro: pela data de entrada; no mesmo dia (ou sem data), a
 // cadastrada por último vem antes. Não altera a lista recebida.

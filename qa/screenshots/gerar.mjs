@@ -136,8 +136,8 @@ async function semear() {
     { titulo: "Colheita da soja começa na região", reporter: "Ana Beatriz", tipo: "VT Completo", duracao: "2:10", status: "Pronto", entrada: somarDias(-9), datasVeiculacao: [{ data: somarDias(-8), local: "SC" }] },
     { titulo: "Feira do produtor no fim de semana", reporter: "Rodrigo Lima", tipo: "NC", duracao: "0:40", status: "Pronto", entrada: somarDias(-6), datasVeiculacao: [] },
     { titulo: "Preço do leite sobe no estado", reporter: "Carla Souza", tipo: "VT", duracao: "1:30", status: "Pronto", entrada: somarDias(-4), datasVeiculacao: [{ data: somarDias(-3), local: "SUCA" }] },
-    { titulo: "Vacinação do rebanho contra aftosa", reporter: "Ana Beatriz", tipo: "NV", duracao: "0:50", status: "Edição", entrada: somarDias(-2), datasVeiculacao: [{ data: somarDias(7), local: "SUCA" }] },
-    { titulo: "Chuva forte alerta produtores", reporter: "Rodrigo Lima", tipo: "Stand Up", duracao: "1:00", status: "Pronto", entrada: somarDias(-1), datasVeiculacao: [{ data: somarDias(-1), local: "SC" }] },
+    { titulo: "Vacinação do rebanho contra aftosa", reporter: "Ana Beatriz", tipo: "NV", duracao: "0:50", status: "Edição", entrada: somarDias(-2), datasVeiculacao: [{ data: somarDias(7), local: "CAFO" }] },
+    { titulo: "Chuva forte alerta produtores", reporter: "Rodrigo Lima", tipo: "Stand Up", duracao: "1:00", status: "Pronto", entrada: somarDias(-1), datasVeiculacao: [{ data: somarDias(-1), local: "CAFO" }] },
     { titulo: "Cooperativa inaugura armazém", reporter: "Carla Souza", tipo: "VT Completo", duracao: "2:30", status: "Redação", entrada: hojeISO, datasVeiculacao: [] },
   ];
   for (const m of materias) await api("POST", "/api/materias", { cabeca: "", publicacoes: [], sinalizadores: [], ...m });
@@ -223,8 +223,9 @@ tela("programas-cor", async (page) => {
 tela("materias", async (page) => {
   await abrirAba(page, "Matérias");
 });
-// Pop-up "Escolher matérias" do Espelho: primeiro as que ainda não foram ao
-// ar, depois as já veiculadas, cada grupo da mais recente para a mais antiga.
+// Pop-up "Escolher matérias" do Espelho (CAFO): primeiro as que ainda não
+// foram ao ar no CAFO (as de outros programas entram aqui), depois as já
+// veiculadas no CAFO, cada grupo da mais recente para a mais antiga.
 tela("espelho-materias", async (page) => {
   await abrirAba(page, "Espelho");
   await page.locator(".espelho-linha", { hasText: "CAMPO EM FOCO" }).click();

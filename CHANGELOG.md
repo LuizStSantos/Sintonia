@@ -6,6 +6,12 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Corrigido
+- Espelho → **Escolher matérias**: "Já veiculadas" passa a considerar só o
+  programa do espelho. Matéria que foi ao ar (ou está marcada) apenas em outro
+  programa fica em "Ainda não veiculadas". O título de cada grupo mostra a
+  sigla (ex.: "Já veiculadas no SC").
+
 ## [1.51.0] — 2026-12-21
 
 Cliente 1.51.0 · servidor 1.27.0
