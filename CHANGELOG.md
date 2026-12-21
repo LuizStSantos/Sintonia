@@ -6,6 +6,10 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+## [1.51.0] — 2026-12-21
+
+Cliente 1.51.0 · servidor 1.27.0
+
 ### Alterado
 - Matérias: a lista abre por status (**Redação → Edição → Pronto**) e, em cada
   status, da mais recente para a mais antiga.
