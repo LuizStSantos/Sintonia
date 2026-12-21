@@ -16,7 +16,8 @@ aba, não esse comportamento comum.
 Cadastro das matérias/VTs que entram no jornal: retranca (título), cabeça
 (texto lido pelo apresentador antes do VT), repórter, tipo (VT, VT Completo,
 Stand Up, Sonora, NC, NV, PG), duração e status (Redação → Edição → Pronto).
-A lista abre da mais recente para a mais antiga (data de entrada).
+A lista abre por status — Redação, depois Edição, depois Pronto — e, em
+cada status, da mais recente para a mais antiga (data de entrada).
 
 **Campos só com números**: todo campo numérico do sistema recusa letras e
 símbolos (inclusive ao colar) e formata sozinho enquanto você digita:
@@ -176,7 +177,8 @@ para um dia específico, na ordem em que os itens vão ao ar.
   pra quem salvou avisar um administrador em vez de achar que deu tudo
   certo silenciosamente.
 - **Ordem no popup "Escolher matérias"**: primeiro as que ainda não foram
-  veiculadas, depois as já veiculadas (veiculação até hoje), cada grupo da
+  veiculadas, depois as já veiculadas (qualquer data de veiculação, em
+  qualquer programa, inclusive futura), cada grupo da
   mais recente para a mais antiga.
 - **Aviso de repetição**: no popup "Escolher matérias", uma matéria que já
   foi veiculada antes **nesse mesmo programa** (em qualquer dia, não só

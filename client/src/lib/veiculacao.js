@@ -1,4 +1,4 @@
-import { formatDateBR, todayISO } from "./dates.js";
+import { formatDateBR } from "./dates.js";
 
 const VEICULACAO_LOCAIS = ["SC", "SUCA", "DOM"];
 
@@ -29,13 +29,10 @@ const formatVeiculacaoFull = (arr) => {
 // Caixa alta com acentuação em português preservada (ç, ã, é...) — usado no
 // PDF e no .txt do espelho, que devem sair tudo em maiúscula pro teleprompter.
 
-// Matéria já foi ao ar: tem alguma veiculação até hoje (datas futuras ainda
-// não contam).
-const foiVeiculada = (materia, hoje = todayISO()) =>
-  (materia?.datasVeiculacao || []).some((v) => {
-    const { data } = normalizeVeiculacao(v);
-    return data && data <= hoje;
-  });
+// Matéria já veiculada (ou já vinculada a um espelho): tem alguma data de
+// veiculação, em qualquer programa — inclusive datas futuras.
+const foiVeiculada = (materia) =>
+  (materia?.datasVeiculacao || []).some((v) => normalizeVeiculacao(v).data);
 
 // Mais recente primeiro: pela data de entrada; no mesmo dia (ou sem data), a
 // cadastrada por último vem antes. Não altera a lista recebida.

@@ -32,7 +32,8 @@ const SORT_ACESSORES = {
   duracao: (i) => { const p = String(i.duracao || "").split(":").map(Number); return p.some(Number.isNaN) || !i.duracao ? null : p.reduce((t, n) => t * 60 + n, 0); },
   entrada: (i) => i.entrada,
   veiculacao: (i) => (i.datasVeiculacao || []).map((v) => (typeof v === "string" ? v : v?.data || "")).filter(Boolean).sort()[0] || null,
-  status: (i) => Object.keys(VIDEO_STATUS).indexOf(i.status),
+  // Redação → Edição → Pronto (status desconhecido vai para o fim).
+  status: (i) => { const n = Object.keys(VIDEO_STATUS).indexOf(i.status); return n < 0 ? 99 : n; },
 };
 
 export function MateriasTab({ items, onCreate, onUpdate, onDelete, canEdit = true, programasItems }) {
@@ -75,7 +76,7 @@ export function MateriasTab({ items, onCreate, onUpdate, onDelete, canEdit = tru
   }, [items]);
 
   const filtered = useMemo(() => {
-    // Padrão: mais recente primeiro (clicar no cabeçalho ainda reordena).
+    // Mais recente primeiro; o status vem por cima (ver useSortable abaixo).
     return ordenarMaisRecentes(items).filter((i) => {
       const flagLabels = (i.sinalizadores || []).map((key) => FLAG_META.find((f) => f.key === key)?.label || "").join(" ");
       const matchSearch = `${i.titulo} ${i.tipo} ${i.reporter || ""} ${flagLabels}`.toLowerCase().includes(search.toLowerCase());
@@ -85,7 +86,9 @@ export function MateriasTab({ items, onCreate, onUpdate, onDelete, canEdit = tru
       return matchSearch && matchStatus && matchYear && matchMonth;
     });
   }, [items, search, statusFilter, yearFilter, monthFilter]);
-  const { rows, sort } = useSortable(filtered, SORT_ACESSORES, null);
+  // Abre por status (Redação → Edição → Pronto) e, dentro de cada um, da mais
+  // recente para a mais antiga (a ordenação é estável sobre `filtered`).
+  const { rows, sort } = useSortable(filtered, SORT_ACESSORES, { key: "status", dir: "asc" });
 
   const counts = useMemo(() => {
     const c = { total: items.length, redacao: 0, edicao: 0, pronto: 0 };
