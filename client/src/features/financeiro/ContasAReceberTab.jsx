@@ -179,7 +179,7 @@ export function ContasAReceberTab({ items, onCreate, onUpdate, onDelete, canEdit
                 <CalendarX size={15} /> Cancelar contas
               </button>
             )}
-            <RelatorioBotao tipo="receber" items={items} />
+            <RelatorioBotao tipo="receber" items={items} clientesCadastro={clientesCadastroItems} />
           </>
         }
       />

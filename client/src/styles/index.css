@@ -3479,3 +3479,26 @@ button, input, select, textarea{ font-family:inherit; }
 .opec-escolha-opcoes button small{ font-size:12.5px; line-height:1.45; }
 .opec-escolha-opcoes button:hover, .opec-escolha-opcoes button:focus-visible{ border-color:var(--blue); transform:translateY(-1px); outline:none; }
 @media (max-width: 560px){ .opec-escolha-opcoes{ grid-template-columns:1fr; } }
+
+/* ---------- Empresas no topo dos relatórios (prestador e contratante) ---------- */
+.report-partes{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin:0 0 18px; }
+.report-parte{ display:flex; flex-direction:column; gap:2px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--panel-2); font-size:12.5px; color:var(--text-dim); min-width:0; }
+.report-parte strong{ font-size:14px; color:var(--text); }
+.report-parte-rotulo{ font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dimmer); margin-bottom:2px; }
+@media print{
+  .report-partes{ grid-template-columns:1fr 1fr; gap:8px; margin:0 0 14px; }
+  .report-parte{ border:1px solid #bbb !important; border-radius:6px; padding:8px 10px; break-inside:avoid; }
+  .report-parte, .report-parte span{ font-size:var(--pdf-corpo) !important; }
+  .report-parte strong{ font-size:13px !important; font-weight:700; }
+  .report-parte-rotulo{ font-size:var(--pdf-rotulo) !important; font-weight:700; color:#555 !important; }
+}
+
+/* Configurações > Geral: cadastro das empresas */
+.empresas-lista{ display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+.empresas-lista:empty{ display:none; }
+.empresa-card{ display:flex; align-items:center; gap:6px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--panel-2); }
+.empresa-card-texto{ flex:1; display:flex; flex-direction:column; gap:2px; min-width:0; font-size:12.5px; color:var(--text-dim); }
+.empresa-card-texto strong{ font-size:14px; color:var(--text); }
+.empresa-form{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:4px 14px; padding:12px; border:1px solid var(--border); border-radius:10px; margin-bottom:4px; }
+.empresa-form-acoes{ grid-column:1 / -1; display:flex; justify-content:flex-end; gap:8px; margin-top:6px; }
+.backup-section .empresas-vazio{ color:var(--text-dimmer); }

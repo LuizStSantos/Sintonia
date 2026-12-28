@@ -243,6 +243,47 @@ export function restaurarRedes() {
   return { redes: [...REDES_PADRAO] };
 }
 
+// ---------------------------------------------------------------------
+// Empresas que prestam o serviço (dados que saem no topo dos relatórios)
+// Cadastro em Configurações > Geral; fica em app_config (chave 'empresas').
+// Cada uma: { id, nomeFantasia, razaoSocial, cnpj, endereco, telefone, email }.
+// No relatório a pessoa escolhe qual usar (ou nenhuma).
+// ---------------------------------------------------------------------
+export const EMPRESAS_MAX = 20;
+const CAMPOS_EMPRESA = ["nomeFantasia", "razaoSocial", "cnpj", "endereco", "telefone", "email"];
+
+export function getEmpresas() {
+  const r = db.prepare(`SELECT valor FROM app_config WHERE chave = 'empresas'`).get();
+  if (!r) return [];
+  try { const l = JSON.parse(r.valor); return Array.isArray(l) ? l : []; } catch { return []; }
+}
+
+export function setEmpresas(lista) {
+  if (!Array.isArray(lista)) return { error: "Envie a lista de empresas." };
+  if (lista.length > EMPRESAS_MAX) return { error: `No máximo ${EMPRESAS_MAX} empresas.` };
+  const limpa = [];
+  const ids = new Set();
+  for (const e of lista) {
+    if (!e || typeof e !== "object") continue;
+    const item = {};
+    for (const c of CAMPOS_EMPRESA) {
+      const v = String(e[c] ?? "").trim().replace(/\s+/g, " ");
+      if (v.length > 160) return { error: "Cada campo pode ter até 160 letras." };
+      item[c] = v;
+    }
+    if (!item.nomeFantasia && !item.razaoSocial) return { error: "Informe o nome fantasia ou a razão social de cada empresa." };
+    const d = item.cnpj.replace(/\D/g, "");
+    if (item.cnpj && d.length !== 14) return { error: `CNPJ inválido em ${item.nomeFantasia || item.razaoSocial}.` };
+    if (d) item.cnpj = `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12)}`;
+    let id = typeof e.id === "string" && /^[\w-]{1,40}$/.test(e.id) ? e.id : uid();
+    if (ids.has(id)) id = uid();
+    ids.add(id);
+    limpa.push({ id, ...item });
+  }
+  db.prepare(`INSERT INTO app_config (chave, valor) VALUES ('empresas', ?) ON CONFLICT(chave) DO UPDATE SET valor = excluded.valor`).run(JSON.stringify(limpa));
+  return { empresas: limpa };
+}
+
 const todayISO = () => hojeISO();
 
 function seedIfEmpty() {

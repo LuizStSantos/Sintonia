@@ -26,3 +26,5 @@ export const apiResetRedes = () => req("/config/redes", { method: "DELETE" }, "F
 export const apiGetInicioEspaco = () => req("/config/inicio-espaco", undefined, "Falha ao carregar o espaço do Início");
 export const apiSetInicioEspaco = (quotaGB) => req("/config/inicio-espaco", json("PUT", { quotaGB }), "Falha ao salvar o espaço do Início");
 export const apiResetInicioEspaco = () => req("/config/inicio-espaco", { method: "DELETE" }, "Falha ao restaurar o espaço do Início");
+export const apiGetEmpresas = () => req("/config/empresas", undefined, "Falha ao carregar as empresas dos relatórios");
+export const apiSetEmpresas = (empresas) => req("/config/empresas", json("PUT", { empresas }), "Falha ao salvar as empresas dos relatórios");

@@ -95,7 +95,7 @@ async function limpar(colecao) {
 
 async function semear() {
   await api("POST", "/api/auth/login", { username: "admin", password: "admin123" });
-  for (const c of ["programas", "opec", "espelho", "materias"]) await limpar(c);
+  for (const c of ["programas", "opec", "espelho", "materias", "clientesFornecedores"]) await limpar(c);
 
   const programas = [
     { id: "p-jmd", nome: "Jornal do Meio-Dia", sigla: "JMD", cor: "#E4372B", descricao: "Telejornal local", diasSemana: ["seg", "ter", "qua", "qui", "sex"], horarios: ["12:00"] },
@@ -141,6 +141,14 @@ async function semear() {
     { titulo: "Cooperativa inaugura armazém", reporter: "Carla Souza", tipo: "VT Completo", duracao: "2:30", status: "Redação", entrada: hojeISO, datasVeiculacao: [] },
   ];
   for (const m of materias) await api("POST", "/api/materias", { cabeca: "", publicacoes: [], sinalizadores: [], ...m });
+
+  // Empresas do topo dos relatórios: quem presta o serviço (Configurações) e
+  // quem contratou (Clientes / Fornecedores). Dados fictícios.
+  await api("PUT", "/api/config/empresas", { empresas: [
+    { id: "emp-tv", nomeFantasia: "TV Exemplo", razaoSocial: "TV Exemplo Comunicação LTDA", cnpj: "12.345.678/0001-90", endereco: "Av. Central, 100 — Centro", telefone: "(64) 3600-0000", email: "comercial@tvexemplo.com.br" },
+    { id: "emp-prod", nomeFantasia: "Exemplo Produções", razaoSocial: "Exemplo Produções Audiovisuais ME", cnpj: "98.765.432/0001-10" },
+  ] });
+  await api("POST", "/api/clientesFornecedores", { tipo: "Cliente", nomeFantasia: "Prefeitura Exemplo", razaoSocial: "Município de Exemplo", cnpj: "11.222.333/0001-44", endereco: "Praça da Matriz, s/n", telefone: "(64) 3600-1111", email: "" });
 
   const roteiro = [
     { id: "i1", tipo: "custom", retranca: "ABERTURA", duracao: "0:30", texto: "Bom dia! Começa agora o Campo em Foco, com as principais notícias do agronegócio da região." },
@@ -212,7 +220,8 @@ tela("opec-nova", async (page) => {
 });
 tela("opec-datas", async (page) => {
   await abrirAba(page, "OPEC");
-  await page.locator("tr", { hasText: "Natal" }).first().getByRole("button", { name: "Editar" }).click();
+  // Qualquer inserção por datas ainda no ar (as vencidas ficam escondidas).
+  await page.locator("tr", { hasText: "data(s)" }).first().getByRole("button", { name: "Editar" }).click();
   await page.waitForSelector(".datas-picker");
 });
 tela("programas-cor", async (page) => {
@@ -231,6 +240,30 @@ tela("espelho-materias", async (page) => {
   await page.locator(".espelho-linha", { hasText: "CAMPO EM FOCO" }).click();
   await page.getByRole("button", { name: "Escolher matérias" }).click();
   await page.waitForSelector(".espelho-modal-grupo");
+});
+tela("config-empresas", async (page) => {
+  await abrirAba(page, "Configurações");
+  await page.getByRole("tab", { name: "Geral" }).click();
+  await page.waitForSelector(".empresa-card");
+  await page.locator(".backup-section", { hasText: "Empresas nos relatórios" }).scrollIntoViewIfNeeded();
+});
+// Relatório de OPEC impresso, com o prestador e o contratante no topo.
+tela("relatorio-opec", async (page) => {
+  await abrirAba(page, "OPEC");
+  await page.getByRole("button", { name: "Relatório" }).click();
+  const escolher = async (rotulo, opcao) => {
+    await page.locator(".relatorio-panel .field", { hasText: rotulo }).locator("button, select").first().click();
+    await page.getByRole("option", { name: opcao, exact: true }).click();
+  };
+  await escolher("Prestador do serviço", "TV Exemplo");
+  await escolher("Cliente", "Prefeitura Exemplo");
+  await page.waitForSelector(".report-parte >> text=Contratante");
+  await page.emulateMedia({ media: "print" });
+  await page.setViewportSize({ width: 794, height: 1123 });
+  await page.waitForTimeout(300);
+}, async (page) => {
+  await page.emulateMedia({ media: "screen" });
+  await page.setViewportSize({ width: LARGURA, height: ALTURA });
 });
 tela("espelho", async (page) => {
   await abrirAba(page, "Espelho");

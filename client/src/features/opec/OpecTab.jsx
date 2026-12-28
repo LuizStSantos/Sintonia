@@ -133,7 +133,7 @@ export function OpecTab({ items, onCreate, onUpdate, onDelete, canEdit = true, c
       <Toolbar
         search={search} setSearch={setSearch}
         placeholder="Buscar por nome do VT, programa ou cliente..."
-        extraActions={<RelatorioBotao tipo="break" items={items} />}
+        extraActions={<RelatorioBotao tipo="break" items={items} clientesCadastro={clientesCadastroItems} />}
         extraFilter={
           <>
             <Select className="select-filter" value={programaFilter} onChange={(e) => setProgramaFilter(e.target.value)}>
