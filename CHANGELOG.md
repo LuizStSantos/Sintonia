@@ -6,6 +6,10 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+## [1.52.0] — 2026-12-28
+
+Cliente 1.52.0 · servidor 1.28.0
+
 ### Adicionado
 - **Relatórios com os dados das empresas** (Contas a receber, Contas a pagar e
   OPEC): dois campos novos escolhem o que sai no topo do PDF —
