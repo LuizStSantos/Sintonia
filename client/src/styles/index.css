@@ -3502,3 +3502,5 @@ button, input, select, textarea{ font-family:inherit; }
 .empresa-form{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:4px 14px; padding:12px; border:1px solid var(--border); border-radius:10px; margin-bottom:4px; }
 .empresa-form-acoes{ grid-column:1 / -1; display:flex; justify-content:flex-end; gap:8px; margin-top:6px; }
 .backup-section .empresas-vazio{ color:var(--text-dimmer); }
+.rel-contratante{ min-height:40px; align-items:center; }
+.rel-contratante.desativado{ opacity:.6; }
