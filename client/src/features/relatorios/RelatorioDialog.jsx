@@ -484,12 +484,15 @@ export function RelatorioDialog({ tipo, items: itensDaPagina, clientesCadastro, 
                   {empresas.map((e) => <option key={e.id} value={e.id}>{nomeDaEmpresa(e)}</option>)}
                 </Select>
               </Field>
-              <Field label="Contratante (o cliente)">
-                <label className={`checkbox-field checkbox-inline rel-contratante${cliente ? "" : " desativado"}`}>
+              {/* Não usa <Field>: ele é um <label> e aplica o estilo de campo de
+                  texto a todo <input> dentro, o que entortava a caixa de marcar. */}
+              <div className="rel-contratante-campo">
+                <span className="field-label">Contratante (o cliente)</span>
+                <label className={`rel-contratante${cliente ? "" : " desativado"}`}>
                   <input type="checkbox" className="app-checkbox" checked={!!cliente && mostrarContratante} disabled={!cliente} onChange={(e) => escolherMostrarContratante(e.target.checked)} />
                   <span>{!cliente ? "Escolha um cliente" : cadastroDoCliente ? "Mostrar os dados no PDF" : "Mostrar no PDF (sem cadastro: só o nome)"}</span>
                 </label>
-              </Field>
+              </div>
               {tipo === "break" && (
                 <>
                   <Field label="Programa">
