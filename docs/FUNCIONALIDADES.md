@@ -336,16 +336,16 @@ sai só com o relatório, sem menu nem pop-up). O botão aparece para quem
 enxerga a página (inclusive quem só pode visualizar); a permissão separada
 "Relatórios" deixou de existir. Os títulos de cada seção ("Por mês", "Lançamentos detalhados") têm espaço folgado em relação às tabelas.
 
-**Empresas no topo do PDF** (nos três relatórios): dois campos escolhem o que
-sai no cabeçalho, cada um com a opção "Nenhum (não mostrar)":
+**Empresas no topo do PDF** (nos três relatórios): o que sai no cabeçalho:
 - **Prestador do serviço** — uma das empresas cadastradas em **Configurações →
   Geral → Empresas nos relatórios** (nome fantasia, razão social, CNPJ e, se
   quiser, endereço, telefone e e-mail). Dá para ter várias e trocar a cada
   relatório; a última escolha fica guardada no navegador.
-- **Contratante** — vem do cadastro de **Clientes / Fornecedores**. Ao escolher
-  o cliente do relatório, o contratante é preenchido sozinho quando o nome
-  bate com o nome fantasia ou a razão social do cadastro; dá para trocar ou
-  tirar.
+- **Contratante** — é o próprio **cliente** escolhido no filtro. Os dados
+  (razão social, CNPJ, endereço...) vêm do cadastro de **Clientes /
+  Fornecedores** quando o nome bate com o nome fantasia ou a razão social
+  (sem diferença de acento, maiúscula ou pontuação); sem cadastro, sai só o
+  nome. Uma caixa de marcar tira o contratante do PDF.
 
 Os três relatórios:
 

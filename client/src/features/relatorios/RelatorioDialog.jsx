@@ -18,8 +18,11 @@ import { nomeDaEmpresa } from "../configuracoes/EmpresasSecao.jsx";
 
 const DIAS_ABREV = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const CHAVE_PRESTADORA = "sintonia:relatorio-prestadora";
-const normalizar = (t) => String(t || "").trim().toLocaleLowerCase("pt-BR");
+const CHAVE_CONTRATANTE = "sintonia:relatorio-mostrar-contratante";
+// Compara nomes sem acento, maiúscula, espaço ou pontuação ("Detran/GO" = "DETRAN - GO").
+const normalizar = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").replace(/[^a-z0-9]/g, "");
 const lerPrestadora = () => { try { return localStorage.getItem(CHAVE_PRESTADORA) || ""; } catch { return ""; } };
+const lerMostrarContratante = () => { try { return localStorage.getItem(CHAVE_CONTRATANTE) !== "0"; } catch { return true; } };
 
 // Dados de uma empresa no topo do relatório (prestador ou contratante).
 function BlocoEmpresa({ rotulo, empresa }) {
@@ -58,25 +61,29 @@ export function RelatorioDialog({ tipo, items: itensDaPagina, clientesCadastro, 
 
   // Dados das empresas no topo do PDF: quem presta o serviço (Configurações >
   // Geral; a última escolha fica guardada neste navegador) e quem contratou
-  // (cadastro de Clientes / Fornecedores; acompanha o cliente escolhido).
+  // (é o próprio cliente escolhido no filtro; os dados vêm do cadastro de
+  // Clientes / Fornecedores, e sem cadastro sai só o nome).
   const empresas = useEmpresas();
   const [prestadoraId, setPrestadoraId] = useState(lerPrestadora);
-  const [contratanteId, setContratanteId] = useState("");
+  const [mostrarContratante, setMostrarContratante] = useState(lerMostrarContratante);
   const prestadora = empresas.find((e) => e.id === prestadoraId) || null;
   const cadastros = useMemo(
     () => (clientesCadastro || []).filter((c) => c && c.id && nomeDaEmpresa(c)).sort((a, b) => nomeDaEmpresa(a).localeCompare(nomeDaEmpresa(b), "pt-BR")),
     [clientesCadastro],
   );
-  const contratante = cadastros.find((c) => c.id === contratanteId) || null;
+  const cadastroDoCliente = useMemo(() => {
+    const n = normalizar(cliente);
+    return n ? cadastros.find((c) => normalizar(c.nomeFantasia) === n || normalizar(c.razaoSocial) === n) || null : null;
+  }, [cliente, cadastros]);
+  const contratante = cliente && mostrarContratante ? cadastroDoCliente || { nomeFantasia: cliente } : null;
+  const escolherMostrarContratante = (v) => {
+    setMostrarContratante(v);
+    try { localStorage.setItem(CHAVE_CONTRATANTE, v ? "1" : "0"); } catch { /* sem storage */ }
+  };
   const escolherPrestadora = (id) => {
     setPrestadoraId(id);
     try { if (id) localStorage.setItem(CHAVE_PRESTADORA, id); else localStorage.removeItem(CHAVE_PRESTADORA); } catch { /* sem storage */ }
   };
-  useEffect(() => {
-    const n = normalizar(cliente);
-    const achado = n ? cadastros.find((c) => normalizar(c.nomeFantasia) === n || normalizar(c.razaoSocial) === n) : null;
-    setContratanteId(achado ? achado.id : "");
-  }, [cliente, cadastros]);
 
   const items = itensDaPagina || [];
   const breaksItems = itensDaPagina || [];
@@ -477,12 +484,15 @@ export function RelatorioDialog({ tipo, items: itensDaPagina, clientesCadastro, 
                   {empresas.map((e) => <option key={e.id} value={e.id}>{nomeDaEmpresa(e)}</option>)}
                 </Select>
               </Field>
-              <Field label="Contratante">
-                <Select value={contratanteId} onChange={(e) => setContratanteId(e.target.value)}>
-                  <option value="">Nenhum (não mostrar)</option>
-                  {cadastros.map((c) => <option key={c.id} value={c.id}>{nomeDaEmpresa(c)}</option>)}
-                </Select>
-              </Field>
+              {/* Não usa <Field>: ele é um <label> e aplica o estilo de campo de
+                  texto a todo <input> dentro, o que entortava a caixa de marcar. */}
+              <div className="rel-contratante-campo">
+                <span className="field-label">Contratante (o cliente)</span>
+                <label className={`rel-contratante${cliente ? "" : " desativado"}`}>
+                  <input type="checkbox" className="app-checkbox" checked={!!cliente && mostrarContratante} disabled={!cliente} onChange={(e) => escolherMostrarContratante(e.target.checked)} />
+                  <span>{!cliente ? "Escolha um cliente" : cadastroDoCliente ? "Mostrar os dados no PDF" : "Mostrar no PDF (sem cadastro: só o nome)"}</span>
+                </label>
+              </div>
               {tipo === "break" && (
                 <>
                   <Field label="Programa">

@@ -6,6 +6,12 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Alterado
+- Relatórios: o **contratante** passa a ser o próprio cliente escolhido no
+  filtro (sem campo separado). Os dados vêm de Clientes / Fornecedores — o nome
+  é comparado sem acento, maiúscula ou pontuação — e, sem cadastro, sai só o
+  nome. Uma caixa de marcar tira o contratante do PDF.
+
 ## [1.52.0] — 2026-12-28
 
 Cliente 1.52.0 · servidor 1.28.0
