@@ -334,7 +334,20 @@ Não existe mais uma aba "Relatórios" no menu. Em vez disso, as páginas
 um botão **Baixar PDF** (mesmo mecanismo de impressão do navegador; o PDF
 sai só com o relatório, sem menu nem pop-up). O botão aparece para quem
 enxerga a página (inclusive quem só pode visualizar); a permissão separada
-"Relatórios" deixou de existir. Os títulos de cada seção ("Por mês", "Lançamentos detalhados") têm espaço folgado em relação às tabelas. Os três relatórios:
+"Relatórios" deixou de existir. Os títulos de cada seção ("Por mês", "Lançamentos detalhados") têm espaço folgado em relação às tabelas.
+
+**Empresas no topo do PDF** (nos três relatórios): dois campos escolhem o que
+sai no cabeçalho, cada um com a opção "Nenhum (não mostrar)":
+- **Prestador do serviço** — uma das empresas cadastradas em **Configurações →
+  Geral → Empresas nos relatórios** (nome fantasia, razão social, CNPJ e, se
+  quiser, endereço, telefone e e-mail). Dá para ter várias e trocar a cada
+  relatório; a última escolha fica guardada no navegador.
+- **Contratante** — vem do cadastro de **Clientes / Fornecedores**. Ao escolher
+  o cliente do relatório, o contratante é preenchido sozinho quando o nome
+  bate com o nome fantasia ou a razão social do cadastro; dá para trocar ou
+  tirar.
+
+Os três relatórios:
 
 - **Contas a Receber** e **Contas a Pagar**: escolha um período por mês/ano
   ("De" até "Até"), e o relatório mostra o total do período, quanto está
@@ -441,7 +454,7 @@ permissão por usuário, igual às outras abas.
 ## Configurações (só administradores)
 Uma única aba do menu, **Configurações**, reúne o que antes eram quatro itens
 separados, em abas internas: **Geral**, **Usuários**, **Backup**, **Histórico**,
-**Espelho** e **Chat**. A aba **Geral** guarda o **fuso horário do sistema** (ver "Fuso horário" no fim deste arquivo). O funcionamento de cada uma está nas seções abaixo
+**Espelho** e **Chat**. A aba **Geral** guarda o **fuso horário do sistema** (ver "Fuso horário" no fim deste arquivo). Também tem o cadastro das **empresas nos relatórios** (quem presta o serviço; ver "Relatórios"). Só o administrador edita; todos escolhem no relatório. Entra no backup. O funcionamento de cada uma está nas seções abaixo
 (Usuários, Backup, Histórico); a aba **Espelho** define por quantos dias um
 espelho salvo é guardado (contados da criação, padrão 30, de 1 a 365) — ver
 "Expiração automática" na seção do Espelho; a aba **Chat** mostra o **espaço ocupado pelo chat**:

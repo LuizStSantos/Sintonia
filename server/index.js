@@ -35,6 +35,8 @@ import {
   getRedes,
   setRedes,
   restaurarRedes,
+  getEmpresas,
+  setEmpresas,
   REDES_PADRAO,
   getFuso,
   db,
@@ -651,6 +653,17 @@ app.delete("/api/config/redes", requireAuth, requireAdmin, (req, res) => {
   restaurarRedes();
   avisarRedes();
   res.json(configRedes());
+});
+
+// Empresas que prestam o serviço, para o topo dos relatórios (Configurações > Geral).
+// Qualquer pessoa logada lê (para escolher no relatório); só o administrador edita.
+function avisarEmpresas() { broadcastAll({ type: "empresas-config", payload: { empresas: getEmpresas() } }); }
+app.get("/api/config/empresas", requireAuth, (req, res) => res.json({ empresas: getEmpresas() }));
+app.put("/api/config/empresas", requireAuth, requireAdmin, (req, res) => {
+  const r = setEmpresas(req.body?.empresas);
+  if (r.error) return res.status(400).json({ error: r.error });
+  avisarEmpresas();
+  res.json(r);
 });
 
 // Espaço de cada usuário para fotos/vídeos do Início (Configurações > Geral).

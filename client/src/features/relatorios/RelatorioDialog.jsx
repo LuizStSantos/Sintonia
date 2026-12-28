@@ -13,13 +13,35 @@ import { Field } from "../../components/common/Field.jsx";
 import { DateInput } from "../../components/common/DateInput.jsx";
 import { Select } from "../../components/common/Select.jsx";
 import { formatDataHora } from "../../lib/fuso.js";
+import { useEmpresas } from "../configuracoes/useEmpresas.js";
+import { nomeDaEmpresa } from "../configuracoes/EmpresasSecao.jsx";
 
 const DIAS_ABREV = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const CHAVE_PRESTADORA = "sintonia:relatorio-prestadora";
+const normalizar = (t) => String(t || "").trim().toLocaleLowerCase("pt-BR");
+const lerPrestadora = () => { try { return localStorage.getItem(CHAVE_PRESTADORA) || ""; } catch { return ""; } };
+
+// Dados de uma empresa no topo do relatório (prestador ou contratante).
+function BlocoEmpresa({ rotulo, empresa }) {
+  if (!empresa) return null;
+  const nome = nomeDaEmpresa(empresa);
+  const contato = [empresa.telefone, empresa.email].filter(Boolean).join(" · ");
+  return (
+    <div className="report-parte">
+      <span className="report-parte-rotulo">{rotulo}</span>
+      <strong>{nome}</strong>
+      {empresa.razaoSocial && empresa.razaoSocial !== nome && <span>Razão social: {empresa.razaoSocial}</span>}
+      {empresa.cnpj && <span>CNPJ: {empresa.cnpj}</span>}
+      {empresa.endereco && <span>{empresa.endereco}</span>}
+      {contato && <span>{contato}</span>}
+    </div>
+  );
+}
 
 // Pop-up de relatório aberto pelo botão "Relatório" das páginas Contas a
 // receber, Contas a pagar e OPEC. `tipo`: "receber" | "pagar" | "break";
 // `items`: a lista completa daquela página.
-export function RelatorioDialog({ tipo, items: itensDaPagina, onClose }) {
+export function RelatorioDialog({ tipo, items: itensDaPagina, clientesCadastro, onClose }) {
   const hoje = todayISO();
   const anoAtual = hoje.slice(0, 4);
   const mesAtual = hoje.slice(5, 7);
@@ -33,6 +55,28 @@ export function RelatorioDialog({ tipo, items: itensDaPagina, onClose }) {
   const [cliente, setCliente] = useState(""); // "" = todos os clientes
   const [programa, setPrograma] = useState(""); // OPEC: "" = todos os programas
   const [visao, setVisao] = useState("resumo"); // OPEC: "resumo" | "dia"
+
+  // Dados das empresas no topo do PDF: quem presta o serviço (Configurações >
+  // Geral; a última escolha fica guardada neste navegador) e quem contratou
+  // (cadastro de Clientes / Fornecedores; acompanha o cliente escolhido).
+  const empresas = useEmpresas();
+  const [prestadoraId, setPrestadoraId] = useState(lerPrestadora);
+  const [contratanteId, setContratanteId] = useState("");
+  const prestadora = empresas.find((e) => e.id === prestadoraId) || null;
+  const cadastros = useMemo(
+    () => (clientesCadastro || []).filter((c) => c && c.id && nomeDaEmpresa(c)).sort((a, b) => nomeDaEmpresa(a).localeCompare(nomeDaEmpresa(b), "pt-BR")),
+    [clientesCadastro],
+  );
+  const contratante = cadastros.find((c) => c.id === contratanteId) || null;
+  const escolherPrestadora = (id) => {
+    setPrestadoraId(id);
+    try { if (id) localStorage.setItem(CHAVE_PRESTADORA, id); else localStorage.removeItem(CHAVE_PRESTADORA); } catch { /* sem storage */ }
+  };
+  useEffect(() => {
+    const n = normalizar(cliente);
+    const achado = n ? cadastros.find((c) => normalizar(c.nomeFantasia) === n || normalizar(c.razaoSocial) === n) : null;
+    setContratanteId(achado ? achado.id : "");
+  }, [cliente, cadastros]);
 
   const items = itensDaPagina || [];
   const breaksItems = itensDaPagina || [];
@@ -191,6 +235,13 @@ export function RelatorioDialog({ tipo, items: itensDaPagina, onClose }) {
         </p>
         <p className="report-print-meta">Gerado em {formatDataHora(new Date())}</p>
       </div>
+
+      {(prestadora || contratante) && (
+        <div className="report-partes">
+          <BlocoEmpresa rotulo="Prestador do serviço" empresa={prestadora} />
+          <BlocoEmpresa rotulo="Contratante" empresa={contratante} />
+        </div>
+      )}
 
       {tipo === "break" && visao === "dia" ? (
         <>
@@ -418,6 +469,18 @@ export function RelatorioDialog({ tipo, items: itensDaPagina, onClose }) {
                 <Select value={cliente} onChange={(e) => setCliente(e.target.value)}>
                   <option value="">Todos os clientes</option>
                   {clienteOptions.map((nome) => <option key={nome} value={nome}>{nome}</option>)}
+                </Select>
+              </Field>
+              <Field label="Prestador do serviço">
+                <Select value={prestadora ? prestadoraId : ""} onChange={(e) => escolherPrestadora(e.target.value)}>
+                  <option value="">Nenhum (não mostrar)</option>
+                  {empresas.map((e) => <option key={e.id} value={e.id}>{nomeDaEmpresa(e)}</option>)}
+                </Select>
+              </Field>
+              <Field label="Contratante">
+                <Select value={contratanteId} onChange={(e) => setContratanteId(e.target.value)}>
+                  <option value="">Nenhum (não mostrar)</option>
+                  {cadastros.map((c) => <option key={c.id} value={c.id}>{nomeDaEmpresa(c)}</option>)}
                 </Select>
               </Field>
               {tipo === "break" && (

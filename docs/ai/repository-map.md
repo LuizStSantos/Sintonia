@@ -7,14 +7,14 @@
 - `(root)/`: 7 arquivos
 - `.claude/`: 11 arquivos
 - `.github/`: 3 arquivos
-- `client/`: 135 arquivos
+- `client/`: 137 arquivos
 - `docs/`: 5 arquivos
 - `qa/`: 1 arquivos
 - `server/`: 15 arquivos
 
 ## Linguagens e formatos
 
-- JavaScript: 144
+- JavaScript: 146
 - Markdown: 16
 - JSON: 5
 - YAML: 4

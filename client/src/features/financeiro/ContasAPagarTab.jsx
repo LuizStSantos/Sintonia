@@ -181,7 +181,7 @@ export function ContasAPagarTab({ items, onCreate, onUpdate, onDelete, canEdit =
                 <CalendarX size={15} /> Cancelar contas
               </button>
             )}
-            <RelatorioBotao tipo="pagar" items={items} />
+            <RelatorioBotao tipo="pagar" items={items} clientesCadastro={clientesCadastroItems} />
           </>
         }
       />

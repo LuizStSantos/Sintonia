@@ -4,7 +4,7 @@ import { getAppSecret } from "./auth.js";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { db, COLLECTIONS, getFuso, hojeISO } from "./db.js";
+import { db, COLLECTIONS, getFuso, hojeISO, getEmpresas, setEmpresas } from "./db.js";
 import { montarEmailBackup, ROTULOS_CONTAGEM, formatarTamanho, textoFrequencia, textoProximo } from "./backupEmail.js";
 
 /* ---------------------------------------------------------
@@ -40,6 +40,7 @@ export function exportAllData() {
     data,
     users,
     todos,
+    empresas: getEmpresas(),
   };
 }
 
@@ -114,6 +115,12 @@ export function restoreAllData(backupOriginal) {
         if (!t || !t.id) continue;
         stmt.run(t.id, JSON.stringify(t));
       }
+    }
+    // Empresas dos relatórios: só backups novos trazem; nos antigos fica o
+    // cadastro atual.
+    if (Array.isArray(backup.empresas)) {
+      const r = setEmpresas(backup.empresas);
+      if (r.error) throw new Error(`Empresas do backup: ${r.error}`);
     }
   });
   tx();

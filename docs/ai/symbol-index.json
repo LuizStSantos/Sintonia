@@ -152,9 +152,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "6ee79901067bbaf4e779ea660d135c05295a9c4c39631b690ec24b0be199501f",
+      "sha256": "997d707dbb8aa8e1d879ccb0ae3d2e84b28d2e55a68d044fab1dc4037255507d",
       "language": "Markdown",
-      "bytes": 4052,
+      "bytes": 5556,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -170,9 +170,9 @@
       "symbols": []
     },
     "README.md": {
-      "sha256": "f2afaa5989e4c92e1a0ac00becb87cdaa51e4619a0324dc89b1f6ef0997b72b4",
+      "sha256": "0cb501a8a09ae526bd10fae83fa79350df9280b94d3cf47a7dc42b3b728abd1d",
       "language": "Markdown",
-      "bytes": 7063,
+      "bytes": 7650,
       "symbols": []
     },
     "client/index.html": {
@@ -182,13 +182,13 @@
       "symbols": []
     },
     "client/package-lock.json": {
-      "sha256": "58f126eb153ffbf2a05ced734ef7195a7fc70a7c19aa2a2b40061b832895bd3d",
+      "sha256": "24ff9d82e6b094a074b3a27c66e64d0aecc80f02e143c67c6103e7eeae77df80",
       "language": "JSON",
       "bytes": 60792,
       "symbols": []
     },
     "client/package.json": {
-      "sha256": "7aa8f9f661633ae4fe3a4967c1652d36066d1e37f585ee03a3d2c2eff7d03f55",
+      "sha256": "f0c7186c51839cc6c0c96cbc22b5b6523df336305855a2534c12a7f6fbf3b885",
       "language": "JSON",
       "bytes": 508,
       "symbols": []
@@ -413,9 +413,9 @@
       ]
     },
     "client/src/api/configuracoes.js": {
-      "sha256": "0bf7447a41761231fe315b3a9377fcd59340cb87f33ca86a053464174c13f3f5",
+      "sha256": "0e45d9c238aa9f50077a4ca9ffd9301920c93e358b2881d4caac4bb514770afa",
       "language": "JavaScript",
-      "bytes": 2725,
+      "bytes": 2989,
       "symbols": [
         {
           "name": "req",
@@ -500,6 +500,14 @@
         {
           "name": "apiResetInicioEspaco",
           "line": 28
+        },
+        {
+          "name": "apiGetEmpresas",
+          "line": 29
+        },
+        {
+          "name": "apiSetEmpresas",
+          "line": 30
         }
       ]
     },
@@ -1929,17 +1937,44 @@
       ]
     },
     "client/src/features/configuracoes/ConfiguracoesTab.jsx": {
-      "sha256": "9166d2414783356f9a7cdfbf31dca9e3c57f0176b45b84905cd2fc8c241f43a3",
+      "sha256": "948f46603be37a044c7db7448357ce2dc4184c420959c3512ed2a48f3b667fb0",
       "language": "JavaScript",
-      "bytes": 2017,
+      "bytes": 2087,
       "symbols": [
         {
           "name": "ConfiguracoesTab",
-          "line": 21
+          "line": 22
         },
         {
           "name": "escolher",
-          "line": 25
+          "line": 26
+        }
+      ]
+    },
+    "client/src/features/configuracoes/EmpresasSecao.jsx": {
+      "sha256": "88a299341812ca1880c2c9c3b9a0e7871a72ba75f96fba17984475984bd35920",
+      "language": "JavaScript",
+      "bytes": 5293,
+      "symbols": [
+        {
+          "name": "nomeDaEmpresa",
+          "line": 9
+        },
+        {
+          "name": "EmpresasSecao",
+          "line": 13
+        },
+        {
+          "name": "gravar",
+          "line": 21
+        },
+        {
+          "name": "salvar",
+          "line": 26
+        },
+        {
+          "name": "campo",
+          "line": 34
         }
       ]
     },
@@ -2143,6 +2178,17 @@
         }
       ]
     },
+    "client/src/features/configuracoes/useEmpresas.js": {
+      "sha256": "85c203af9a908b05ceac7964a5843d10a56fa8c71844f26634194e3bf2cdb5b8",
+      "language": "JavaScript",
+      "bytes": 873,
+      "symbols": [
+        {
+          "name": "useEmpresas",
+          "line": 8
+        }
+      ]
+    },
     "client/src/features/configuracoes/useRedes.js": {
       "sha256": "67e75832d5415dd4907ec56885a2943f51c810055dfb704b0a3fc6993f2e1fce",
       "language": "JavaScript",
@@ -2263,9 +2309,9 @@
       ]
     },
     "client/src/features/espelho/EspelhoMateriasModal.jsx": {
-      "sha256": "ba9f0b33bc94e5b20a034b9d4131b5d26758f5a033a4ed49d9f75247d058ac64",
+      "sha256": "3f4bd9cc4dfc68141535f1e0d12e591c9ac0693c7ea00dfc8024936e152d9811",
       "language": "JavaScript",
-      "bytes": 8069,
+      "bytes": 8320,
       "symbols": [
         {
           "name": "EspelhoMateriasModal",
@@ -2277,15 +2323,15 @@
         },
         {
           "name": "toggleSelecao",
-          "line": 63
+          "line": 64
         },
         {
           "name": "executarConfirmacao",
-          "line": 72
+          "line": 73
         },
         {
           "name": "confirmar",
-          "line": 77
+          "line": 78
         }
       ]
     },
@@ -2498,9 +2544,9 @@
       ]
     },
     "client/src/features/financeiro/ContasAPagarTab.jsx": {
-      "sha256": "8b976ace02ee61348c360369ee5195f80076a86287d6270dabdcd6d18e3bada2",
+      "sha256": "66a6a56cbad941e4475c3f742965313451fae2bae4521e3721de32a7f7d0ef70",
       "language": "JavaScript",
-      "bytes": 26007,
+      "bytes": 26048,
       "symbols": [
         {
           "name": "ContasAPagarTab",
@@ -2525,9 +2571,9 @@
       ]
     },
     "client/src/features/financeiro/ContasAReceberTab.jsx": {
-      "sha256": "5180a4124e2b44f65a10c278567fc22b4512397782829ea898e9e1569e4efa7e",
+      "sha256": "fabe790da33ba2cc4777a5622f3a0747a46017266ea2db40f88534ffefe2ca84",
       "language": "JavaScript",
-      "bytes": 21814,
+      "bytes": 21855,
       "symbols": [
         {
           "name": "ContasAReceberTab",
@@ -2736,25 +2782,25 @@
       ]
     },
     "client/src/features/materias/MateriasTab.jsx": {
-      "sha256": "4b03421933dff9ff2cf0dbd6be8dc0e9dc154bafa70bee463c3a7533e6958c3c",
+      "sha256": "82560455567414b1ce73389029328153681e960f1353540924b4d329156d6a9e",
       "language": "JavaScript",
-      "bytes": 13183,
+      "bytes": 13489,
       "symbols": [
         {
           "name": "MateriasTab",
-          "line": 38
+          "line": 39
         },
         {
           "name": "openNew",
-          "line": 51
+          "line": 52
         },
         {
           "name": "openEdit",
-          "line": 56
+          "line": 57
         },
         {
           "name": "save",
-          "line": 61
+          "line": 62
         }
       ]
     },
@@ -2822,9 +2868,9 @@
       ]
     },
     "client/src/features/opec/OpecTab.jsx": {
-      "sha256": "9f53c020d67e3305d92e18eb835649c28a39b31e97c227abdca19cf86fbb8885",
+      "sha256": "a5094c954d45c00cd29641e390e3262f497c795f656e9824b88df67d058fee01",
       "language": "JavaScript",
-      "bytes": 20393,
+      "bytes": 20434,
       "symbols": [
         {
           "name": "OpecTab",
@@ -2872,9 +2918,9 @@
       ]
     },
     "client/src/features/relatorios/RelatorioBotao.jsx": {
-      "sha256": "009b1cc6b1f119b379c8840b94f8a0bdf201f6d0ffe287a6549188893bc574a4",
+      "sha256": "f8ef81ebb39c77702614dc4cd4470acf17451ab88fa579d6ee34bd1f228137b0",
       "language": "JavaScript",
-      "bytes": 660,
+      "bytes": 714,
       "symbols": [
         {
           "name": "RelatorioBotao",
@@ -2883,21 +2929,37 @@
       ]
     },
     "client/src/features/relatorios/RelatorioDialog.jsx": {
-      "sha256": "1d12d77528a613ba29fac4c138ee6e84e0ee88dcdbd710df6602b3fb4079730c",
+      "sha256": "36df32abe92af7e4c1f066d4aee604c42ee8433a6c5599b8e3f6666f1721f815",
       "language": "JavaScript",
-      "bytes": 21695,
+      "bytes": 25007,
       "symbols": [
         {
-          "name": "RelatorioDialog",
+          "name": "normalizar",
+          "line": 21
+        },
+        {
+          "name": "lerPrestadora",
           "line": 22
         },
         {
+          "name": "BlocoEmpresa",
+          "line": 25
+        },
+        {
+          "name": "RelatorioDialog",
+          "line": 44
+        },
+        {
+          "name": "escolherPrestadora",
+          "line": 71
+        },
+        {
           "name": "onKey",
-          "line": 43
+          "line": 87
         },
         {
           "name": "formatMesAno",
-          "line": 171
+          "line": 215
         }
       ]
     },
@@ -3590,9 +3652,9 @@
       ]
     },
     "client/src/lib/veiculacao.js": {
-      "sha256": "e4e8ddb367fdd9dae8e50ae56a24be3e45d3e50e40a87c5353386d71b43b3b7e",
+      "sha256": "450f9498a2a48d48c776a72aad8ca8da13166d6ed6186953cc24b53082aff760",
       "language": "JavaScript",
-      "bytes": 2091,
+      "bytes": 2242,
       "symbols": [
         {
           "name": "normalizeVeiculacao",
@@ -3611,8 +3673,12 @@
           "line": 24
         },
         {
+          "name": "foiVeiculada",
+          "line": 35
+        },
+        {
           "name": "ordenarMaisRecentes",
-          "line": 42
+          "line": 43
         }
       ]
     },
@@ -3623,9 +3689,9 @@
       "symbols": []
     },
     "client/src/styles/index.css": {
-      "sha256": "efccb1fe06d5a66bcfa6b8f1f13dc65dab57ed844f6f7fcc62b9b267dbb2869b",
+      "sha256": "2dafb918c38f43bc2ca927161272929291124a2a156287b819ffcb3ca57cee54",
       "language": "CSS",
-      "bytes": 165334,
+      "bytes": 167315,
       "symbols": []
     },
     "client/vite.config.js": {
@@ -3641,9 +3707,9 @@
       "symbols": []
     },
     "docs/API.md": {
-      "sha256": "ecb9eaf194049940dc62c66161818ab7aa32fc8f4c816a0ae681d36f5929530d",
+      "sha256": "fd0e66ab2580394dbeeb4c742d0f09cefb94c26c7dd74767d0d66196fdea9f45",
       "language": "Markdown",
-      "bytes": 31268,
+      "bytes": 31812,
       "symbols": []
     },
     "docs/ARQUITETURA.md": {
@@ -3665,15 +3731,15 @@
       "symbols": []
     },
     "docs/FUNCIONALIDADES.md": {
-      "sha256": "e69eb72e76b01c9b9ad6fcb75a305ac153987a01d33f90fd912d45f967930d32",
+      "sha256": "8a0d0ab9c7bfa7c627ded93bb4a68bfdb8e20ccc39140bf4705c996f171c45cc",
       "language": "Markdown",
-      "bytes": 75009,
+      "bytes": 76051,
       "symbols": []
     },
     "qa/screenshots/gerar.mjs": {
-      "sha256": "203574fec8e520004ad8e5bb40d69cee1ee3555e10af10979da52b791c2e48bb",
+      "sha256": "9ba63ed1448cc2117c9847cff2c301eb9d519b2e41550fc454ee6fc8dd3d7da7",
       "language": "Other",
-      "bytes": 16467,
+      "bytes": 18631,
       "symbols": []
     },
     "server/auth.js": {
@@ -3700,9 +3766,9 @@
       ]
     },
     "server/backup.js": {
-      "sha256": "b2b30a8df5f2c03fde4abddf803d70c75a95193327a5345056afce8853f382b1",
+      "sha256": "b08465525721420c842f1c950e7e7060279d5e927a47348aae5f9af353ea7536",
       "language": "JavaScript",
-      "bytes": 18049,
+      "bytes": 18369,
       "symbols": [
         {
           "name": "exportAllData",
@@ -3710,95 +3776,95 @@
         },
         {
           "name": "normalizarBackupLegado",
-          "line": 53
+          "line": 54
         },
         {
           "name": "restoreAllData",
-          "line": 78
+          "line": 79
         },
         {
           "name": "listarEnvios",
-          "line": 149
-        },
-        {
-          "name": "registrarEnvio",
           "line": 156
         },
         {
+          "name": "registrarEnvio",
+          "line": 163
+        },
+        {
           "name": "contarBackup",
-          "line": 172
+          "line": 179
         },
         {
           "name": "ultimoEnvioAutomatico",
-          "line": 189
+          "line": 196
         },
         {
           "name": "getBackupConfig",
-          "line": 194
+          "line": 201
         },
         {
           "name": "setBackupConfig",
-          "line": 208
+          "line": 215
         },
         {
           "name": "limparErroEnvio",
-          "line": 224
+          "line": 231
         },
         {
           "name": "chaveSmtp",
-          "line": 256
+          "line": 263
         },
         {
           "name": "cifrar",
-          "line": 260
-        },
-        {
-          "name": "decifrar",
           "line": 267
         },
         {
+          "name": "decifrar",
+          "line": 274
+        },
+        {
           "name": "smtpEfetivo",
-          "line": 278
+          "line": 285
         },
         {
           "name": "getSmtpPublico",
-          "line": 291
+          "line": 298
         },
         {
           "name": "setSmtp",
-          "line": 304
+          "line": 311
         },
         {
           "name": "limparSmtp",
-          "line": 317
+          "line": 324
         },
         {
           "name": "getTransport",
-          "line": 322
+          "line": 329
         },
         {
           "name": "isSmtpConfigured",
-          "line": 333
+          "line": 340
         },
         {
           "name": "sendBackupEmail",
-          "line": 337
+          "line": 344
         },
         {
           "name": "enviarBackupEmail",
-          "line": 348
+          "line": 355
         },
         {
           "name": "dataLocalISO",
-          "line": 398
+          "line": 405
         },
         {
           "name": "checkAndRunScheduled",
-          "line": 411
+          "line": 418
         },
         {
           "name": "startBackupScheduler",
-          "line": 433
+          "line": 440
         }
       ]
     },
@@ -3989,9 +4055,9 @@
       ]
     },
     "server/db.js": {
-      "sha256": "64092522ffc65bcafc92282aaa2f017d734c48a543d195683d79db0570315633",
+      "sha256": "b65ec7b4517d3efbaa4266d317f3a0c71d9f489ad2a480da339ba4a55f43f9d8",
       "language": "JavaScript",
-      "bytes": 44124,
+      "bytes": 46259,
       "symbols": [
         {
           "name": "tableExists",
@@ -4038,164 +4104,172 @@
           "line": 241
         },
         {
+          "name": "getEmpresas",
+          "line": 255
+        },
+        {
+          "name": "setEmpresas",
+          "line": 261
+        },
+        {
           "name": "todayISO",
-          "line": 246
+          "line": 287
         },
         {
           "name": "seedIfEmpty",
-          "line": 248
+          "line": 289
         },
         {
           "name": "seedAdminIfEmpty",
-          "line": 315
+          "line": 356
         },
         {
           "name": "addMonthsISO",
-          "line": 336
+          "line": 377
         },
         {
           "name": "monthsBetweenISO",
-          "line": 354
+          "line": 395
         },
         {
           "name": "replenishContaFixa",
-          "line": 368
+          "line": 409
         },
         {
           "name": "parseUserRow",
-          "line": 427
+          "line": 468
         },
         {
           "name": "primeirosDoisNomes",
-          "line": 449
+          "line": 490
         },
         {
           "name": "nomeExibicao",
-          "line": 457
+          "line": 498
         },
         {
           "name": "listUsers",
-          "line": 461
+          "line": 502
         },
         {
           "name": "getUserRowByUsername",
-          "line": 467
+          "line": 508
         },
         {
           "name": "getUserById",
-          "line": 471
-        },
-        {
-          "name": "countAdmins",
-          "line": 476
-        },
-        {
-          "name": "createUser",
-          "line": 480
-        },
-        {
-          "name": "updateUser",
-          "line": 488
-        },
-        {
-          "name": "deleteUser",
-          "line": 505
-        },
-        {
-          "name": "updateUserFoto",
           "line": 512
         },
         {
+          "name": "countAdmins",
+          "line": 517
+        },
+        {
+          "name": "createUser",
+          "line": 521
+        },
+        {
+          "name": "updateUser",
+          "line": 529
+        },
+        {
+          "name": "deleteUser",
+          "line": 546
+        },
+        {
+          "name": "updateUserFoto",
+          "line": 553
+        },
+        {
           "name": "listItems",
-          "line": 519
+          "line": 560
         },
         {
           "name": "getItem",
-          "line": 527
+          "line": 568
         },
         {
           "name": "createItem",
-          "line": 532
+          "line": 573
         },
         {
           "name": "updateItem",
-          "line": 545
+          "line": 586
         },
         {
           "name": "deleteItem",
-          "line": 564
+          "line": 605
         },
         {
           "name": "getEspelhoRetencaoDias",
-          "line": 587
+          "line": 628
         },
         {
           "name": "setEspelhoRetencaoDias",
-          "line": 592
+          "line": 633
         },
         {
           "name": "restaurarEspelhoRetencaoDias",
-          "line": 602
+          "line": 643
         },
         {
           "name": "criadoEmDeUpdatedAt",
-          "line": 608
+          "line": 649
         },
         {
           "name": "espelhosComCriacao",
-          "line": 616
+          "line": 657
         },
         {
           "name": "contarEspelhosQueVenceriam",
-          "line": 634
+          "line": 675
         },
         {
           "name": "pruneEspelhosVencidos",
-          "line": 642
+          "line": 683
         },
         {
           "name": "pruneEntrevistadosVencidos",
-          "line": 656
+          "line": 697
         },
         {
           "name": "pruneContasReceberAtrasadas",
-          "line": 676
+          "line": 717
         },
         {
           "name": "pruneContasPagarAtrasadas",
-          "line": 695
+          "line": 736
         },
         {
           "name": "fieldLabel",
-          "line": 776
+          "line": 817
         },
         {
           "name": "labelForRecord",
-          "line": 780
+          "line": 821
         },
         {
           "name": "diffChangedFields",
-          "line": 797
+          "line": 838
         },
         {
           "name": "buildHistoricoDescription",
-          "line": 813
+          "line": 854
         },
         {
           "name": "addHistoricoEntry",
-          "line": 839
+          "line": 880
         },
         {
           "name": "parseHistoricoRow",
-          "line": 848
+          "line": 889
         },
         {
           "name": "listHistorico",
-          "line": 862
+          "line": 903
         },
         {
           "name": "pruneHistoricoAntigo",
-          "line": 897
+          "line": 938
         }
       ]
     },
@@ -4262,117 +4336,121 @@
       ]
     },
     "server/index.js": {
-      "sha256": "e51442fa3d5390da764e092284326126524335c1c8da5b03780b0ba176570209",
+      "sha256": "38a8846b038db75a7bec0f0cd14ba40fd23065a7ab46ab45556b0996b9a24378",
       "language": "JavaScript",
-      "bytes": 56784,
+      "bytes": 57427,
       "symbols": [
         {
           "name": "apagarFotoAntiga",
-          "line": 152
+          "line": 154
         },
         {
           "name": "setAuthCookie",
-          "line": 161
+          "line": 163
         },
         {
           "name": "requireAuth",
-          "line": 170
+          "line": 172
         },
         {
           "name": "requireAdmin",
-          "line": 181
+          "line": 183
         },
         {
           "name": "requireCollectionAccess",
-          "line": 189
+          "line": 191
         },
         {
           "name": "checkCollection",
-          "line": 200
+          "line": 202
         },
         {
           "name": "registrarHistorico",
-          "line": 214
+          "line": 216
         },
         {
           "name": "pruneEntrevistadosELog",
-          "line": 239
+          "line": 241
         },
         {
           "name": "pruneContasReceberELog",
-          "line": 262
+          "line": 264
         },
         {
           "name": "pruneContasPagarELog",
-          "line": 288
+          "line": 290
         },
         {
           "name": "configComExtras",
-          "line": 504
+          "line": 506
         },
         {
           "name": "avisarLimitesMudaram",
-          "line": 545
+          "line": 547
         },
         {
           "name": "configEspelho",
-          "line": 569
+          "line": 571
         },
         {
           "name": "pruneEspelhosELog",
-          "line": 574
+          "line": 576
         },
         {
           "name": "avisarEspelhoConfig",
-          "line": 580
+          "line": 582
         },
         {
           "name": "espelhoVer",
-          "line": 585
+          "line": 587
         },
         {
           "name": "configFuso",
-          "line": 619
+          "line": 621
         },
         {
           "name": "avisarFuso",
-          "line": 622
+          "line": 624
         },
         {
           "name": "configRedes",
-          "line": 641
+          "line": 643
         },
         {
           "name": "avisarRedes",
-          "line": 642
+          "line": 644
+        },
+        {
+          "name": "avisarEmpresas",
+          "line": 660
         },
         {
           "name": "configInicioEspaco",
-          "line": 657
+          "line": 670
         },
         {
           "name": "gb",
-          "line": 718
+          "line": 731
         },
         {
           "name": "podeVerEspelho",
-          "line": 800
+          "line": 813
         },
         {
           "name": "podeEditarEspelho",
-          "line": 803
+          "line": 816
         },
         {
           "name": "uploadAnexo",
-          "line": 879
+          "line": 892
         },
         {
           "name": "descartarArquivo",
-          "line": 1024
+          "line": 1037
         },
         {
           "name": "limparAnexosComLog",
-          "line": 1220
+          "line": 1233
         }
       ]
     },

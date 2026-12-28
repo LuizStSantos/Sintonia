@@ -406,6 +406,8 @@ sozinho (com 3s de espera) se a conexão cair por qualquer motivo.
 - `GET /api/config/redes` (qualquer usuário logado) — `{redes, padrao}`: nomes das redes sociais dos botões de publicação.
 - `PUT /api/config/redes` (admin) `{redes:[...]}` — troca a lista (nomes únicos, até 30 letras, 1 a 20 itens). Avisa todos por WebSocket (`redes-config`).
 - `DELETE /api/config/redes` (admin) — volta à lista padrão (YouTube, Instagram, Facebook, TikTok, Site, WhatsApp).
+- `GET /api/config/empresas` (qualquer usuário logado) — `{empresas:[{id, nomeFantasia, razaoSocial, cnpj, endereco, telefone, email}]}`: empresas que prestam o serviço, para o topo dos relatórios.
+- `PUT /api/config/empresas` (admin) `{empresas:[...]}` — troca a lista inteira (até 20; nome fantasia ou razão social obrigatório; CNPJ, se informado, com 14 dígitos — volta formatado). Avisa todos por WebSocket (`empresas-config`). O backup exporta e restaura o campo `empresas` (backups antigos sem ele mantêm o cadastro atual).
 - `GET /api/inicio/layout` (usuário logado) — `{layout}`: o Início personalizado de quem pede (`{v:1, cartoes:[...]}`) ou `null` (arranjo padrão).
 - `PUT /api/inicio/layout` `{cartoes:[...]}` — salva o layout da própria pessoa. O servidor valida e limpa (até 60 cartões; tipos `sistema`, `postit`, `links`, `imagem`, `video`; posição/tamanho em grade de 12 colunas; só links http/https; fontes de mídia só do próprio usuário) e apaga arquivos enviados que nenhum cartão usa mais (poupa os com menos de 15 min).
 - `DELETE /api/inicio/layout` — volta ao padrão e apaga os arquivos enviados pela pessoa.

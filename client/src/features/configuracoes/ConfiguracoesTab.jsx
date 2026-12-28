@@ -7,6 +7,7 @@ import { ChatArmazenamento } from "./ChatArmazenamento.jsx";
 import { GeralSecao } from "./GeralSecao.jsx";
 import { InicioEspacoSecao } from "./InicioEspacoSecao.jsx";
 import { RedesSecao } from "./RedesSecao.jsx";
+import { EmpresasSecao } from "./EmpresasSecao.jsx";
 import { EspelhoSecao } from "./EspelhoSecao.jsx";
 
 const SECOES = [
@@ -35,7 +36,7 @@ export function ConfiguracoesTab({ currentUser, onRestore }) {
           </button>
         ))}
       </div>
-      {secao === "geral" && <><GeralSecao /><RedesSecao /><InicioEspacoSecao /></>}
+      {secao === "geral" && <><GeralSecao /><EmpresasSecao /><RedesSecao /><InicioEspacoSecao /></>}
       {secao === "users" && <UsuariosSecao currentUser={currentUser} />}
       {secao === "backup" && <BackupSecao onRestore={onRestore} />}
       {secao === "historico" && <HistoricoSecao />}

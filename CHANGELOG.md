@@ -6,6 +6,17 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado
+- **Relatórios com os dados das empresas** (Contas a receber, Contas a pagar e
+  OPEC): dois campos novos escolhem o que sai no topo do PDF —
+  **Prestador do serviço** (empresas cadastradas em Configurações → Geral →
+  Empresas nos relatórios: nome fantasia, razão social, CNPJ, endereço,
+  telefone, e-mail) e **Contratante** (do cadastro de Clientes / Fornecedores,
+  preenchido sozinho pelo cliente escolhido). Cada um pode ficar em "Nenhum".
+  Dá para cadastrar várias empresas e trocar a cada relatório.
+- API `GET/PUT /api/config/empresas`; o backup passa a levar as empresas
+  (campo opcional — backups antigos continuam valendo).
+
 ## [1.51.1] — 2026-12-21
 
 Cliente 1.51.1 · servidor 1.27.0
