@@ -6,6 +6,10 @@ em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+## [1.52.1] — 2026-12-28
+
+Cliente 1.52.1 · servidor 1.28.0
+
 ### Alterado
 - Relatórios: o **contratante** passa a ser o próprio cliente escolhido no
   filtro (sem campo separado). Os dados vêm de Clientes / Fornecedores — o nome
